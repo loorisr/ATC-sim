@@ -13,6 +13,8 @@ export const AIRPORTS = [
     callsign: 'Nice Approche',
     frequency: '120.655',
     configs: [{ id: '04', label: '04L, face au nord-est', landing: ['04L'] }],
+    // Remise de gaz publiée : altitude, puis cap magnétique et sens de virage après le seuil. Sans cap : dans l'axe.
+    missed: { '04L': { altitude: 3000, heading: 140, turn: 'right' } },
     range: { handover: 50, exit: 75 },
     neighbours: ['LFMD'],
     terrainZoom: 10,
@@ -35,6 +37,7 @@ export const AIRPORTS = [
       { id: '32', label: '32L et 32R, face au nord-ouest', landing: ['32L', '32R'] },
       { id: '14', label: '14L et 14R, face au sud-est', landing: ['14R', '14L'] },
     ],
+    missed: { '32L': { altitude: 4000 }, '32R': { altitude: 4000 }, '14L': { altitude: 4000 }, '14R': { altitude: 4000 } },
     range: { handover: 50, exit: 75 },
     neighbours: ['LFBF'],
     terrainZoom: 8,
@@ -58,10 +61,11 @@ export const AIRPORTS = [
       { id: 'west', label: "26L et 27R, face à l'ouest", landing: ['26L', '27R'] },
       { id: 'east', label: "08R et 09L, face à l'est", landing: ['08R', '09L'] },
     ],
+    missed: { '26L': { altitude: 4000 }, '27R': { altitude: 5000 }, '08R': { altitude: 5000 }, '09L': { altitude: 4000 } },
     // Les quatre points d'entrée sont à plus de 30 NM : le secteur est plus large.
     range: { handover: 65, exit: 90 },
     neighbours: ['LFPB', 'LFPO'],
-    terrainZoom: null,
+    terrainZoom: 8,
     sea: false,
     rivers: ['la Seine', 'la Marne', "l'Oise"],
     extraFixes: {

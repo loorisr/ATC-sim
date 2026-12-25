@@ -200,6 +200,36 @@
    "lon": 0.078
   }
  ],
+ "ils": [
+  {
+   "runway": "32L",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000
+   }
+  },
+  {
+   "runway": "32R",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000
+   }
+  },
+  {
+   "runway": "14L",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000
+   }
+  },
+  {
+   "runway": "14R",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000
+   }
+  }
+ ],
  "configs": [
   {
    "id": "32",
