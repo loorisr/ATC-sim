@@ -2,8 +2,18 @@
  "icao": "LFPG",
  "name": "Paris Charles-de-Gaulle",
  "shortName": "Roissy",
- "callsign": "De Gaulle Approche",
- "frequency": "118.155",
+ "country": "France",
+ "phraseology": "fr",
+ "facility": {
+  "fr": "De Gaulle Approche",
+  "en": "De Gaulle Approach",
+  "frequency": "118.155"
+ },
+ "tower": {
+  "fr": "De Gaulle Tour",
+  "en": "De Gaulle Tower",
+  "frequency": "119.255"
+ },
  "airac": "2026-12-24",
  "arp": {
   "lat": 49.009722,
@@ -181,7 +191,8 @@
   "EPL": {
    "lat": 48.317833,
    "lon": 6.059417,
-   "kind": "navaid"
+   "kind": "navaid",
+   "name": "Épinal"
   },
   "NANOP": {
    "lat": 48.261944,
@@ -206,7 +217,8 @@
   "RLP": {
    "lat": 47.906306,
    "lon": 5.249167,
-   "kind": "navaid"
+   "kind": "navaid",
+   "name": "Rolampont"
   },
   "ERTIP": {
    "lat": 48.134444,
@@ -226,7 +238,8 @@
   "DJL": {
    "lat": 47.270778,
    "lon": 5.097333,
-   "kind": "navaid"
+   "kind": "navaid",
+   "name": "Dijon"
   },
   "FF304": {
    "lat": 47.604722,
@@ -236,7 +249,8 @@
   "TRO": {
    "lat": 48.251222,
    "lon": 3.963139,
-   "kind": "navaid"
+   "kind": "navaid",
+   "name": "Troyes"
   },
   "PIBAT": {
    "lat": 46.805944,
@@ -251,7 +265,8 @@
   "MOU": {
    "lat": 46.706778,
    "lon": 3.631667,
-   "kind": "navaid"
+   "kind": "navaid",
+   "name": "Moulins"
   },
   "KEPER": {
    "lat": 47.806111,

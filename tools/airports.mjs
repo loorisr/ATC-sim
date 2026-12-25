@@ -1,17 +1,29 @@
 // Ce que l'AIP ne donne pas sous une forme exploitable par script : choix éditoriaux et habillage de la carte.
 // `range` : distances de prise en compte des arrivées et de sortie du secteur, en NM.
-// Les routes viennent de tools/routes/*.json, recopiées des tableaux « DATA STAR » de l'AIP.
+// `source` : « sia » (France), « faa » (États-Unis) ou « open » (terrains dont l'AIP n'est pas réutilisable).
+// France : les routes viennent de tools/routes/*.json, recopiées des tableaux « DATA STAR » de l'AIP.
+// États-Unis : `arrivals` choisit les arrivées publiées, par nom et transition.
+// Ailleurs : `arrivals` relie des balises et des points réels, mais ces trajets sont propres au jeu.
+// `phraseology` : « fr » (français et anglais), « icao » (anglais OACI) ou « faa ».
 export const AIRAC = '2026-12-24';
 /** Demi-largeur du fond de carte, en NM. Doit rester égale à MAP_HALF_NM dans src/ui/radar.ts. */
 export const MAP_HALF_NM = 120;
 
+const LONDON = [
+  ['HON', { fix: 'BNN', min: 7000 }], ['CLN', { fix: 'LAM', min: 7000 }], ['DVR', { fix: 'BIG', min: 7000 }],
+  ['BCN', 'CPT', { fix: 'OCK', min: 7000 }], ['SFD', { fix: 'OCK', min: 7000 }],
+];
+
 export const AIRPORTS = [
   {
     icao: 'LFMN',
+    source: 'sia',
+    country: 'France',
+    phraseology: 'fr',
     name: "Nice Côte d'Azur",
     shortName: 'Nice',
-    callsign: 'Nice Approche',
-    frequency: '120.655',
+    facility: { fr: 'Nice Approche', en: 'Nice Approach', frequency: '120.655' },
+    tower: { fr: 'Nice Tour', en: 'Nice Tower', frequency: '118.705' },
     configs: [{ id: '04', label: '04L, face au nord-est', landing: ['04L'] }],
     // Remise de gaz publiée : altitude, puis cap magnétique et sens de virage après le seuil. Sans cap : dans l'axe.
     missed: { '04L': { altitude: 3000, heading: 140, turn: 'right' } },
@@ -29,10 +41,13 @@ export const AIRPORTS = [
   },
   {
     icao: 'LFBO',
+    source: 'sia',
+    country: 'France',
+    phraseology: 'fr',
     name: 'Toulouse Blagnac',
     shortName: 'Toulouse',
-    callsign: 'Toulouse Approche',
-    frequency: '123.850',
+    facility: { fr: 'Toulouse Approche', en: 'Toulouse Approach', frequency: '123.850' },
+    tower: { fr: 'Blagnac Tour', en: 'Blagnac Tower', frequency: '118.105' },
     configs: [
       { id: '32', label: '32L et 32R, face au nord-ouest', landing: ['32L', '32R'] },
       { id: '14', label: '14L et 14R, face au sud-est', landing: ['14R', '14L'] },
@@ -51,10 +66,13 @@ export const AIRPORTS = [
   },
   {
     icao: 'LFPG',
+    source: 'sia',
+    country: 'France',
+    phraseology: 'fr',
     name: 'Paris Charles-de-Gaulle',
     shortName: 'Roissy',
-    callsign: 'De Gaulle Approche',
-    frequency: '118.155',
+    facility: { fr: 'De Gaulle Approche', en: 'De Gaulle Approach', frequency: '118.155' },
+    tower: { fr: 'De Gaulle Tour', en: 'De Gaulle Tower', frequency: '119.255' },
     // Pistes extérieures à l'arrivée, intérieures au départ (AIP, AD 2 LFPG 20.3).
     // Arrivées standard 9W et 9E ; les variantes « sur instruction » de l'AIP ne sont pas reprises.
     configs: [
@@ -78,6 +96,215 @@ export const AIRPORTS = [
       ['Paris', 48.857, 2.352], ['Pontoise', 49.051, 2.101], ['Meaux', 48.96, 2.879], ['Beauvais', 49.43, 2.081],
       ['Chartres', 48.446, 1.489], ['Melun', 48.54, 2.66], ['Compiègne', 49.418, 2.826], ['Reims', 49.258, 4.032],
       ['Rouen', 49.443, 1.1], ['Troyes', 48.297, 4.074],
+    ],
+  },
+  {
+    icao: 'KJFK',
+    source: 'faa',
+    country: 'États-Unis',
+    phraseology: 'faa',
+    name: 'New York John F. Kennedy',
+    shortName: 'New York',
+    facility: { en: 'New York Approach', frequency: '127.4' },
+    tower: { en: 'Kennedy Tower', frequency: '119.1' },
+    mva: 'N90_MVA_FUS3',
+    configs: [
+      { id: '22', label: '22L et 22R, face au sud-ouest', landing: ['22L', '22R'],
+        arrivals: [['CAMRN'], ['PARCH', 'PVD'], ['PAWLN', 'ALB'], ['PUCKY', 'PONCT']] },
+      { id: '31', label: '31L et 31R, face au nord-ouest', landing: ['31L', '31R'],
+        arrivals: [['CAMRN'], ['PARCH', 'PVD'], ['PAWLN', 'ALB'], ['PUCKY', 'PONCT']] },
+      { id: '04', label: '04L et 04R, face au nord-est', landing: ['04R', '04L'],
+        arrivals: [['CAMRN'], ['PARCH', 'PVD'], ['PAWLN', 'ALB'], ['PUCKY', 'PONCT']] },
+    ],
+    missed: {
+      '22L': { altitude: 3000, heading: 190, turn: 'left' }, '22R': { altitude: 4000, heading: 190, turn: 'left' },
+      '31L': { altitude: 3000, heading: 190, turn: 'left' }, '31R': { altitude: 4000, heading: 270, turn: 'left' },
+      '04L': { altitude: 3000, heading: 90, turn: 'right' }, '04R': { altitude: 4000, heading: 100, turn: 'right' },
+    },
+    range: { handover: 50, exit: 75 },
+    neighbours: ['KLGA', 'KEWR', 'KTEB', 'KISP', 'KHPN'],
+    terrainZoom: 9,
+    sea: true,
+    // Littoral très découpé : tracé un peu simplifié, en NM.
+    coast: 0.06,
+    rivers: [],
+    naturalEarth: ['Hudson'],
+    cities: [
+      ['Manhattan', 40.779, -73.965], ['Newark', 40.735, -74.172], ['White Plains', 41.034, -73.763], ['Bridgeport', 41.179, -73.189],
+      ['New Haven', 41.308, -72.928], ['Trenton', 40.221, -74.756], ['Atlantic City', 39.364, -74.423], ['Montauk', 41.036, -71.954],
+    ],
+  },
+  {
+    icao: 'KATL',
+    source: 'faa',
+    country: 'États-Unis',
+    phraseology: 'faa',
+    name: 'Atlanta Hartsfield-Jackson',
+    shortName: 'Atlanta',
+    facility: { en: 'Atlanta Approach', frequency: '127.9' },
+    tower: { en: 'Atlanta Tower', frequency: '119.1' },
+    mva: 'A80_MVA_FUS3',
+    configs: [
+      { id: 'west', label: "26R, 27L et 28, face à l'ouest", landing: ['26R', '27L', '28'],
+        arrivals: [['OZZZI', 'FLASK', '26R'], ['ONDRE', 'HLRRY', '27L'], ['CHPPR', 'BBABE', '26R'], ['GLAVN', 'JKSON', '26R'], ['HOBTT', 'GOLLM', '27L'], ['SITTH', 'LARZZ', '28'], ['JJEDI', 'LAYUH']] },
+      { id: 'east', label: "08L, 09R et 10, face à l'est", landing: ['08L', '09R', '10'],
+        arrivals: [['CHPPR', 'BBABE', '09R'], ['GLAVN', 'JKSON', '08L'], ['OZZZI', 'FLASK', '08L'], ['ONDRE', 'HLRRY', '08L'], ['GNDLF', 'GOLLM'], ['SITTH', 'LARZZ', '10']] },
+    ],
+    missed: {
+      '26R': { altitude: 4000, heading: 330, turn: 'right' }, '27L': { altitude: 4000 }, 28: { altitude: 3000, heading: 215, turn: 'left' },
+      '08L': { altitude: 3500, heading: 360, turn: 'left' }, '09R': { altitude: 4000 }, 10: { altitude: 3000, heading: 120, turn: 'right' },
+    },
+    range: { handover: 50, exit: 75 },
+    neighbours: ['KPDK', 'KFTY', 'KMGE'],
+    terrainZoom: 8,
+    sea: false,
+    rivers: [],
+    naturalEarth: ['Chattahoochee', 'Lake Sidney Lanier'],
+    cities: [
+      ['Atlanta', 33.749, -84.388], ['Marietta', 33.953, -84.55], ['Athens', 33.961, -83.378], ['Macon', 32.841, -83.632],
+      ['Columbus', 32.461, -84.988], ['Rome', 34.257, -85.165], ['Gainesville', 34.298, -83.824], ['Anniston', 33.66, -85.832],
+    ],
+  },
+  {
+    icao: 'KLAX',
+    source: 'faa',
+    country: 'États-Unis',
+    phraseology: 'faa',
+    name: 'Los Angeles International',
+    shortName: 'Los Angeles',
+    facility: { en: 'SoCal Approach', frequency: '124.3' },
+    tower: { en: 'Los Angeles Tower', frequency: '119.8' },
+    mva: 'SCT_MVA_FUS3',
+    configs: [
+      { id: 'west', label: "24R et 25L, face à l'océan", landing: ['24R', '25L'],
+        arrivals: [['ANJLL', 'HAKMN'], ['HLYWD', 'FNNDA'], ['SNSTT'], ['IRNMN', 'BURGL'], ['RYDRR', 'CERNL'], ['HUULL', 'TOKIO']] },
+      { id: 'east', label: "06L et 07R, face à l'est", landing: ['07R', '06L'],
+        arrivals: [['BIGBR', 'HAKMN', '07R'], ['BRUEN', 'FNNDA', '07R'], ['MDNYT', 'AMMOR', '06L'], ['ZUUMA', 'BURGL', '06L'], ['ZUUMA', 'DOUIT', '07R']] },
+    ],
+    missed: {
+      '24R': { altitude: 2000 }, '25L': { altitude: 2000, heading: 235, turn: 'left' },
+      '06L': { altitude: 3000, heading: 45, turn: 'left' }, '07R': { altitude: 3000 },
+    },
+    range: { handover: 50, exit: 75 },
+    neighbours: ['KBUR', 'KLGB', 'KSNA', 'KONT', 'KVNY'],
+    terrainZoom: 9,
+    sea: true,
+    rivers: [],
+    cities: [
+      ['Los Angeles', 34.053, -118.243], ['Long Beach', 33.77, -118.194], ['Santa Barbara', 34.42, -119.698], ['Palmdale', 34.58, -118.117],
+      ['San Bernardino', 34.108, -117.289], ['Oceanside', 33.196, -117.38], ['Avalon', 33.343, -118.328], ['Palm Springs', 33.83, -116.545],
+    ],
+  },
+  {
+    icao: 'KSFO',
+    source: 'faa',
+    country: 'États-Unis',
+    phraseology: 'faa',
+    name: 'San Francisco International',
+    shortName: 'San Francisco',
+    facility: { en: 'NorCal Approach', frequency: '134.5' },
+    tower: { en: 'San Francisco Tower', frequency: '120.5' },
+    mva: 'NCT_MVA_FUS3',
+    configs: [
+      { id: '28', label: "28L et 28R, face à l'ouest", landing: ['28L', '28R'],
+        arrivals: [['BDEGA', 'LEGGS'], ['DYAMD', 'INYOE'], ['YOSEM'], ['SERFR'], ['PIRAT', 'PAINT']] },
+      { id: '19', label: '19L, face au sud', landing: ['19L'],
+        arrivals: [['ALWYS', 'INYOE'], ['STLER', 'LEGGS'], ['WWAVS'], ['PIRAT', 'PAINT']] },
+    ],
+    missed: {
+      '28L': { altitude: 4000, heading: 265, turn: 'left' }, '28R': { altitude: 3000 },
+      '19L': { altitude: 4000, heading: 100, turn: 'left' },
+    },
+    range: { handover: 50, exit: 75 },
+    neighbours: ['KOAK', 'KSJC'],
+    terrainZoom: 9,
+    sea: true,
+    rivers: [],
+    cities: [
+      ['San Francisco', 37.775, -122.419], ['Oakland', 37.804, -122.271], ['San Jose', 37.338, -121.886], ['Santa Cruz', 36.974, -122.031],
+      ['Monterey', 36.6, -121.895], ['Santa Rosa', 38.44, -122.714], ['Sacramento', 38.582, -121.494], ['Modesto', 37.639, -120.997],
+    ],
+  },
+  {
+    icao: 'PHNL',
+    source: 'faa',
+    country: 'États-Unis',
+    phraseology: 'faa',
+    name: 'Honolulu Daniel K. Inouye',
+    shortName: 'Honolulu',
+    facility: { en: 'Honolulu Approach', frequency: '118.3' },
+    tower: { en: 'Honolulu Tower', frequency: '118.1' },
+    mva: 'ZHN_HNL_ASR9_MVA',
+    configs: [
+      { id: '08', label: "08L, face à l'est", landing: ['08L'],
+        arrivals: [['KLANI', 'CANON'], ['KAENA', 'BITTA'], ['INOYI', 'APACK'], ['MAGGI', 'CLUTS'], ['MAKAH', 'LAVAS'], ['OPACA', 'CHOKO']] },
+    ],
+    missed: { '08L': { altitude: 5000, heading: 200, turn: 'right' } },
+    range: { handover: 50, exit: 75 },
+    neighbours: ['PHJR', 'PHNG'],
+    terrainZoom: 10,
+    sea: true,
+    rivers: [],
+    cities: [
+      ['Honolulu', 21.307, -157.858], ['Waipahu', 21.387, -158.009], ['Kaneohe', 21.418, -157.803], ['Haleiwa', 21.593, -158.103],
+      ['Kaunakakai', 21.09, -157.02], ['Lahaina', 20.878, -156.683], ['Lihue', 21.981, -159.371],
+    ],
+  },
+  {
+    icao: 'EGLL',
+    source: 'open',
+    country: 'Royaume-Uni',
+    phraseology: 'icao',
+    name: 'Londres Heathrow',
+    shortName: 'Londres',
+    facility: { en: 'Heathrow Director', frequency: '119.730' },
+    tower: { en: 'Heathrow Tower', frequency: '118.505' },
+    magVar: 1,
+    transitionAltitude: 6000,
+    // Les quatre circuits d'attente réels de Heathrow : Bovingdon, Lambourne, Biggin et Ockham.
+    configs: [
+      { id: 'west', label: "27R et 27L, face à l'ouest", landing: ['27R', '27L'], arrivals: LONDON },
+      { id: 'east', label: "09L et 09R, face à l'est", landing: ['09L', '09R'], arrivals: LONDON },
+    ],
+    missed: { '27R': { altitude: 3000 }, '27L': { altitude: 3000 }, '09L': { altitude: 3000 }, '09R': { altitude: 3000 } },
+    range: { handover: 50, exit: 75 },
+    neighbours: ['EGKK', 'EGLC', 'EGGW', 'EGSS', 'EGLF'],
+    terrainZoom: 9,
+    sea: true,
+    rivers: [],
+    naturalEarth: ['Thames'],
+    cities: [
+      ['Londres', 51.507, -0.128], ['Reading', 51.454, -0.973], ['Oxford', 51.752, -1.258], ['Luton', 51.879, -0.418],
+      ['Cambridge', 52.205, 0.119], ['Brighton', 50.823, -0.137], ['Southampton', 50.905, -1.404], ['Southend', 51.54, 0.711],
+    ],
+  },
+  {
+    icao: 'LSGG',
+    source: 'open',
+    country: 'Suisse',
+    phraseology: 'fr',
+    name: 'Genève Cointrin',
+    shortName: 'Genève',
+    facility: { fr: 'Genève Arrivée', en: 'Geneva Arrival', frequency: '136.255' },
+    tower: { fr: 'Genève Tour', en: 'Geneva Tower', frequency: '118.705' },
+    magVar: 3,
+    transitionAltitude: 7000,
+    configs: [
+      { id: '22', label: '22, face au sud-ouest', landing: ['22'],
+        arrivals: [['AKITO', 'SPR'], ['LUSAR', 'SPR'], ['BELUS', { fix: 'GOLEB', min: 13000 }], ['KINES', { fix: 'GOLEB', min: 13000 }], ['MOT', { fix: 'VADAR', min: 12000 }]] },
+      { id: '04', label: '04, face au nord-est', landing: ['04'],
+        arrivals: [['AKITO', 'LIRKO', 'NINTU'], ['LUSAR', 'NINTU'], ['BELUS', 'COLLO'], ['KINES', 'COLLO'], ['MOT', { fix: 'VADAR', min: 12000 }]] },
+    ],
+    missed: { 22: { altitude: 7000 }, '04': { altitude: 7000 } },
+    range: { handover: 50, exit: 75 },
+    neighbours: ['LFLP'],
+    terrainZoom: 10,
+    sea: false,
+    rivers: ['le Rhône', "l'Arve"],
+    lakes: ['lac léman', "lac d'annecy", 'lac du bourget'],
+    cities: [
+      ['Genève', 46.204, 6.143], ['Lausanne', 46.52, 6.633], ['Annecy', 45.899, 6.129], ['Chamonix', 45.924, 6.87],
+      ['Lyon', 45.764, 4.836], ['Montreux', 46.433, 6.911], ['Bourg', 46.205, 5.228], ['Chambéry', 45.565, 5.918], ['Berne', 46.948, 7.447],
     ],
   },
 ];

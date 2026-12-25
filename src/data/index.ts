@@ -1,17 +1,24 @@
 import type { AirportData, MapData } from '../core/airport.ts';
 import type { MinimumsData } from '../core/minimums.ts';
-import LFMN from './LFMN.json';
-import LFBO from './LFBO.json';
-import LFPG from './LFPG.json';
-import mapLFMN from './LFMN.map.json';
-import mapLFBO from './LFBO.map.json';
-import mapLFPG from './LFPG.map.json';
-import minimumsLFMN from './LFMN.minimums.json';
-import minimumsLFBO from './LFBO.minimums.json';
-import minimumsLFPG from './LFPG.minimums.json';
 
-export const AIRPORTS: readonly { data: AirportData; map: MapData; minimums: MinimumsData }[] = [
-  { data: LFMN as AirportData, map: mapLFMN as MapData, minimums: minimumsLFMN },
-  { data: LFBO as AirportData, map: mapLFBO as MapData, minimums: minimumsLFBO },
-  { data: LFPG as AirportData, map: mapLFPG as MapData, minimums: minimumsLFPG },
-];
+/** Ordre du menu. */
+const ORDER = ['LFMN', 'LFBO', 'LFPG', 'LSGG', 'EGLL', 'KJFK', 'KATL', 'KLAX', 'KSFO', 'PHNL'];
+
+const icaoOf = (path: string): string => path.slice(2, 6);
+const main = import.meta.glob<AirportData>('./????.json', { eager: true, import: 'default' });
+// Cartes et altitudes minimales pèsent lourd : on ne télécharge que celles du terrain choisi.
+const maps = import.meta.glob<MapData>('./*.map.json', { import: 'default' });
+const minimums = import.meta.glob<MinimumsData>('./*.minimums.json', { import: 'default' });
+
+export const AIRPORTS: readonly AirportData[] = Object.values(main).toSorted((a, b) => ORDER.indexOf(a.icao) - ORDER.indexOf(b.icao));
+
+function pick<T>(files: Record<string, () => Promise<T>>, icao: string): Promise<T> {
+  const path = Object.keys(files).find((p) => icaoOf(p) === icao);
+  if (!path) throw new Error(`Données de ${icao} introuvables`);
+  return files[path]!();
+}
+
+export async function loadGround(icao: string): Promise<{ map: MapData; minimums: MinimumsData }> {
+  const [map, min] = await Promise.all([pick(maps, icao), pick(minimums, icao)]);
+  return { map, minimums: min };
+}

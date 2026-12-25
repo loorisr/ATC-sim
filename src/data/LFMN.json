@@ -2,8 +2,18 @@
  "icao": "LFMN",
  "name": "Nice Côte d'Azur",
  "shortName": "Nice",
- "callsign": "Nice Approche",
- "frequency": "120.655",
+ "country": "France",
+ "phraseology": "fr",
+ "facility": {
+  "fr": "Nice Approche",
+  "en": "Nice Approach",
+  "frequency": "120.655"
+ },
+ "tower": {
+  "fr": "Nice Tour",
+  "en": "Nice Tower",
+  "frequency": "118.705"
+ },
  "airac": "2026-12-24",
  "arp": {
   "lat": 43.665278,
@@ -106,7 +116,8 @@
   "MUS": {
    "lat": 43.384583,
    "lon": 6.606361,
-   "kind": "navaid"
+   "kind": "navaid",
+   "name": "Nice Côte d'Azur"
   },
   "XIRBI": {
    "lat": 44.372778,

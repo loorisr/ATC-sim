@@ -2,8 +2,18 @@
  "icao": "LFBO",
  "name": "Toulouse Blagnac",
  "shortName": "Toulouse",
- "callsign": "Toulouse Approche",
- "frequency": "123.850",
+ "country": "France",
+ "phraseology": "fr",
+ "facility": {
+  "fr": "Toulouse Approche",
+  "en": "Toulouse Approach",
+  "frequency": "123.850"
+ },
+ "tower": {
+  "fr": "Blagnac Tour",
+  "en": "Blagnac Tower",
+  "frequency": "118.105"
+ },
  "airac": "2026-12-24",
  "arp": {
   "lat": 43.635,
@@ -95,7 +105,8 @@
   "LMB": {
    "lat": 43.466667,
    "lon": -0.018417,
-   "kind": "navaid"
+   "kind": "navaid",
+   "name": "Lembeye"
   },
   "TADAN": {
    "lat": 43.576944,
@@ -130,7 +141,8 @@
   "AGN": {
    "lat": 43.888028,
    "lon": 0.872861,
-   "kind": "navaid"
+   "kind": "navaid",
+   "name": "Agen"
   },
   "TOPTU": {
    "lat": 42.796611,

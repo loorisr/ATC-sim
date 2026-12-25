@@ -1,12 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import { angleDiff, project } from '../src/core/geo.ts';
 import type { Aircraft } from '../src/core/aircraft.ts';
-import { ilsPoint } from '../src/core/ils.ts';
+import { glideAltitude, ilsPoint } from '../src/core/ils.ts';
 import { buildReport, POINTS, type Incident } from '../src/core/score.ts';
 import { brokenMinimum, predictTrack, separated, trackConflict } from '../src/core/separation.ts';
 import { LEVELS, Simulation, type Aids } from '../src/core/simulation.ts';
-import { AIRPORTS } from '../src/data/index.ts';
-import { airportOf, makeAircraft } from './helpers.ts';
+import { airportOf, makeAircraft, TERRAINS } from './helpers.ts';
 
 const roissy = airportOf('LFPG');
 const toulouse = airportOf('LFBO');
@@ -115,7 +114,7 @@ describe('surveillance', () => {
   });
 });
 
-describe.each(AIRPORTS.map(({ data, minimums }) => [data.icao, data, minimums] as const))('altitudes minimales à %s', (icao, data, minimums) => {
+describe.each(TERRAINS.map(({ data, minimums }) => [data.icao, data, minimums] as const))('altitudes minimales à %s', (icao, data, minimums) => {
   const airport = airportOf(icao);
 
   test('chaque étiquette de la carte tombe dans son secteur', () => {
@@ -134,8 +133,11 @@ describe.each(AIRPORTS.map(({ data, minimums }) => [data.icao, data, minimums] a
         for (const ac of sim.aircraft) expect(brokenMinimum(ac, airport.minimums), `${ac.star} ${ac.altitude}`).toBeNull();
       }
     }
-    // On doit pouvoir descendre à 3000 ft pour intercepter à 10 NM du seuil.
-    for (const ils of airport.ils.values()) expect(airport.minimums.at(ilsPoint(ils, 10))).toBeLessThanOrEqual(3000);
+    // Quelque part entre 8 et 20 NM du seuil, on doit pouvoir passer sous le plan de descente.
+    for (const ils of airport.ils.values()) {
+      const joins = [8, 10, 12, 14, 16, 18, 20].filter((d) => airport.minimums.at(ilsPoint(ils, d)) < glideAltitude(ils, d));
+      expect(joins.length, ils.runway).toBeGreaterThan(0);
+    }
   });
 });
 

@@ -1,6 +1,12 @@
 # ATC-sim
 
-Simulateur de contrôle d'approche radar, en français, dans le navigateur. Trois aéroports réels : **Nice**, **Toulouse** et **Roissy**, avec leurs pistes, leurs points et leurs arrivées publiés.
+Simulateur de contrôle d'approche radar, en français, dans le navigateur. Dix aéroports réels, avec la phraséologie de chaque pays, à lire ou à écouter, et des ordres que l'on peut donner au micro.
+
+| Pays | Aéroports | Données |
+|---|---|---|
+| France | Nice, Toulouse, Roissy | pistes, points, arrivées, ILS et altitudes minimales publiés par le SIA |
+| États-Unis | New York (JFK), Atlanta, Los Angeles, San Francisco, Honolulu | pistes, points, arrivées, ILS et altitudes minimales publiés par la FAA |
+| Suisse, Royaume-Uni | Genève, Londres (Heathrow) | pistes, balises et points réels ; **arrivées simplifiées** et altitudes minimales calculées depuis le relief, car leurs publications officielles ne sont pas réutilisables librement |
 
 > Jeu uniquement. Ne pas utiliser pour la navigation réelle.
 
@@ -8,15 +14,16 @@ Simulateur de contrôle d'approche radar, en français, dans le navigateur. Troi
 
 - [x] **1. Radar vivant** : les avions suivent leur arrivée et obéissent aux caps, niveaux, vitesses, directs et attentes.
 - [x] **2. Première version jouable** : ILS et atterrissages, remises de gaz, séparation, altitudes minimales, score et bilan.
+- [x] **Monde et radio** : États-Unis, Londres, Genève ; phraséologie réelle, voix des pilotes, ordres au micro.
 - [ ] **3. Trafic complet** : départs, vent, turbulence de sillage, Nice en 22.
-- [ ] **4. Immersion** : voix des pilotes, urgences.
+- [ ] **4. Immersion** : urgences, pilotes imparfaits.
 
 ## Règles
 
-- Séparation : 3 NM ou 1000 ft ; 2,5 NM entre deux avions établis sur la même finale à moins de 10 NM du seuil. Les axes de Roissy sont indépendants, ceux de Toulouse non.
+- Séparation : 3 NM ou 1000 ft ; 2,5 NM entre deux avions établis sur la même finale à moins de 10 NM du seuil. Deux finales parallèles sont indépendantes si leurs axes sont assez écartés : c'est le cas à Roissy, Londres, Atlanta et Los Angeles, pas à Toulouse ni à San Francisco.
 - ILS : interception à 30° au plus, par en dessous du plan de descente, puis transfert à la tour avant 2 NM.
 - Remise de gaz si l'avion est trop haut, trop rapide, mal aligné, sans la tour ou devant une piste occupée ; quelques imprévus à partir du niveau intermédiaire.
-- Altitudes minimales de guidage : secteurs publiés par le SIA et, au-delà, valeurs calculées depuis le relief.
+- Altitudes minimales de guidage : secteurs publiés par le SIA ou la FAA et, ailleurs, valeurs calculées depuis le relief (1000 ft au-dessus de l'obstacle, 2000 ft en montagne).
 
 | Niveau | Arrivées par heure | Aides au départ | Pause |
 |---|---|---|---|
@@ -54,20 +61,33 @@ npm run build    # site statique dans dist/
 
 On peut aussi tirer depuis un avion sur la carte pour lui donner un cap. `Espace` met en pause, `Échap` désélectionne.
 
+## Radio et voix
+
+Le bouton **Radio** règle la langue de la fréquence, la voix et le micro. Tout est désactivé au départ.
+
+- **Phraséologie** : en France et à Genève, les équipages francophones parlent français et les autres anglais ; ailleurs, tout est en anglais. Les tournures suivent le pays : « descendez 4000 pieds, QNH 1013 », « descend to altitude 4000 feet », « descend and maintain 4,000 ». Un réglage met tout en français.
+- **Écouter** (synthèse vocale) : tous les navigateurs récents, avec les voix installées sur l'appareil. Une voix par avion, si le système en propose plusieurs.
+- **Parler** (reconnaissance vocale) : Chrome, Edge et Safari ; pas Firefox. Maintenir « Parler » ou `Ctrl` droit, et relâcher à la fin de la phrase, en français ou en anglais : « Air France 1234, tournez à gauche cap 210, descendez 4000 pieds ». L'ordre part aussitôt ; le collationnement du pilote montre ce qui a été compris.
+- **Vie privée** : le site n'enregistre rien, mais le navigateur peut envoyer l'audio à son éditeur pour le transcrire.
+
 ## Organisation
 
 - `src/core/` : le moteur, sans aucune dépendance au navigateur. Pas de temps fixe et hasard à graine : même graine, même partie.
-- `src/ui/`, `src/main.ts` : l'affichage radar (Canvas 2D) et le panneau.
-- `src/data/` : fichiers **générés**, trois par aéroport (données, fond de carte, altitudes minimales).
-- `tools/` : `npm run data` reconstruit `src/data/` depuis les sources. `node tools/extract-mva.mjs` relit d'abord les cartes d'altitudes minimales, si elles ont changé (demande `poppler-utils`).
+- `src/core/phraseology.ts` : ce que disent contrôleur et pilotes ; `speech.ts` : de la phrase entendue à la commande.
+- `src/ui/`, `src/main.ts` : l'affichage radar (Canvas 2D), le panneau et la voix.
+- `src/data/` : fichiers **générés**, trois par aéroport (données, fond de carte, altitudes minimales). Les deux derniers se chargent quand on choisit le terrain.
+- `tools/` : `npm run data` reconstruit `src/data/` depuis les sources (`npm run data -- KJFK` pour un seul aéroport ; demande `unzip`). `tools/sources/` contient un lecteur par source : SIA, FAA, données ouvertes. `node tools/extract-mva.mjs` relit d'abord les cartes d'altitudes minimales, si elles ont changé (demande `poppler-utils`).
 
 ### Ajouter un aéroport
 
-1. Recopier les tableaux « DATA STAR » de l'AIP dans `tools/routes/<OACI>.json`.
-2. Décrire l'aéroport et ses remises de gaz dans `tools/airports.mjs`, sa carte AMG ou MVA dans `tools/extract-mva.mjs`.
-3. Lancer `node tools/extract-mva.mjs` puis `npm run data`, puis l'importer dans `src/data/index.ts` et lui donner un trafic dans `src/core/fleet.ts`.
+1. Le décrire dans `tools/airports.mjs`, avec sa source.
+   - `faa` (États-Unis) : choisir les arrivées et la carte MVA, le reste est lu dans les fichiers de la FAA.
+   - `sia` (France) : recopier aussi les tableaux « DATA STAR » de l'AIP dans `tools/routes/<OACI>.json`, et ajouter sa carte AMG ou MVA dans `tools/extract-mva.mjs`, à lancer d'abord.
+   - `open` (ailleurs) : pistes et balises d'OurAirports, arrivées simplifiées tracées entre de vrais points.
+2. Lancer `npm run data -- <OACI>`.
+3. L'ajouter à la liste de `src/data/index.ts` et lui donner un trafic dans `src/core/fleet.ts`.
 
-Les tests comparent chaque segment d'arrivée au cap et à la distance publiés.
+Les tests comparent chaque segment d'arrivée au cap et à la distance publiés, et mènent un avion de chaque arrivée jusqu'à la piste.
 
 ## Publication sur GitHub Pages
 
@@ -75,7 +95,10 @@ Les tests comparent chaque segment d'arrivée au cap et à la distance publiés.
 
 ## Sources
 
-- Pistes, points, arrivées, fréquences, ILS, remises de gaz, altitudes minimales : [Service de l'information aéronautique](https://www.sia.aviation-civile.gouv.fr), AIP France, cycle du 24 décembre 2026.
-- Cours d'eau : IGN, BD CARTO.
+- France : [Service de l'information aéronautique](https://www.sia.aviation-civile.gouv.fr), AIP France, cycle du 24 décembre 2026.
+- États-Unis : FAA, [CIFP](https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/cifp/) et [Minimum Vectoring Altitude Charts](https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/mva_mia/), domaine public.
+- Londres, Genève et noms des balises : [OurAirports](https://ourairports.com/data/), domaine public.
+- Phraséologie : manuel de phraséologie de la DSNA (publié par le SIA), CAP 413 (Royaume-Uni), [FAA JO 7110.65](https://www.faa.gov/air_traffic/publications/atpubs/atc_html/).
+- Cours d'eau et lacs : IGN, BD CARTO ; [Natural Earth](https://www.naturalearthdata.com), domaine public.
 - Relief et trait de côte : [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen), à partir de SRTM, GMTED2010, ETOPO1 et EU-DEM (données Copernicus).
 - Police : [B612](https://github.com/polarsys/b612), conçue pour les cockpits Airbus, licence OFL.

@@ -10,10 +10,28 @@ const [Y, M, D] = AIRAC.split('-');
 const MONTH = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][M - 1];
 export const EAIP = `https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_${D}_${MONTH}_${Y}/FRANCE/AIRAC-${AIRAC}/html/eAIP/`;
 
+export const cachePath = (url) => CACHE + createHash('sha1').update(url).digest('hex');
+export const round = (v, d) => Number(v.toFixed(d));
+
+/** Associe les deux extrémités de chaque piste : 04L avec 22R, etc. */
+export function pairRunways(ends) {
+  const flip = { L: 'R', R: 'L', C: 'C' };
+  const out = [];
+  for (const a of ends.values()) {
+    const num = parseInt(a.id, 10);
+    if (num > 18) continue;
+    const other = String(num + 18).padStart(2, '0') + (flip[a.id.slice(2)] ?? '');
+    const b = ends.get(other);
+    if (!b) throw new Error(`Piste ${a.id} sans extrémité ${other}`);
+    out.push([a, b]);
+  }
+  return out;
+}
+
 /** Télécharge une fois, puis relit depuis .cache/. */
 export async function get(url) {
   await mkdir(CACHE, { recursive: true });
-  const file = CACHE + createHash('sha1').update(url).digest('hex');
+  const file = cachePath(url);
   if (existsSync(file)) return readFile(file);
   for (let attempt = 1; ; attempt++) {
     try {

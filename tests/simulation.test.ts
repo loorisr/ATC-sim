@@ -4,7 +4,7 @@ import { LEVELS, Simulation } from '../src/core/simulation.ts';
 import { AIRPORTS } from '../src/data/index.ts';
 import { airportOf } from './helpers.ts';
 
-const CASES = AIRPORTS.flatMap(({ data }) => data.configs.map((c) => [data.icao, c.id] as const));
+const CASES = AIRPORTS.flatMap((data) => data.configs.map((c) => [data.icao, c.id] as const));
 const make = (icao: string, configId: string, level = LEVELS[3]!, seed = 7) =>
   new Simulation({ airport: airportOf(icao), configId, level, seed });
 

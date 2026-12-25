@@ -1,0 +1,1231 @@
+{
+ "icao": "KATL",
+ "name": "Atlanta Hartsfield-Jackson",
+ "shortName": "Atlanta",
+ "country": "États-Unis",
+ "phraseology": "faa",
+ "facility": {
+  "en": "Atlanta Approach",
+  "frequency": "127.9"
+ },
+ "tower": {
+  "en": "Atlanta Tower",
+  "frequency": "119.1"
+ },
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 33.6367,
+  "lon": -84.427864
+ },
+ "magVar": -5,
+ "transitionAltitude": 18000,
+ "range": {
+  "handover": 50,
+  "exit": 75
+ },
+ "runways": [
+  [
+   {
+    "id": "08L",
+    "lat": 33.649533,
+    "lon": -84.439025,
+    "elevation": 1015
+   },
+   {
+    "id": "26R",
+    "lat": 33.649542,
+    "lon": -84.409453,
+    "elevation": 990
+   }
+  ],
+  [
+   {
+    "id": "08R",
+    "lat": 33.646786,
+    "lon": -84.438361,
+    "elevation": 1024
+   },
+   {
+    "id": "26L",
+    "lat": 33.646794,
+    "lon": -84.405508,
+    "elevation": 995
+   }
+  ],
+  [
+   {
+    "id": "09L",
+    "lat": 33.634706,
+    "lon": -84.447967,
+    "elevation": 1019
+   },
+   {
+    "id": "27R",
+    "lat": 33.634703,
+    "lon": -84.407261,
+    "elevation": 978,
+    "landing": {
+     "lat": 33.634703,
+     "lon": -84.408908
+    }
+   }
+  ],
+  [
+   {
+    "id": "09R",
+    "lat": 33.631814,
+    "lon": -84.447967,
+    "elevation": 1026
+   },
+   {
+    "id": "27L",
+    "lat": 33.631822,
+    "lon": -84.4184,
+    "elevation": 985
+   }
+  ],
+  [
+   {
+    "id": "10",
+    "lat": 33.620272,
+    "lon": -84.447878,
+    "elevation": 1000
+   },
+   {
+    "id": "28",
+    "lat": 33.620286,
+    "lon": -84.418317,
+    "elevation": 998
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "KPDK",
+   "line": [
+    33.868944,
+    -84.305594,
+    33.878583,
+    -84.301269
+   ]
+  },
+  {
+   "airport": "KPDK",
+   "line": [
+    33.868592,
+    -84.303992,
+    33.884034,
+    -84.29707
+   ]
+  },
+  {
+   "airport": "KPDK",
+   "line": [
+    33.882675,
+    -84.305492,
+    33.872611,
+    -84.300464
+   ]
+  },
+  {
+   "airport": "KFTY",
+   "line": [
+    33.778692,
+    -84.530092,
+    33.781547,
+    -84.511322
+   ]
+  },
+  {
+   "airport": "KMGE",
+   "line": [
+    33.919122,
+    -84.532181,
+    33.911439,
+    -84.500528
+   ]
+  }
+ ],
+ "fixes": {
+  "FLASK": {
+   "lat": 37.017756,
+   "lon": -80.316283,
+   "kind": "fix"
+  },
+  "YEOLD": {
+   "lat": 36.322081,
+   "lon": -81.197025,
+   "kind": "fix"
+  },
+  "SCHUL": {
+   "lat": 35.792497,
+   "lon": -81.852953,
+   "kind": "fix"
+  },
+  "TDUNN": {
+   "lat": 35.425508,
+   "lon": -82.290406,
+   "kind": "fix"
+  },
+  "WLLSN": {
+   "lat": 35.161011,
+   "lon": -82.618164,
+   "kind": "fix"
+  },
+  "MHONY": {
+   "lat": 34.937931,
+   "lon": -82.88265,
+   "kind": "fix"
+  },
+  "TEDGE": {
+   "lat": 34.750672,
+   "lon": -83.099256,
+   "kind": "fix"
+  },
+  "GBAKE": {
+   "lat": 34.557647,
+   "lon": -83.321044,
+   "kind": "fix"
+  },
+  "WINNG": {
+   "lat": 34.290317,
+   "lon": -83.627514,
+   "kind": "fix"
+  },
+  "OZZZI": {
+   "lat": 34.095633,
+   "lon": -83.834486,
+   "kind": "fix"
+  },
+  "HAARY": {
+   "lat": 33.970961,
+   "lon": -83.968189,
+   "kind": "fix"
+  },
+  "CALLA": {
+   "lat": 33.922906,
+   "lon": -83.966172,
+   "kind": "fix"
+  },
+  "POSEY": {
+   "lat": 33.754042,
+   "lon": -83.959111,
+   "kind": "fix"
+  },
+  "ZELOW": {
+   "lat": 33.648958,
+   "lon": -84.011353,
+   "kind": "fix"
+  },
+  "HAINZ": {
+   "lat": 33.649267,
+   "lon": -84.130342,
+   "kind": "fix"
+  },
+  "HLRRY": {
+   "lat": 37.075,
+   "lon": -82.320247,
+   "kind": "fix"
+  },
+  "ADEIN": {
+   "lat": 36.249747,
+   "lon": -82.783031,
+   "kind": "fix"
+  },
+  "PUPDG": {
+   "lat": 35.775022,
+   "lon": -83.061156,
+   "kind": "fix"
+  },
+  "ALADY": {
+   "lat": 35.436714,
+   "lon": -83.257328,
+   "kind": "fix"
+  },
+  "WEALL": {
+   "lat": 35.071217,
+   "lon": -83.463453,
+   "kind": "fix"
+  },
+  "KNOWW": {
+   "lat": 34.633622,
+   "lon": -83.714511,
+   "kind": "fix"
+  },
+  "STRWY": {
+   "lat": 34.329264,
+   "lon": -83.887989,
+   "kind": "fix"
+  },
+  "ONDRE": {
+   "lat": 34.194119,
+   "lon": -83.973558,
+   "kind": "fix"
+  },
+  "SMELY": {
+   "lat": 33.999994,
+   "lon": -84.095931,
+   "kind": "fix"
+  },
+  "ANVAL": {
+   "lat": 33.915197,
+   "lon": -84.048658,
+   "kind": "fix"
+  },
+  "SLVAA": {
+   "lat": 33.631181,
+   "lon": -84.001219,
+   "kind": "fix"
+  },
+  "ROMMM": {
+   "lat": 33.631383,
+   "lon": -84.070083,
+   "kind": "fix"
+  },
+  "BBABE": {
+   "lat": 34.790997,
+   "lon": -85.5751,
+   "kind": "fix"
+  },
+  "LEMKE": {
+   "lat": 34.360097,
+   "lon": -85.170033,
+   "kind": "fix"
+  },
+  "CHPPR": {
+   "lat": 34.143831,
+   "lon": -84.968775,
+   "kind": "fix"
+  },
+  "MRCHH": {
+   "lat": 34.012517,
+   "lon": -84.844497,
+   "kind": "fix"
+  },
+  "HIDRO": {
+   "lat": 33.956314,
+   "lon": -84.791461,
+   "kind": "fix"
+  },
+  "RAIIN": {
+   "lat": 33.732947,
+   "lon": -84.581581,
+   "kind": "fix"
+  },
+  "KLOWD": {
+   "lat": 33.732953,
+   "lon": -84.434603,
+   "kind": "fix"
+  },
+  "SWEPT": {
+   "lat": 33.732939,
+   "lon": -84.305314,
+   "kind": "fix"
+  },
+  "KYMMY": {
+   "lat": 33.733081,
+   "lon": -84.138797,
+   "kind": "fix"
+  },
+  "KEAVY": {
+   "lat": 33.733183,
+   "lon": -84.038875,
+   "kind": "fix"
+  },
+  "JKSON": {
+   "lat": 34.336933,
+   "lon": -86.149994,
+   "kind": "fix"
+  },
+  "MADDX": {
+   "lat": 34.140022,
+   "lon": -85.397886,
+   "kind": "fix"
+  },
+  "GLAVN": {
+   "lat": 34.049917,
+   "lon": -85.051283,
+   "kind": "fix"
+  },
+  "STHRN": {
+   "lat": 33.922267,
+   "lon": -84.9187,
+   "kind": "fix"
+  },
+  "HOGGG": {
+   "lat": 33.732589,
+   "lon": -84.722789,
+   "kind": "fix"
+  },
+  "GOLLM": {
+   "lat": 31.853367,
+   "lon": -85.372989,
+   "kind": "fix"
+  },
+  "ROHUN": {
+   "lat": 32.226953,
+   "lon": -85.325186,
+   "kind": "fix"
+  },
+  "AZZOG": {
+   "lat": 32.785844,
+   "lon": -85.250197,
+   "kind": "fix"
+  },
+  "SMAWG": {
+   "lat": 33.023758,
+   "lon": -85.221956,
+   "kind": "fix"
+  },
+  "HOBTT": {
+   "lat": 33.179289,
+   "lon": -85.020361,
+   "kind": "fix"
+  },
+  "ENSLL": {
+   "lat": 33.319192,
+   "lon": -84.838044,
+   "kind": "fix"
+  },
+  "EAGYL": {
+   "lat": 33.536792,
+   "lon": -84.584583,
+   "kind": "fix"
+  },
+  "SHURT": {
+   "lat": 33.536842,
+   "lon": -84.430481,
+   "kind": "fix"
+  },
+  "FOGER": {
+   "lat": 33.536892,
+   "lon": -84.307328,
+   "kind": "fix"
+  },
+  "HITTT": {
+   "lat": 33.537025,
+   "lon": -84.134778,
+   "kind": "fix"
+  },
+  "YURII": {
+   "lat": 33.537131,
+   "lon": -84.035442,
+   "kind": "fix"
+  },
+  "LARZZ": {
+   "lat": 32.379742,
+   "lon": -82.978103,
+   "kind": "fix"
+  },
+  "NEWHP": {
+   "lat": 32.589389,
+   "lon": -83.194217,
+   "kind": "fix"
+  },
+  "FORCC": {
+   "lat": 32.947039,
+   "lon": -83.566969,
+   "kind": "fix"
+  },
+  "SITTH": {
+   "lat": 33.190511,
+   "lon": -83.822542,
+   "kind": "fix"
+  },
+  "TIZZY": {
+   "lat": 33.336806,
+   "lon": -84.0136,
+   "kind": "fix"
+  },
+  "LAYUH": {
+   "lat": 33.306381,
+   "lon": -82.876517,
+   "kind": "fix"
+  },
+  "FLKNN": {
+   "lat": 33.238244,
+   "lon": -83.440478,
+   "kind": "fix"
+  },
+  "CHWEE": {
+   "lat": 33.200181,
+   "lon": -83.744133,
+   "kind": "fix"
+  },
+  "JJEDI": {
+   "lat": 33.190394,
+   "lon": -83.822711,
+   "kind": "fix"
+  },
+  "DAFII": {
+   "lat": 33.293567,
+   "lon": -83.945611,
+   "kind": "fix"
+  },
+  "GRHAM": {
+   "lat": 33.363022,
+   "lon": -84.028742,
+   "kind": "fix"
+  },
+  "POOBA": {
+   "lat": 33.461644,
+   "lon": -84.030803,
+   "kind": "fix"
+  },
+  "BSHOP": {
+   "lat": 33.843758,
+   "lon": -84.856189,
+   "kind": "fix"
+  },
+  "NAVVY": {
+   "lat": 33.739178,
+   "lon": -84.897292,
+   "kind": "fix"
+  },
+  "ANDIY": {
+   "lat": 33.630936,
+   "lon": -84.86295,
+   "kind": "fix"
+  },
+  "DFINS": {
+   "lat": 33.631178,
+   "lon": -84.793886,
+   "kind": "fix"
+  },
+  "YABBA": {
+   "lat": 33.847794,
+   "lon": -84.909928,
+   "kind": "fix"
+  },
+  "LARII": {
+   "lat": 33.648642,
+   "lon": -84.857686,
+   "kind": "fix"
+  },
+  "JAAJJ": {
+   "lat": 33.649117,
+   "lon": -84.710147,
+   "kind": "fix"
+  },
+  "KILRR": {
+   "lat": 33.732736,
+   "lon": -84.137789,
+   "kind": "fix"
+  },
+  "GAASS": {
+   "lat": 33.732978,
+   "lon": -84.279736,
+   "kind": "fix"
+  },
+  "KUNFU": {
+   "lat": 33.732942,
+   "lon": -84.564678,
+   "kind": "fix"
+  },
+  "TRAPE": {
+   "lat": 33.732592,
+   "lon": -84.716167,
+   "kind": "fix"
+  },
+  "SNEVE": {
+   "lat": 33.732314,
+   "lon": -84.816086,
+   "kind": "fix"
+  },
+  "GNDLF": {
+   "lat": 33.11755,
+   "lon": -85.070931,
+   "kind": "fix"
+  },
+  "HALRR": {
+   "lat": 33.15825,
+   "lon": -85.004756,
+   "kind": "fix"
+  },
+  "SHULR": {
+   "lat": 33.240514,
+   "lon": -84.871633,
+   "kind": "fix"
+  },
+  "JNGLE": {
+   "lat": 33.299956,
+   "lon": -84.8299,
+   "kind": "fix"
+  },
+  "QUBIT": {
+   "lat": 33.452764,
+   "lon": -84.829897,
+   "kind": "fix"
+  },
+  "FRYES": {
+   "lat": 33.536933,
+   "lon": -84.276361,
+   "kind": "fix"
+  },
+  "REMAC": {
+   "lat": 33.536814,
+   "lon": -84.548778,
+   "kind": "fix"
+  },
+  "DACTL": {
+   "lat": 33.536567,
+   "lon": -84.716167,
+   "kind": "fix"
+  },
+  "STUMP": {
+   "lat": 33.536428,
+   "lon": -84.816086,
+   "kind": "fix"
+  }
+ },
+ "cities": [
+  {
+   "name": "Atlanta",
+   "lat": 33.749,
+   "lon": -84.388
+  },
+  {
+   "name": "Marietta",
+   "lat": 33.953,
+   "lon": -84.55
+  },
+  {
+   "name": "Athens",
+   "lat": 33.961,
+   "lon": -83.378
+  },
+  {
+   "name": "Macon",
+   "lat": 32.841,
+   "lon": -83.632
+  },
+  {
+   "name": "Columbus",
+   "lat": 32.461,
+   "lon": -84.988
+  },
+  {
+   "name": "Rome",
+   "lat": 34.257,
+   "lon": -85.165
+  },
+  {
+   "name": "Gainesville",
+   "lat": 34.298,
+   "lon": -83.824
+  },
+  {
+   "name": "Anniston",
+   "lat": 33.66,
+   "lon": -85.832
+  }
+ ],
+ "ils": [
+  {
+   "runway": "10",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000,
+    "heading": 120,
+    "turn": "right"
+   }
+  },
+  {
+   "runway": "28",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000,
+    "heading": 215,
+    "turn": "left"
+   }
+  },
+  {
+   "runway": "26R",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000,
+    "heading": 330,
+    "turn": "right"
+   }
+  },
+  {
+   "runway": "27L",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000
+   }
+  },
+  {
+   "runway": "08L",
+   "glide": 3,
+   "missed": {
+    "altitude": 3500,
+    "heading": 360,
+    "turn": "left"
+   }
+  },
+  {
+   "runway": "09R",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000
+   }
+  }
+ ],
+ "configs": [
+  {
+   "id": "west",
+   "label": "26R, 27L et 28, face à l'ouest",
+   "landing": [
+    "26R",
+    "27L",
+    "28"
+   ],
+   "stars": [
+    {
+     "id": "OZZZI2",
+     "legs": [
+      {
+       "fix": "FLASK"
+      },
+      {
+       "fix": "YEOLD"
+      },
+      {
+       "fix": "SCHUL"
+      },
+      {
+       "fix": "TDUNN"
+      },
+      {
+       "fix": "WLLSN"
+      },
+      {
+       "fix": "MHONY"
+      },
+      {
+       "fix": "TEDGE"
+      },
+      {
+       "fix": "GBAKE"
+      },
+      {
+       "fix": "WINNG"
+      },
+      {
+       "fix": "OZZZI"
+      },
+      {
+       "fix": "HAARY"
+      },
+      {
+       "fix": "CALLA",
+       "min": 9000,
+       "max": 9000
+      },
+      {
+       "fix": "POSEY",
+       "min": 8000
+      },
+      {
+       "fix": "ZELOW",
+       "min": 5000
+      },
+      {
+       "fix": "HAINZ",
+       "min": 5000
+      }
+     ]
+    },
+    {
+     "id": "ONDRE1",
+     "legs": [
+      {
+       "fix": "HLRRY"
+      },
+      {
+       "fix": "ADEIN"
+      },
+      {
+       "fix": "PUPDG"
+      },
+      {
+       "fix": "ALADY"
+      },
+      {
+       "fix": "WEALL"
+      },
+      {
+       "fix": "KNOWW"
+      },
+      {
+       "fix": "STRWY"
+      },
+      {
+       "fix": "ONDRE",
+       "min": 13000,
+       "max": 13000
+      },
+      {
+       "fix": "SMELY"
+      },
+      {
+       "fix": "ANVAL",
+       "min": 9000,
+       "max": 9000
+      },
+      {
+       "fix": "POSEY",
+       "min": 8000
+      },
+      {
+       "fix": "SLVAA",
+       "min": 7000
+      },
+      {
+       "fix": "ROMMM",
+       "min": 6000
+      }
+     ]
+    },
+    {
+     "id": "CHPPR1",
+     "legs": [
+      {
+       "fix": "BBABE"
+      },
+      {
+       "fix": "LEMKE"
+      },
+      {
+       "fix": "CHPPR",
+       "min": 13000,
+       "max": 13000
+      },
+      {
+       "fix": "MRCHH"
+      },
+      {
+       "fix": "HIDRO"
+      },
+      {
+       "fix": "RAIIN"
+      },
+      {
+       "fix": "KLOWD"
+      },
+      {
+       "fix": "SWEPT"
+      },
+      {
+       "fix": "KYMMY"
+      },
+      {
+       "fix": "KEAVY"
+      }
+     ]
+    },
+    {
+     "id": "GLAVN2",
+     "legs": [
+      {
+       "fix": "JKSON"
+      },
+      {
+       "fix": "MADDX"
+      },
+      {
+       "fix": "GLAVN"
+      },
+      {
+       "fix": "STHRN"
+      },
+      {
+       "fix": "HOGGG"
+      },
+      {
+       "fix": "RAIIN"
+      },
+      {
+       "fix": "KLOWD"
+      },
+      {
+       "fix": "SWEPT"
+      },
+      {
+       "fix": "KYMMY"
+      },
+      {
+       "fix": "KEAVY"
+      }
+     ]
+    },
+    {
+     "id": "HOBTT3",
+     "legs": [
+      {
+       "fix": "GOLLM"
+      },
+      {
+       "fix": "ROHUN",
+       "min": 24000
+      },
+      {
+       "fix": "AZZOG"
+      },
+      {
+       "fix": "SMAWG",
+       "min": 17000
+      },
+      {
+       "fix": "HOBTT",
+       "min": 14000
+      },
+      {
+       "fix": "ENSLL",
+       "min": 12000,
+       "max": 12000
+      },
+      {
+       "fix": "EAGYL"
+      },
+      {
+       "fix": "SHURT"
+      },
+      {
+       "fix": "FOGER"
+      },
+      {
+       "fix": "HITTT"
+      },
+      {
+       "fix": "YURII"
+      }
+     ]
+    },
+    {
+     "id": "SITTH3",
+     "legs": [
+      {
+       "fix": "LARZZ",
+       "min": 24000
+      },
+      {
+       "fix": "NEWHP"
+      },
+      {
+       "fix": "FORCC"
+      },
+      {
+       "fix": "SITTH",
+       "min": 14000
+      },
+      {
+       "fix": "TIZZY",
+       "min": 12000,
+       "max": 12000
+      }
+     ]
+    },
+    {
+     "id": "JJEDI4",
+     "legs": [
+      {
+       "fix": "LAYUH"
+      },
+      {
+       "fix": "FLKNN",
+       "min": 14000,
+       "ias": 280
+      },
+      {
+       "fix": "CHWEE",
+       "min": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "JJEDI",
+       "min": 10000,
+       "ias": 250
+      },
+      {
+       "fix": "DAFII",
+       "min": 8000,
+       "max": 8000
+      },
+      {
+       "fix": "GRHAM"
+      },
+      {
+       "fix": "POOBA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "east",
+   "label": "08L, 09R et 10, face à l'est",
+   "landing": [
+    "08L",
+    "09R",
+    "10"
+   ],
+   "stars": [
+    {
+     "id": "CHPPR1",
+     "legs": [
+      {
+       "fix": "BBABE"
+      },
+      {
+       "fix": "LEMKE"
+      },
+      {
+       "fix": "CHPPR",
+       "min": 13000,
+       "max": 13000
+      },
+      {
+       "fix": "MRCHH"
+      },
+      {
+       "fix": "BSHOP",
+       "min": 9000,
+       "max": 9000
+      },
+      {
+       "fix": "NAVVY",
+       "min": 8000
+      },
+      {
+       "fix": "ANDIY",
+       "min": 7000
+      },
+      {
+       "fix": "DFINS",
+       "min": 6000
+      }
+     ]
+    },
+    {
+     "id": "GLAVN2",
+     "legs": [
+      {
+       "fix": "JKSON"
+      },
+      {
+       "fix": "MADDX"
+      },
+      {
+       "fix": "GLAVN"
+      },
+      {
+       "fix": "STHRN"
+      },
+      {
+       "fix": "YABBA",
+       "min": 9000,
+       "max": 9000
+      },
+      {
+       "fix": "NAVVY",
+       "min": 8000
+      },
+      {
+       "fix": "LARII",
+       "min": 5000
+      },
+      {
+       "fix": "JAAJJ",
+       "min": 5000
+      }
+     ]
+    },
+    {
+     "id": "OZZZI2",
+     "legs": [
+      {
+       "fix": "FLASK"
+      },
+      {
+       "fix": "YEOLD"
+      },
+      {
+       "fix": "SCHUL"
+      },
+      {
+       "fix": "TDUNN"
+      },
+      {
+       "fix": "WLLSN"
+      },
+      {
+       "fix": "MHONY"
+      },
+      {
+       "fix": "TEDGE"
+      },
+      {
+       "fix": "GBAKE"
+      },
+      {
+       "fix": "WINNG"
+      },
+      {
+       "fix": "OZZZI"
+      },
+      {
+       "fix": "HAARY"
+      },
+      {
+       "fix": "KILRR"
+      },
+      {
+       "fix": "GAASS"
+      },
+      {
+       "fix": "KLOWD"
+      },
+      {
+       "fix": "KUNFU"
+      },
+      {
+       "fix": "TRAPE"
+      },
+      {
+       "fix": "SNEVE"
+      }
+     ]
+    },
+    {
+     "id": "ONDRE1",
+     "legs": [
+      {
+       "fix": "HLRRY"
+      },
+      {
+       "fix": "ADEIN"
+      },
+      {
+       "fix": "PUPDG"
+      },
+      {
+       "fix": "ALADY"
+      },
+      {
+       "fix": "WEALL"
+      },
+      {
+       "fix": "KNOWW"
+      },
+      {
+       "fix": "STRWY"
+      },
+      {
+       "fix": "ONDRE",
+       "min": 13000,
+       "max": 13000
+      },
+      {
+       "fix": "SMELY"
+      },
+      {
+       "fix": "GAASS"
+      },
+      {
+       "fix": "KLOWD"
+      },
+      {
+       "fix": "KUNFU"
+      },
+      {
+       "fix": "TRAPE"
+      },
+      {
+       "fix": "SNEVE"
+      }
+     ]
+    },
+    {
+     "id": "GNDLF3",
+     "legs": [
+      {
+       "fix": "GOLLM"
+      },
+      {
+       "fix": "ROHUN",
+       "min": 24000
+      },
+      {
+       "fix": "AZZOG"
+      },
+      {
+       "fix": "SMAWG"
+      },
+      {
+       "fix": "GNDLF",
+       "min": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "HALRR",
+       "min": 10000,
+       "ias": 250
+      },
+      {
+       "fix": "SHULR",
+       "min": 8000,
+       "max": 8000
+      },
+      {
+       "fix": "JNGLE"
+      },
+      {
+       "fix": "QUBIT"
+      }
+     ]
+    },
+    {
+     "id": "SITTH3",
+     "legs": [
+      {
+       "fix": "LARZZ",
+       "min": 24000
+      },
+      {
+       "fix": "NEWHP"
+      },
+      {
+       "fix": "FORCC"
+      },
+      {
+       "fix": "SITTH",
+       "min": 14000
+      },
+      {
+       "fix": "TIZZY",
+       "min": 12000,
+       "max": 12000
+      },
+      {
+       "fix": "FRYES"
+      },
+      {
+       "fix": "SHURT"
+      },
+      {
+       "fix": "REMAC"
+      },
+      {
+       "fix": "DACTL"
+      },
+      {
+       "fix": "STUMP"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,403 @@
+{
+ "icao": "EGLL",
+ "name": "Londres Heathrow",
+ "shortName": "Londres",
+ "country": "Royaume-Uni",
+ "simplified": true,
+ "phraseology": "icao",
+ "facility": {
+  "en": "Heathrow Director",
+  "frequency": "119.730"
+ },
+ "tower": {
+  "en": "Heathrow Tower",
+  "frequency": "118.505"
+ },
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 51.470748,
+  "lon": -0.459909
+ },
+ "magVar": 1,
+ "transitionAltitude": 6000,
+ "range": {
+  "handover": 50,
+  "exit": 75
+ },
+ "runways": [
+  [
+   {
+    "id": "09L",
+    "lat": 51.47749,
+    "lon": -0.489439,
+    "elevation": 79,
+    "landing": {
+     "lat": 51.477505,
+     "lon": -0.485004
+    }
+   },
+   {
+    "id": "27R",
+    "lat": 51.477681,
+    "lon": -0.433227,
+    "elevation": 78
+   }
+  ],
+  [
+   {
+    "id": "09R",
+    "lat": 51.46478,
+    "lon": -0.486808,
+    "elevation": 75,
+    "landing": {
+     "lat": 51.464795,
+     "lon": -0.482348
+    }
+   },
+   {
+    "id": "27L",
+    "lat": 51.464957,
+    "lon": -0.434048,
+    "elevation": 77
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "EGKK",
+   "line": [
+    51.146893,
+    -0.212599,
+    51.151825,
+    -0.176795
+   ]
+  },
+  {
+   "airport": "EGKK",
+   "line": [
+    51.145103,
+    -0.212345,
+    51.151493,
+    -0.165992
+   ]
+  },
+  {
+   "airport": "EGLC",
+   "line": [
+    51.505576,
+    0.044333,
+    51.504894,
+    0.066026
+   ]
+  },
+  {
+   "airport": "EGGW",
+   "line": [
+    51.872002,
+    -0.38355,
+    51.877201,
+    -0.353333
+   ]
+  },
+  {
+   "airport": "EGSS",
+   "line": [
+    51.875081,
+    0.219933,
+    51.895166,
+    0.25005
+   ]
+  },
+  {
+   "airport": "EGLF",
+   "line": [
+    51.270599365234375,
+    -0.7920439839363098,
+    51.280799865722656,
+    -0.7611619830131531
+   ]
+  }
+ ],
+ "fixes": {
+  "HON": {
+   "lat": 52.3567008972168,
+   "lon": -1.6636099815368652,
+   "kind": "navaid",
+   "name": "Honiley"
+  },
+  "BNN": {
+   "lat": 51.72610092163086,
+   "lon": -0.5497220158576965,
+   "kind": "navaid",
+   "name": "Bovingdon"
+  },
+  "CLN": {
+   "lat": 51.8484001159668,
+   "lon": 1.1476099491119385,
+   "kind": "navaid",
+   "name": "Clacton"
+  },
+  "LAM": {
+   "lat": 51.64609909057617,
+   "lon": 0.15166699886322021,
+   "kind": "navaid",
+   "name": "Lambourne"
+  },
+  "DVR": {
+   "lat": 51.162498474121094,
+   "lon": 1.3591699600219727,
+   "kind": "navaid",
+   "name": "Dover"
+  },
+  "BIG": {
+   "lat": 51.33089828491211,
+   "lon": 0.034811001271009445,
+   "kind": "navaid",
+   "name": "Biggin"
+  },
+  "BCN": {
+   "lat": 51.72560119628906,
+   "lon": -3.2630600929260254,
+   "kind": "navaid",
+   "name": "Brecon"
+  },
+  "CPT": {
+   "lat": 51.49169921875,
+   "lon": -1.2197200059890747,
+   "kind": "navaid",
+   "name": "Compton"
+  },
+  "OCK": {
+   "lat": 51.30500030517578,
+   "lon": -0.4472219944000244,
+   "kind": "navaid",
+   "name": "Ockham"
+  },
+  "SFD": {
+   "lat": 50.76060104370117,
+   "lon": 0.12194400280714035,
+   "kind": "navaid",
+   "name": "Seaford"
+  }
+ },
+ "cities": [
+  {
+   "name": "Londres",
+   "lat": 51.507,
+   "lon": -0.128
+  },
+  {
+   "name": "Reading",
+   "lat": 51.454,
+   "lon": -0.973
+  },
+  {
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258
+  },
+  {
+   "name": "Luton",
+   "lat": 51.879,
+   "lon": -0.418
+  },
+  {
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119
+  },
+  {
+   "name": "Brighton",
+   "lat": 50.823,
+   "lon": -0.137
+  },
+  {
+   "name": "Southampton",
+   "lat": 50.905,
+   "lon": -1.404
+  },
+  {
+   "name": "Southend",
+   "lat": 51.54,
+   "lon": 0.711
+  }
+ ],
+ "ils": [
+  {
+   "runway": "27R",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000
+   }
+  },
+  {
+   "runway": "27L",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000
+   }
+  },
+  {
+   "runway": "09L",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000
+   }
+  },
+  {
+   "runway": "09R",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000
+   }
+  }
+ ],
+ "configs": [
+  {
+   "id": "west",
+   "label": "27R et 27L, face à l'ouest",
+   "landing": [
+    "27R",
+    "27L"
+   ],
+   "stars": [
+    {
+     "id": "HON-BNN",
+     "legs": [
+      {
+       "fix": "HON"
+      },
+      {
+       "fix": "BNN",
+       "min": 7000
+      }
+     ]
+    },
+    {
+     "id": "CLN-LAM",
+     "legs": [
+      {
+       "fix": "CLN"
+      },
+      {
+       "fix": "LAM",
+       "min": 7000
+      }
+     ]
+    },
+    {
+     "id": "DVR-BIG",
+     "legs": [
+      {
+       "fix": "DVR"
+      },
+      {
+       "fix": "BIG",
+       "min": 7000
+      }
+     ]
+    },
+    {
+     "id": "BCN-OCK",
+     "legs": [
+      {
+       "fix": "BCN"
+      },
+      {
+       "fix": "CPT"
+      },
+      {
+       "fix": "OCK",
+       "min": 7000
+      }
+     ]
+    },
+    {
+     "id": "SFD-OCK",
+     "legs": [
+      {
+       "fix": "SFD"
+      },
+      {
+       "fix": "OCK",
+       "min": 7000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "east",
+   "label": "09L et 09R, face à l'est",
+   "landing": [
+    "09L",
+    "09R"
+   ],
+   "stars": [
+    {
+     "id": "HON-BNN",
+     "legs": [
+      {
+       "fix": "HON"
+      },
+      {
+       "fix": "BNN",
+       "min": 7000
+      }
+     ]
+    },
+    {
+     "id": "CLN-LAM",
+     "legs": [
+      {
+       "fix": "CLN"
+      },
+      {
+       "fix": "LAM",
+       "min": 7000
+      }
+     ]
+    },
+    {
+     "id": "DVR-BIG",
+     "legs": [
+      {
+       "fix": "DVR"
+      },
+      {
+       "fix": "BIG",
+       "min": 7000
+      }
+     ]
+    },
+    {
+     "id": "BCN-OCK",
+     "legs": [
+      {
+       "fix": "BCN"
+      },
+      {
+       "fix": "CPT"
+      },
+      {
+       "fix": "OCK",
+       "min": 7000
+      }
+     ]
+    },
+    {
+     "id": "SFD-OCK",
+     "legs": [
+      {
+       "fix": "SFD"
+      },
+      {
+       "fix": "OCK",
+       "min": 7000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

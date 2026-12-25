@@ -3,7 +3,9 @@ import { Rng } from './rng.ts';
 import type { Airport, Star } from './airport.ts';
 import { AIRCRAFT_TYPES } from './performance.ts';
 import { finalIas, stepAircraft, type Aircraft, type RouteLeg } from './aircraft.ts';
-import { applyInstructions, formatLevel, parseCommand } from './commands.ts';
+import { applyInstructions, parseCommand } from './commands.ts';
+import { GO_AROUND, Radio, type GoAroundReason, type Phrase, type RadioLanguage } from './phraseology.ts';
+import type { Language } from './numbers.ts';
 import { FLEETS } from './fleet.ts';
 import { glideAltitude, ilsPoint, ilsPosition, type Ils } from './ils.ts';
 import { brokenMinimum, predictTrack, separated, trackConflict, TRACK_STEP, type State } from './separation.ts';
@@ -58,6 +60,9 @@ export interface RadioMessage {
   from: 'atc' | 'pilot' | 'system';
   callsign: string | null;
   text: string;
+  /** Ce qui se dit à voix haute ; absent pour les messages du système. */
+  speech?: string;
+  language: Language;
 }
 
 export interface SimulationOptions {
@@ -65,6 +70,7 @@ export interface SimulationOptions {
   configId: string;
   level: Level;
   seed: number;
+  radioLanguage?: RadioLanguage;
 }
 
 export interface Conflict {
@@ -90,7 +96,7 @@ interface Flight {
   /** Durée de vol de référence jusqu'au seuil, en secondes. */
   reference: number;
   /** Imprévu qui interrompra l'approche à cette hauteur. */
-  surprise: { height: number; reason: string } | null;
+  surprise: { height: number; reason: GoAroundReason } | null;
   reminded: boolean;
   stabilityChecked: boolean;
   goneAround: number;
@@ -114,13 +120,14 @@ const STABILITY_HEIGHT = 1000;
 const NO_TOWER_NM = 2;
 const OCCUPIED_CHECK_NM = 0.6;
 const RUNWAY_SECONDS = { L: 45, M: 52, H: 62 };
-const SURPRISES = ['véhicule sur la piste', "oiseaux dans l'axe", 'la tour nous demande de remettre les gaz', 'problème de volets'];
+const SURPRISES: readonly GoAroundReason[] = ['vehicle', 'birds', 'tower', 'flaps'];
 
 export class Simulation {
   readonly airport: Airport;
   readonly stars: Star[];
   readonly landing: string[];
   readonly level: Level;
+  readonly phraseology: Radio;
   aircraft: Aircraft[] = [];
   radio: RadioMessage[] = [];
   /** Nombre total de messages émis, y compris ceux sortis de l'historique. */
@@ -145,7 +152,7 @@ export class Simulation {
   private readonly runwayFree = new Map<string, number>();
   private readonly active = new Map<string, { incident: Incident; seen: number }>();
 
-  constructor({ airport, configId, level, seed }: SimulationOptions) {
+  constructor({ airport, configId, level, seed, radioLanguage = 'real' }: SimulationOptions) {
     const config = airport.data.configs.find((c) => c.id === configId);
     if (!config) throw new Error(`Configuration ${configId} inconnue à ${airport.data.icao}`);
     this.airport = airport;
@@ -154,6 +161,11 @@ export class Simulation {
     this.level = level;
     this.aids = { ...level.aids };
     this.rng = new Rng(seed);
+    // Tirage à part : la météo ne change pas le trafic d'une graine donnée.
+    const weather = new Rng(seed ^ 0x5bd1e995);
+    this.phraseology = new Radio(airport.data, {
+      atis: String.fromCharCode(65 + weather.int(0, 25)), qnh: weather.int(1004, 1027), language: radioLanguage,
+    });
     for (let i = 0; i < level.initial; i++) this.spawn(0.65);
     this.nextArrival = this.interval() / 2;
   }
@@ -182,14 +194,14 @@ export class Simulation {
     if (ac.tower) return { ok: false, error: `${callsign} est avec la tour.` };
     if (parsed.instructions.length === 0) return { ok: true, callsign };
 
-    const outcome = applyInstructions(ac, parsed.instructions, this.airport, this.landing);
+    const outcome = applyInstructions(ac, parsed.instructions, { airport: this.airport, landing: this.landing, radio: this.phraseology });
     if ('error' in outcome) return { ok: false, error: outcome.error };
-    this.say('atc', callsign, outcome.order);
+    this.talk('atc', ac, outcome.order);
     if (!outcome.ok) {
-      this.say('pilot', callsign, outcome.refusal);
-      return { ok: false, error: outcome.refusal };
+      this.talk('pilot', ac, outcome.refusal);
+      return { ok: false, error: outcome.refusal.text };
     }
-    this.say('pilot', callsign, outcome.readback);
+    this.talk('pilot', ac, outcome.readback);
     // Même en pause, on voit tout de suite si l'ordre règle le conflit.
     this.scan();
     return { ok: true, callsign };
@@ -211,7 +223,7 @@ export class Simulation {
     if (gone.length > 0) {
       for (const ac of gone) this.remove(ac);
       for (const ac of gone) {
-        this.say('system', ac.callsign, `${ac.callsign} a quitté votre secteur sans se poser.`);
+        this.announce(ac.callsign, `${ac.callsign} a quitté votre secteur sans se poser.`);
         this.incidents.push({ kind: 'exit', time: this.time, callsign: ac.callsign });
       }
     }
@@ -232,10 +244,10 @@ export class Simulation {
     stepAircraft(ac, TICK);
     if (armed && !ac.armed) {
       if (ac.nav.mode === 'localizer') {
-        this.say('pilot', ac.callsign, `Établis ILS ${armed.runway}, ${ac.spoken}.`);
+        this.talk('pilot', ac, this.phraseology.established(ac, armed.runway));
         if (this.aids.autoTransfer) this.execute(`${ac.callsign} TWR`);
       } else {
-        this.say('pilot', ac.callsign, `Angle trop fort, nous avons traversé l'axe ${armed.runway}. Donnez-nous un nouveau cap, ${ac.spoken}.`);
+        this.talk('pilot', ac, this.phraseology.overshot(ac, armed.runway));
       }
     }
     if (ac.nav.mode === 'localizer') this.followApproach(ac, ac.nav.ils);
@@ -248,16 +260,16 @@ export class Simulation {
 
     if (!ac.tower && !flight.reminded && along < REMINDER_NM) {
       flight.reminded = true;
-      this.say('pilot', ac.callsign, `${ac.spoken}, ${Math.max(1, Math.round(along))} nautiques en finale ${ils.runway}, nous n'avons pas la tour.`);
+      this.talk('pilot', ac, this.phraseology.finalWithoutTower(ac, ils.runway, Math.max(1, Math.round(along))));
     }
     if (!flight.stabilityChecked && glideAltitude(ils, along) - ils.elevation < STABILITY_HEIGHT) {
       flight.stabilityChecked = true;
-      if (ac.altitude - glideAltitude(ils, along) > 200) return this.goAround(ac, ils, 'nous sommes trop hauts');
-      if (ac.ias > finalIas(ac.type) + 20) return this.goAround(ac, ils, 'nous sommes trop rapides');
-      if (Math.abs(cross) > 0.15) return this.goAround(ac, ils, "nous ne sommes pas alignés");
+      if (ac.altitude - glideAltitude(ils, along) > 200) return this.goAround(ac, ils, 'high');
+      if (ac.ias > finalIas(ac.type) + 20) return this.goAround(ac, ils, 'fast');
+      if (Math.abs(cross) > 0.15) return this.goAround(ac, ils, 'misaligned');
     }
-    if (!ac.tower && along < NO_TOWER_NM) return this.goAround(ac, ils, "pas d'autorisation d'atterrissage");
-    if (along < OCCUPIED_CHECK_NM && this.time < (this.runwayFree.get(ils.runway) ?? 0)) return this.goAround(ac, ils, 'piste occupée');
+    if (!ac.tower && along < NO_TOWER_NM) return this.goAround(ac, ils, 'noClearance');
+    if (along < OCCUPIED_CHECK_NM && this.time < (this.runwayFree.get(ils.runway) ?? 0)) return this.goAround(ac, ils, 'occupied');
     if (flight.surprise && height < flight.surprise.height) {
       const { reason } = flight.surprise;
       flight.surprise = null;
@@ -271,10 +283,10 @@ export class Simulation {
     this.landings.push({ time: this.time, callsign: ac.callsign, runway: ils.runway, delay: Math.max(0, this.time - flight.spawned - flight.reference) });
     this.runwayFree.set(ils.runway, this.time + RUNWAY_SECONDS[ac.type.wake]);
     this.remove(ac);
-    this.say('system', ac.callsign, `${ac.callsign} s'est posé piste ${ils.runway}.`);
+    this.announce(ac.callsign, `${ac.callsign} s'est posé piste ${ils.runway}.`);
   }
 
-  private goAround(ac: Aircraft, ils: Ils, reason: string, avoidable = true): void {
+  private goAround(ac: Aircraft, ils: Ils, reason: GoAroundReason, avoidable = true): void {
     const flight = this.flights.get(ac.callsign)!;
     flight.goneAround = this.time;
     flight.reminded = flight.stabilityChecked = false;
@@ -284,9 +296,8 @@ export class Simulation {
     ac.tower = false;
     ac.clearedAltitude = ils.missed.altitude;
     ac.clearedIas = null;
-    this.incidents.push({ kind: 'goAround', time: this.time, callsign: ac.callsign, reason, avoidable });
-    const level = formatLevel(ils.missed.altitude, this.airport.data.transitionAltitude);
-    this.say('pilot', ac.callsign, `${ac.spoken}, remise de gaz, ${reason}. ${ac.altitude < ils.missed.altitude ? 'Montons' : 'Descendons'} ${level}.`);
+    this.incidents.push({ kind: 'goAround', time: this.time, callsign: ac.callsign, reason: GO_AROUND[reason].fr, avoidable });
+    this.talk('pilot', ac, this.phraseology.goAround(ac, reason, ils.missed.altitude, ac.altitude < ils.missed.altitude));
   }
 
   private remove(ac: Aircraft): void {
@@ -374,8 +385,16 @@ export class Simulation {
     return (3600 / this.level.arrivalsPerHour) * this.rng.range(0.7, 1.3);
   }
 
-  private say(from: RadioMessage['from'], callsign: string | null, text: string): void {
-    this.radio.push({ time: this.time, from, callsign, text });
+  private talk(from: 'atc' | 'pilot', ac: Aircraft, { text, speech }: Phrase): void {
+    this.log({ time: this.time, from, callsign: ac.callsign, text, speech, language: this.phraseology.languageOf(ac) });
+  }
+
+  private announce(callsign: string, text: string): void {
+    this.log({ time: this.time, from: 'system', callsign, text, language: 'fr' });
+  }
+
+  private log(message: RadioMessage): void {
+    this.radio.push(message);
     this.messageCount++;
     if (this.radio.length > MAX_MESSAGES) this.radio.shift();
   }
@@ -412,9 +431,12 @@ export class Simulation {
     const altitude = Math.min(entry.altitude, type.ceiling - 5000);
     return {
       callsign: operator.code + number,
-      spoken: `${operator.telephony} ${number}`,
+      telephony: operator.telephony,
+      number,
+      french: operator.french,
       type,
       star: star.id,
+      starEnd: star.legs.at(-1)!.fix,
       pos: entry.pos,
       altitude,
       verticalSpeed: 0,
@@ -428,6 +450,8 @@ export class Simulation {
       clearedIas: null,
       armed: null,
       tower: false,
+      greeted: false,
+      pressureGiven: false,
     };
   }
 
@@ -441,8 +465,7 @@ export class Simulation {
       stabilityChecked: false,
       goneAround: -Infinity,
     });
-    const level = formatLevel(ac.altitude, this.airport.data.transitionAltitude);
-    this.say('pilot', ac.callsign, `${this.airport.data.callsign}, ${ac.spoken}, bonjour, ${level}, arrivée ${ac.star}.`);
+    this.talk('pilot', ac, this.phraseology.firstCall(ac, ac.altitude, ac.star, ac.starEnd));
   }
 
   /** Temps de vol sans attente : l'arrivée, la jonction avec l'axe à 10 NM, puis la finale. */

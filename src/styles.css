@@ -112,6 +112,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: 
 
 .radio { grid-area: radio; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-top: 1px solid #11171a; background: #1b2022; }
 .radio ol { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.radio p { color: var(--dim); font-size: 13px; }
 .radio li { color: var(--ink); }
 .radio li.atc { color: var(--given); }
 .radio li.system { color: var(--dim); }
@@ -129,6 +130,10 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: 
 .changed, select.changed { color: var(--given) !important; }
 .line { display: flex; gap: 8px; }
 .line input { flex: 1; }
+#talk[aria-pressed="true"] { background: var(--alert); border-color: var(--alert); color: #2a1408; }
+#talk { min-width: 92px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#heard { color: var(--dim); font-size: 14px; }
+#heard:empty { display: none; }
 #feedback { color: var(--alert); font-size: 14px; }
 #feedback:empty { display: none; }
 
@@ -147,12 +152,21 @@ dialog form { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
 #report tfoot td, #report .total td { font-weight: 700; }
 #report-incidents ol { margin-top: 8px; display: grid; gap: 4px; font-size: 14px; }
 #report-incidents time { display: inline-block; min-width: 4.6em; color: var(--dim); font-variant-numeric: tabular-nums; }
-#aids { margin: 0; inset: 62px 16px auto auto; width: min(360px, calc(100vw - 24px)); padding: 14px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
-#aids label { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
-#aids input { width: 20px; height: 20px; min-height: 0; margin: 0; flex: none; accent-color: var(--given); }
-#aids p { margin-top: 6px; color: var(--dim); font-size: 13px; }
+.options { margin: 0; inset: 62px 16px auto auto; width: min(360px, calc(100vw - 24px)); padding: 14px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.options label { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+.options input { width: 20px; height: 20px; min-height: 0; margin: 0; flex: none; accent-color: var(--given); }
+.options p { margin-top: 6px; color: var(--dim); font-size: 13px; }
+.options h3 { margin-top: 12px; font-size: 14px; }
+.options .choice { justify-content: space-between; margin-top: 4px; }
 
-@media (max-width: 1520px) { h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 1520px) {
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  header { gap: 8px 12px; padding: 8px 12px; }
+  header button { padding: 0 9px; }
+  .settings select { padding: 0 6px; }
+  #config { max-width: 176px; text-overflow: ellipsis; }
+  #pause { min-width: 92px; }
+}
 /* On zoome avec deux doigts. */
 @media (pointer: coarse) { #zoom-in, #zoom-out { display: none; } }
 @media (max-width: 860px) {
@@ -163,12 +177,12 @@ dialog form { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
   .settings select { width: 100%; padding: 0 6px; }
   .clock, .session { flex: 1 1 100%; justify-content: space-between; }
   .session button { padding: 0 10px; }
-  #aids { inset: 148px 12px auto auto; }
+  .options { inset: 148px 12px auto auto; }
   #alerts { top: 8px; left: 8px; }
   #pause { min-width: 96px; }
   main { grid-template: "scope" minmax(0, 1fr) "strips" auto "radio" auto "console" auto / minmax(0, 1fr); }
   .strips { padding: 6px 10px; }
-  .strips h2, .radio h2 { display: none; }
+  .strips h2, .radio h2, .radio p { display: none; }
   .strips ol { flex-direction: row; overflow: auto hidden; }
   .strips li { flex: 0 0 272px; }
   .radio { padding: 6px 10px; border: 0; }
