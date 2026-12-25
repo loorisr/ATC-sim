@@ -13,13 +13,17 @@ import type { Language } from './core/numbers.ts';
 import { interpretSpeech } from './core/speech.ts';
 import { LEVELS, magneticHeading, Simulation, type AidId } from './core/simulation.ts';
 import type { Incident } from './core/score.ts';
+import { TUTORIAL, TUTORIAL_LEVEL, tutorialStep, STEPS, type Control, type Step } from './core/tutorial.ts';
+import { SNAPSHOT_VERSION } from './core/snapshot.ts';
 import type { AirportData } from './core/airport.ts';
 import { AIRPORTS, loadGround } from './data/index.ts';
 import { lateralText, onGlide, Radar } from './ui/radar.ts';
+import { gameKey, read, SETTINGS_KEY, write, type Choice, type SavedGame } from './ui/storage.ts';
 import { Microphone, Speaker } from './ui/voice.ts';
 
 const SWEEP_SECONDS = 4;
-const STORAGE_KEY = 'atc-sim.settings';
+/** En dessous, une partie ne vaut pas la peine d'être proposée à la reprise. */
+const WORTH_RESUMING = 30;
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 const airportSelect = $<HTMLSelectElement>('airport');
@@ -48,12 +52,18 @@ const micEnabled = $<HTMLInputElement>('mic');
 const micLanguage = $<HTMLSelectElement>('mic-language');
 const talkButton = $<HTMLButtonElement>('talk');
 const heard = $('heard');
+const card = $('card');
+const coach = $('coach');
 
 const speaker = new Speaker();
 const microphone = new Microphone();
 
 let sim: Simulation;
 let selected: string | null = null;
+/** Tutoriel en cours ; le choix de l'utilisateur est gardé pour y revenir ensuite. */
+let tutorial = false;
+let choice: Choice;
+let welcomed = false;
 let paused = false;
 let speed = 1;
 let lastSweep = 0;
@@ -75,10 +85,11 @@ function option(value: string, label: string): HTMLOptionElement {
   return new Option(label, value);
 }
 
-interface Settings {
-  airport?: string;
-  config?: string;
-  level?: string;
+interface Settings extends Partial<Choice> {
+  /** Quitté pendant le tutoriel. */
+  tutorial?: boolean;
+  /** Le tutoriel a déjà été proposé. */
+  welcomed?: boolean;
   pilots?: boolean;
   controller?: boolean;
   radio?: string;
@@ -86,25 +97,29 @@ interface Settings {
   micLanguage?: string;
 }
 
-function readSettings(): Settings {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') ?? {};
-  } catch {
-    return {};
-  }
+function saveSettings(): void {
+  const settings: Settings = {
+    ...choice, tutorial, welcomed,
+    pilots: pilotVoice.checked, controller: controllerVoice.checked, radio: radioLanguage.value,
+    mic: micEnabled.checked, micLanguage: micLanguage.value,
+  };
+  write(SETTINGS_KEY, settings);
 }
 
-function saveSettings(): void {
-  try {
-    const settings: Settings = {
-      airport: airportSelect.value, config: configSelect.value, level: levelSelect.value,
-      pilots: pilotVoice.checked, controller: controllerVoice.checked, radio: radioLanguage.value,
-      mic: micEnabled.checked, micLanguage: micLanguage.value,
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-  } catch {
-    // Stockage indisponible (navigation privée) : on joue sans mémoriser.
-  }
+const shownChoice = (): Choice => ({ airport: airportSelect.value, config: configSelect.value, level: levelSelect.value });
+
+/** Met les menus sur ce choix, en ignorant ce qui n'existe pas ou plus. */
+function showChoice({ airport, config, level }: Partial<Choice>): void {
+  if (AIRPORTS.some((a) => a.icao === airport)) airportSelect.value = airport!;
+  fillConfigs();
+  if (currentAirport().configs.some((c) => c.id === config)) configSelect.value = config!;
+  if (LEVELS.some((l) => l.id === level)) levelSelect.value = level!;
+}
+
+function saveGame(): void {
+  if (!sim) return;
+  const game: SavedGame = { snapshot: sim.snapshot(), selected };
+  write(gameKey({ airport: sim.airport.data.icao, config: sim.configId, level: sim.level.id }), game);
 }
 
 function currentAirport(): AirportData {
@@ -117,7 +132,9 @@ function fillConfigs(): void {
 
 let requested = 0;
 
-async function newGame(): Promise<void> {
+/** Ouvre la partie des menus, ou le tutoriel : celle qui est enregistrée s'il y en a une, sauf avec `fresh`. */
+async function openGame({ fresh = false } = {}): Promise<void> {
+  saveGame();
   const request = ++requested;
   const data = currentAirport();
   let ground: Awaited<ReturnType<typeof loadGround>>;
@@ -131,8 +148,20 @@ async function newGame(): Promise<void> {
   if (request !== requested) return;
   const { map, minimums } = ground;
   const airport = loadAirport(data, minimums);
-  const level = LEVELS.find((l) => l.id === levelSelect.value) ?? LEVELS[0]!;
-  sim = new Simulation({ airport, configId: configSelect.value, level, seed: (Math.random() * 2 ** 32) >>> 0, radioLanguage: radioLanguage.value as RadioLanguage });
+  const level = tutorial ? TUTORIAL_LEVEL : (LEVELS.find((l) => l.id === levelSelect.value) ?? LEVELS[0]!);
+  const options = {
+    airport, configId: configSelect.value, level,
+    seed: tutorial ? TUTORIAL.seed : (Math.random() * 2 ** 32) >>> 0, radioLanguage: radioLanguage.value as RadioLanguage,
+  };
+  const saved = fresh ? null : read<SavedGame>(gameKey({ airport: data.icao, config: options.configId, level: level.id }));
+  let resumed = saved?.snapshot?.version === SNAPSHOT_VERSION && (tutorial || saved.snapshot.time >= WORTH_RESUMING);
+  try {
+    sim = new Simulation(resumed ? { ...options, from: saved!.snapshot } : options);
+  } catch {
+    // Partie enregistrée illisible, par exemple après une mise à jour du jeu : on repart de zéro.
+    resumed = false;
+    sim = new Simulation(options);
+  }
   speaker.clear();
   lastSweep = 0;
   shownMessages = 0;
@@ -150,11 +179,169 @@ async function newGame(): Promise<void> {
   pauseButton.disabled = !level.canPause;
   pauseButton.title = level.canPause ? '' : 'Pas de pause au niveau Expert';
   $('slow').hidden = !level.canSlow;
-  if (!level.canSlow && speed < 1) setSpeed(1);
-  select(null);
+  setSpeed(1);
+  if (!tutorial) choice = shownChoice();
+  select(resumed && saved!.selected && sim.find(saved!.selected) ? saved!.selected : null);
   setPaused(false);
+  // En dernier : c'est l'entrée dans la première étape qui arrête le temps.
+  coachStep = '';
   sweep();
+  if (resumed && !tutorial) offerResume();
+  else if (!welcomed && !tutorial) offerTutorial();
   saveSettings();
+}
+
+function startTutorial(fresh = true): void {
+  tutorial = welcomed = true;
+  showChoice({ airport: TUTORIAL.icao, config: TUTORIAL.configId, level: LEVELS[0]!.id });
+  void openGame({ fresh });
+}
+
+/** Revient à la partie d'avant le tutoriel, ou va à celle qu'affichent les menus. */
+function leaveTutorial(back: Choice): void {
+  tutorial = false;
+  showChoice(back);
+  void openGame();
+}
+
+/* ---------- Accueil et reprise ---------- */
+
+interface Action {
+  label: string;
+  run: () => void;
+}
+
+function actionButtons(actions: Action[]): HTMLButtonElement[] {
+  return actions.map(({ label, run }, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    if (i === 0) button.className = 'send';
+    button.addEventListener('click', run);
+    return button;
+  });
+}
+
+/** Le temps ne démarre qu'une fois la question tranchée, même au niveau Expert. */
+function showCard(title: string, text: string, actions: Action[]): void {
+  $('card-title').textContent = title;
+  $('card-text').textContent = text;
+  const buttons = actionButtons(actions);
+  $('card-actions').replaceChildren(...buttons);
+  card.hidden = false;
+  setPaused(true, true);
+  buttons[0]!.focus();
+}
+
+function hideCard(): void {
+  card.hidden = true;
+}
+
+function offerTutorial(): void {
+  welcomed = true;
+  showCard('Première fois ici ?', "Le tutoriel vous fait poser un avion pas à pas. Vous pourrez le retrouver à tout moment dans l'aide.", [
+    { label: 'Suivre le tutoriel', run: () => startTutorial() },
+    { label: 'Jouer tout de suite', run: () => setPaused(false) },
+  ]);
+}
+
+function offerResume(): void {
+  const { shortName } = sim.airport.data;
+  showCard('Votre partie vous attend',
+    `${shortName}, niveau ${sim.level.label.toLowerCase()} : ${minutes(sim.time)} de trafic, ${plural(sim.landings.length, 'avion posé', 'avions posés')}, ${plural(sim.report().total, 'point')}.`, [
+      { label: 'Reprendre', run: () => setPaused(false) },
+      { label: 'Nouvelle partie', run: () => void openGame({ fresh: true }) },
+      { label: 'Tutoriel', run: () => startTutorial() },
+    ]);
+}
+
+/* ---------- Tutoriel ---------- */
+
+let coachStep = '';
+let coachShown = '';
+
+function renderCoach(): void {
+  // Pendant un chargement, la partie affichée est encore la précédente : c'est elle qui compte.
+  const on = sim.level.id === 'tutoriel';
+  coach.hidden = !on;
+  document.body.classList.toggle('coached', on);
+  const next = new Set<Element>();
+  if (on) {
+    const step = tutorialStep(sim, selected);
+    if (step.id !== coachStep) enterStep(step);
+    showStep(step);
+    for (const target of nextControls(step)) next.add(target);
+    radar.point(step.fix, step.id === 'choose' ? step.tasks[0]!.value : null);
+  } else if (coachShown) {
+    coachShown = '';
+    radar.point(null, null);
+  }
+  for (const el of document.querySelectorAll('.next')) if (!next.has(el)) el.classList.remove('next');
+  for (const el of next) el.classList.add('next');
+}
+
+/** Le temps s'arrête quand il y a un ordre à donner, et repart dès qu'il est transmis. */
+function enterStep(step: Step): void {
+  coachStep = step.id;
+  if (step.waits) setSpeed(1);
+  setPaused(step.waits);
+}
+
+function showStep(step: Step): void {
+  const key = JSON.stringify(step) + step.tasks.map(isSet).join() + isTyped(step);
+  if (key === coachShown) return;
+  coachShown = key;
+  $('coach-rank').textContent = `Tutoriel, étape ${step.rank} sur ${STEPS}`;
+  $('coach-title').textContent = step.title;
+  $('coach-text').textContent = step.text;
+  $('coach-wait').hidden = !step.waits;
+  $('coach-tasks').replaceChildren(...step.tasks.map((task) => {
+    const li = document.createElement('li');
+    li.textContent = task.text;
+    li.className = task.done ? 'done' : isSet(task) || isTyped(step) ? 'given' : '';
+    return li;
+  }));
+  if (step.command) {
+    const li = document.createElement('li');
+    const fill = document.createElement('button');
+    fill.type = 'button';
+    fill.className = 'advice';
+    fill.textContent = step.command;
+    const { command } = step;
+    fill.addEventListener('click', () => {
+      resetPanel();
+      commandInput.value = `${selected} ${command}`;
+      renderCoach();
+    });
+    li.append('Transmettre, ou au clavier ', fill);
+    $('coach-tasks').append(li);
+  }
+  const over = step.id === 'landed' || step.id === 'lost';
+  const quit = { label: over ? 'Revenir à ma partie' : 'Quitter', run: () => leaveTutorial(choice) };
+  const restart = { label: 'Recommencer', run: () => void openGame({ fresh: true }) };
+  const buttons = actionButtons(step.id === 'landed' ? [{ label: 'Jouer à Nice', run: () => leaveTutorial(shownChoice()) }, restart] : [restart, quit]);
+  if (!over) buttons[0]!.className = '';
+  $('coach-actions').replaceChildren(...buttons);
+}
+
+const panelValue = (control: Control): string | null =>
+  ({ strip: selected, heading: pendingHeading === null ? null : `C${magneticHeading(pendingHeading, 0)}`, altitude: altitudeSelect.value, route: routeSelect.value, approach: approachSelect.value })[control];
+
+/** La commande proposée est écrite telle quelle, prête à partir. */
+const isTyped = (step: Step): boolean => step.command !== null && commandInput.value.endsWith(step.command);
+
+/** Réglé dans le panneau, mais pas encore transmis. */
+const isSet = (task: Step['tasks'][number]): boolean => panelValue(task.control) === task.value;
+
+/** Ce qu'il faut toucher maintenant : les réglages manquants, puis le bouton Transmettre. */
+function nextControls(step: Step): Element[] {
+  const left = step.tasks.filter((t) => !t.done);
+  if (left.length === 0) return [];
+  if (step.command && (left.every(isSet) || isTyped(step))) return [$('transmit')];
+  const elements: Record<Control, Element | null> = {
+    strip: stripList.querySelector('.strip'), heading: document.querySelector('.field.heading'), altitude: altitudeSelect, route: routeSelect, approach: approachSelect,
+  };
+  return left.filter((t) => !isSet(t)).map((t) => elements[t.control]).filter((el) => el !== null);
 }
 
 function sweep(): void {
@@ -165,6 +352,9 @@ function sweep(): void {
   renderRadio();
   renderAlerts();
   renderScore();
+  renderClock();
+  renderCoach();
+  saveGame();
 }
 
 function setSpeed(value: number): void {
@@ -172,9 +362,10 @@ function setSpeed(value: number): void {
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-speed]')) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === value));
 }
 
-function setPaused(value: boolean): void {
-  if (value && !sim.level.canPause) return;
+function setPaused(value: boolean, forced = false): void {
+  if (value && !sim.level.canPause && !forced) return;
   paused = value;
+  if (!value) hideCard();
   pauseButton.setAttribute('aria-pressed', String(value));
   pauseButton.textContent = value ? 'Reprendre' : 'Pause';
 }
@@ -194,6 +385,8 @@ function send(text: string, said = false): void {
   renderStrips();
   renderRadio(said);
   renderAlerts();
+  renderCoach();
+  saveGame();
 }
 
 function select(callsign: string | null): void {
@@ -202,6 +395,7 @@ function select(callsign: string | null): void {
   feedback.textContent = '';
   resetPanel();
   for (const [id, li] of strips) li.firstElementChild!.setAttribute('aria-pressed', String(id === callsign));
+  if (tutorial) renderCoach();
 }
 
 /** Ce qui, chez un avion, change le contenu du panneau. */
@@ -288,6 +482,7 @@ function composeCommand(): void {
   commandInput.value = parts.length > 0 && selected ? [selected, ...parts].join(' ') : '';
   feedback.textContent = '';
   markChanges();
+  if (tutorial) renderCoach();
 }
 
 function markChanges(): void {
@@ -423,7 +618,7 @@ function renderAlerts(): void {
   }
 }
 
-const plural = (n: number, word: string): string => `${n} ${word}${Math.abs(n) > 1 ? 's' : ''}`;
+const plural = (n: number, word: string, many = `${word}s`): string => `${n} ${Math.abs(n) > 1 ? many : word}`;
 
 function renderScore(): void {
   $('score').textContent = `${plural(sim.landings.length, 'posé')}, ${plural(sim.report().total, 'pt')}`;
@@ -487,6 +682,12 @@ function openReport(): void {
 let previous = performance.now();
 let shownClock = '';
 
+function renderClock(): void {
+  const t = Math.floor(sim.time);
+  const clock = [t / 3600, (t / 60) % 60, t % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':');
+  if (clock !== shownClock) $('clock').textContent = shownClock = clock;
+}
+
 function frame(now: number): void {
   // Onglet en arrière-plan : le temps s'arrête au lieu de rattraper son retard.
   const elapsed = Math.min(0.25, (now - previous) / 1000);
@@ -497,9 +698,7 @@ function frame(now: number): void {
       lastSweep = sim.time;
       sweep();
     }
-    const t = Math.floor(sim.time);
-    const clock = [t / 3600, (t / 60) % 60, t % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':');
-    if (clock !== shownClock) $('clock').textContent = shownClock = clock;
+    renderClock();
   }
   radar.draw();
   requestAnimationFrame(frame);
@@ -509,10 +708,16 @@ function frame(now: number): void {
 
 airportSelect.addEventListener('change', () => {
   fillConfigs();
-  void newGame();
+  leaveTutorial(shownChoice());
 });
-configSelect.addEventListener('change', () => void newGame());
-levelSelect.addEventListener('change', () => void newGame());
+for (const s of [configSelect, levelSelect]) s.addEventListener('change', () => leaveTutorial(shownChoice()));
+$('tutorial-open').addEventListener('click', () => {
+  help.close();
+  startTutorial();
+});
+// Fermeture, actualisation, ou téléphone qui passe à une autre application.
+window.addEventListener('pagehide', saveGame);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
 pauseButton.addEventListener('click', () => setPaused(!paused));
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-speed]')) {
   button.addEventListener('click', () => setSpeed(Number(button.dataset.speed)));
@@ -523,7 +728,7 @@ $('recenter').addEventListener('click', () => radar.recenter());
 $('help-open').addEventListener('click', () => openHelp());
 $('finish').addEventListener('click', openReport);
 report.addEventListener('close', () => {
-  if (report.returnValue === 'restart') void newGame();
+  if (report.returnValue === 'restart') void openGame({ fresh: true });
 });
 for (const input of aidInputs) {
   input.addEventListener('change', () => {
@@ -558,6 +763,7 @@ $<HTMLFormElement>('console').addEventListener('submit', (e) => {
   e.preventDefault();
   if (commandInput.value.trim()) send(commandInput.value);
 });
+commandInput.addEventListener('input', () => { if (tutorial) renderCoach(); });
 commandInput.addEventListener('keydown', (e) => {
   const step = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
   if (!step || history.length === 0) return;
@@ -691,11 +897,12 @@ for (const { icao, shortName, country } of AIRPORTS) {
 }
 airportSelect.replaceChildren(...countries.values());
 levelSelect.replaceChildren(...LEVELS.map((l) => option(l.id, `${l.label}, ${l.arrivalsPerHour}/h`)));
-const saved = readSettings();
-if (AIRPORTS.some((a) => a.icao === saved.airport)) airportSelect.value = saved.airport!;
-fillConfigs();
-if (currentAirport().configs.some((c) => c.id === saved.config)) configSelect.value = saved.config!;
-if (LEVELS.some((l) => l.id === saved.level)) levelSelect.value = saved.level!;
+const saved = read<Settings>(SETTINGS_KEY) ?? {};
+showChoice(saved);
+choice = shownChoice();
+welcomed = saved.welcomed === true;
+tutorial = saved.tutorial === true;
+if (tutorial) showChoice({ airport: TUTORIAL.icao, config: TUTORIAL.configId, level: LEVELS[0]!.id });
 
 pilotVoice.checked = speaker.supported && saved.pilots === true;
 controllerVoice.checked = speaker.supported && saved.controller === true;
@@ -718,6 +925,6 @@ $('sources').innerHTML =
   'Cours d’eau et lacs : IGN, BD CARTO ; Natural Earth. Relief et trait de côte : Terrain Tiles (Mapzen), à partir de SRTM, GMTED2010, ETOPO1 et EU-DEM (données Copernicus). ' +
   '<b>Ne pas utiliser pour la navigation réelle.</b>';
 
-await newGame();
+await openGame();
 void Promise.all([document.fonts.load('700 13px "B612 Mono"'), document.fonts.load('13px "B612 Mono"'), document.fonts.load('italic 12px "B612"')]).then(() => radar.invalidate());
 requestAnimationFrame(frame);

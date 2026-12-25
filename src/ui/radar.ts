@@ -61,6 +61,8 @@ export class Radar {
   private paths: { land: Path2D | null; relief: Path2D[]; rivers: Path2D; sectors: Path2D[] } | null = null;
   private alerts: RadarAlerts = { faulty: new Set(), pairs: [] };
   private showMinimums = false;
+  /** Ce que le tutoriel montre du doigt. */
+  private pointed: { fix: string | null; callsign: string | null } = { fix: null, callsign: null };
   /** Calque où l'on découpe les zones trop basses pour l'avion choisi. */
   private readonly mask = document.createElement('canvas');
   private plots = new Map<string, Plot>();
@@ -154,6 +156,11 @@ export class Radar {
 
   setMinimums(visible: boolean): void {
     this.showMinimums = visible;
+    this.dirty = true;
+  }
+
+  point(fix: string | null, callsign: string | null): void {
+    this.pointed = { fix, callsign };
     this.dirty = true;
   }
 
@@ -294,6 +301,22 @@ export class Radar {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     this.drawAids();
     this.drawTraffic();
+    this.drawPointed();
+  }
+
+  private drawPointed(): void {
+    const { ctx } = this;
+    const fix = this.pointed.fix && this.airport.fixes.get(this.pointed.fix)?.pos;
+    const plot = this.pointed.callsign && this.plots.get(this.pointed.callsign)?.pos;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.lineWidth = 2;
+    for (const p of [fix, plot]) {
+      if (!p) continue;
+      const { x, y } = this.toScreen(p);
+      ctx.beginPath();
+      ctx.arc(x, y, 20, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
   }
 
   private drawMap(ratio: number): void {

@@ -44,6 +44,19 @@
       <button id="recenter" type="button">Centrer</button>
     </div>
   </section>
+  <section id="card" role="dialog" aria-labelledby="card-title" hidden>
+    <h2 id="card-title"></h2>
+    <p id="card-text"></p>
+    <div class="actions" id="card-actions"></div>
+  </section>
+  <section id="coach" aria-label="Tutoriel" hidden>
+    <p id="coach-rank"></p>
+    <h2 id="coach-title" aria-live="polite"></h2>
+    <p id="coach-text"></p>
+    <ul id="coach-tasks"></ul>
+    <p id="coach-wait">Le temps est arrêté : prenez le vôtre.</p>
+    <div class="actions" id="coach-actions"></div>
+  </section>
   <section class="strips" aria-label="Strips">
     <h2>Arrivées <span id="count">0</span></h2>
     <ol id="strips"></ol>
@@ -73,7 +86,7 @@
     <div class="line">
       <input id="command" type="text" aria-label="Commande" placeholder="AFR1234 C180 D4000 ILS" spellcheck="false" autocapitalize="characters" enterkeyhint="send">
       <button id="talk" type="button" aria-pressed="false" title="Maintenez pour parler, ou gardez Ctrl droit enfoncé" hidden>Parler</button>
-      <button class="send" type="submit">Transmettre</button>
+      <button id="transmit" class="send" type="submit">Transmettre</button>
     </div>
     <p id="heard" aria-live="polite"></p>
     <p id="feedback" role="alert"></p>
@@ -116,6 +129,7 @@
   <h2 id="help-title">Parler aux avions</h2>
   <p>Tirez depuis un avion sur la carte pour lui donner un cap. Pour le reste, utilisez le panneau ou tapez une commande : l'indicatif, puis une ou plusieurs instructions. Les trois ou quatre chiffres du vol suffisent, et l'indicatif est inutile si l'avion est déjà choisi.</p>
   <h3>Poser un avion</h3>
+  <p>Le plus simple est de le faire une fois, pas à pas : <button type="button" id="tutorial-open">Suivre le tutoriel</button></p>
   <ol class="steps">
     <li>Amenez-le à côté de l'axe de piste, à une quinzaine de milles du seuil.</li>
     <li>Faites-le descendre assez tôt : 3000 pieds à 9 milles du seuil, 4000 pieds à 12 milles. Il doit rejoindre l'ILS par en dessous. À Genève, le terrain est à 1400 pieds et le Jura tout proche : comptez 7000 pieds à 17 milles.</li>
@@ -146,6 +160,8 @@
   <p>Les pointillés délimitent les altitudes minimales, en centaines de pieds. Quand un avion est choisi, les zones trop hautes pour son niveau autorisé sont teintées.</p>
   <h3>Lire l'étiquette</h3>
   <p>Sous l'indicatif : niveau actuel, niveau autorisé et vitesse sol en dizaines de nœuds. <b class="given">En cyan</b>, tout ce que vous avez autorisé. L'image radar se rafraîchit toutes les quatre secondes.</p>
+  <h3>Reprendre une partie</h3>
+  <p>La partie est enregistrée au fur et à mesure dans ce navigateur, une par aéroport, sens d'atterrissage et niveau. Quand vous revenez, elle vous attend, arrêtée. Pour en commencer une autre : Bilan, puis Nouvelle partie.</p>
   <h3>Limites de cette version</h3>
   <p>Arrivées seulement : ni départs, ni vent, ni turbulence de sillage. Sans instruction, les avions attendent au bout de leur arrivée.</p>
   <h3>Sources</h3>
