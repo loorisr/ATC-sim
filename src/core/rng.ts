@@ -1,6 +1,7 @@
 /** Générateur pseudo-aléatoire (mulberry32) : même graine, même partie. */
 export class Rng {
-  private state: number;
+  /** Suffit à reprendre la suite des tirages là où elle en était. */
+  state: number;
 
   constructor(seed: number) {
     this.state = seed >>> 0;

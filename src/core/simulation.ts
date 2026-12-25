@@ -5,6 +5,7 @@ import { AIRCRAFT_TYPES } from './performance.ts';
 import { finalIas, stepAircraft, type Aircraft, type RouteLeg } from './aircraft.ts';
 import { applyInstructions, parseCommand } from './commands.ts';
 import { GO_AROUND, Radio, type GoAroundReason, type Phrase, type RadioLanguage } from './phraseology.ts';
+import { packAircraft, unpackAircraft, SNAPSHOT_VERSION, type Snapshot } from './snapshot.ts';
 import type { Language } from './numbers.ts';
 import { FLEETS } from './fleet.ts';
 import { glideAltitude, ilsPoint, ilsPosition, type Ils } from './ils.ts';
@@ -12,7 +13,7 @@ import { brokenMinimum, predictTrack, separated, trackConflict, TRACK_STEP, type
 import { advise, type Advice } from './advice.ts';
 import { buildReport, type Incident, type Landing, type Report } from './score.ts';
 
-export type LevelId = 'decouverte' | 'intermediaire' | 'avance' | 'expert';
+export type LevelId = 'tutoriel' | 'decouverte' | 'intermediaire' | 'avance' | 'expert';
 
 export interface Level {
   id: LevelId;
@@ -71,6 +72,8 @@ export interface SimulationOptions {
   level: Level;
   seed: number;
   radioLanguage?: RadioLanguage;
+  /** Partie à reprendre. */
+  from?: Snapshot;
 }
 
 export interface Conflict {
@@ -91,7 +94,7 @@ export interface LowAircraft {
 }
 
 /** Ce que la simulation retient d'un avion sans que le pilote ait à le savoir. */
-interface Flight {
+export interface Flight {
   spawned: number;
   /** Durée de vol de référence jusqu'au seuil, en secondes. */
   reference: number;
@@ -106,6 +109,7 @@ export type CommandResult = { ok: true; callsign: string } | { ok: false; error:
 
 export const TICK = 0.5;
 const MAX_MESSAGES = 200;
+const SAVED_MESSAGES = 60;
 /** Un nouvel arrivant est livré sans conflit pendant ce délai. */
 const HANDOVER_HORIZON = 180;
 const CONFLICT_HORIZON = 120;
@@ -127,6 +131,7 @@ export class Simulation {
   readonly stars: Star[];
   readonly landing: string[];
   readonly level: Level;
+  readonly configId: string;
   readonly phraseology: Radio;
   aircraft: Aircraft[] = [];
   radio: RadioMessage[] = [];
@@ -152,22 +157,68 @@ export class Simulation {
   private readonly runwayFree = new Map<string, number>();
   private readonly active = new Map<string, { incident: Incident; seen: number }>();
 
-  constructor({ airport, configId, level, seed, radioLanguage = 'real' }: SimulationOptions) {
+  constructor({ airport, configId, level, seed, radioLanguage = 'real', from }: SimulationOptions) {
     const config = airport.data.configs.find((c) => c.id === configId);
     if (!config) throw new Error(`Configuration ${configId} inconnue à ${airport.data.icao}`);
     this.airport = airport;
+    this.configId = configId;
     this.stars = config.stars;
     this.landing = config.landing;
     this.level = level;
-    this.aids = { ...level.aids };
-    this.rng = new Rng(seed);
+    this.aids = { ...level.aids, ...from?.aids };
+    this.rng = new Rng(from?.rng ?? seed);
     // Tirage à part : la météo ne change pas le trafic d'une graine donnée.
     const weather = new Rng(seed ^ 0x5bd1e995);
     this.phraseology = new Radio(airport.data, {
-      atis: String.fromCharCode(65 + weather.int(0, 25)), qnh: weather.int(1004, 1027), language: radioLanguage,
+      atis: from?.atis ?? String.fromCharCode(65 + weather.int(0, 25)), qnh: from?.qnh ?? weather.int(1004, 1027), language: radioLanguage,
     });
+    if (from) {
+      this.nextArrival = from.nextArrival ?? Infinity;
+      this.restore(from);
+      return;
+    }
     for (let i = 0; i < level.initial; i++) this.spawn(0.65);
     this.nextArrival = this.interval() / 2;
+  }
+
+  /** Tout ce qu'il faut pour reprendre la partie à l'identique, sous une forme qui passe en JSON. */
+  snapshot(): Snapshot {
+    return structuredClone<Snapshot>({
+      version: SNAPSHOT_VERSION,
+      time: this.time,
+      pending: this.pending,
+      rng: this.rng.state,
+      nextArrival: Number.isFinite(this.nextArrival) ? this.nextArrival : null,
+      nextScan: this.nextScan,
+      atis: this.phraseology.atis,
+      qnh: this.phraseology.qnh,
+      aids: { ...this.aids },
+      aircraft: this.aircraft.map(packAircraft),
+      flights: [...this.flights].map(([callsign, f]) => [callsign, { ...f, goneAround: Number.isFinite(f.goneAround) ? f.goneAround : null }]),
+      runwayFree: [...this.runwayFree],
+      landings: [...this.landings],
+      incidents: [...this.incidents],
+      active: [...this.active].map(([key, { incident, seen }]) => [key, { incident: this.incidents.indexOf(incident), seen }]),
+      messageCount: this.messageCount,
+      // Le texte suffit : ce qui a déjà été dit ne le sera pas une seconde fois.
+      radio: this.radio.slice(-SAVED_MESSAGES).map(({ speech: _, ...m }) => m),
+    });
+  }
+
+  private restore(from: Snapshot): void {
+    this.time = from.time;
+    this.pending = from.pending;
+    this.nextScan = from.nextScan;
+    this.aircraft = from.aircraft.map((a) => unpackAircraft(a, this.airport));
+    for (const [callsign, f] of from.flights) this.flights.set(callsign, { ...f, goneAround: f.goneAround ?? -Infinity });
+    for (const [runway, time] of from.runwayFree) this.runwayFree.set(runway, time);
+    this.landings.push(...from.landings);
+    this.incidents.push(...from.incidents);
+    for (const [key, { incident, seen }] of from.active) this.active.set(key, { incident: this.incidents[incident]!, seen });
+    this.messageCount = from.messageCount;
+    this.radio = [...from.radio];
+    this.watch();
+    this.scan();
   }
 
   /** Avance d'une durée quelconque, par pas fixes pour rester reproductible. */

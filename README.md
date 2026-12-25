@@ -15,8 +15,14 @@ Simulateur de contrôle d'approche radar, en français, dans le navigateur. Dix 
 - [x] **1. Radar vivant** : les avions suivent leur arrivée et obéissent aux caps, niveaux, vitesses, directs et attentes.
 - [x] **2. Première version jouable** : ILS et atterrissages, remises de gaz, séparation, altitudes minimales, score et bilan.
 - [x] **Monde et radio** : États-Unis, Londres, Genève ; phraséologie réelle, voix des pilotes, ordres au micro.
+- [x] **Prise en main** : tutoriel guidé du premier atterrissage, partie enregistrée et reprise.
 - [ ] **3. Trafic complet** : départs, vent, turbulence de sillage, Nice en 22.
 - [ ] **4. Immersion** : urgences, pilotes imparfaits.
+
+## Débuter et reprendre
+
+- **Tutoriel** : un seul avion à poser à Nice, en sept étapes. Le temps s'arrête quand il y a un ordre à donner, et le réglage à utiliser est encadré. Proposé à la première visite, puis dans **Aide**.
+- **Sauvegarde** : la partie est enregistrée dans le navigateur à chaque tour de radar et à chaque ordre. Au retour, elle attend, arrêtée. Il y a une partie par aéroport, sens d'atterrissage et niveau : en changer ne fait rien perdre. Pour repartir de zéro : **Bilan → Nouvelle partie**. Effacer les données du site efface les parties.
 
 ## Règles
 
@@ -74,6 +80,7 @@ Le bouton **Radio** règle la langue de la fréquence, la voix et le micro. Tout
 
 - `src/core/` : le moteur, sans aucune dépendance au navigateur. Pas de temps fixe et hasard à graine : même graine, même partie.
 - `src/core/phraseology.ts` : ce que disent contrôleur et pilotes ; `speech.ts` : de la phrase entendue à la commande.
+- `src/core/snapshot.ts` : l'état complet d'une partie, à enregistrer ; `tutorial.ts` : l'étape du tutoriel, déduite de la situation de l'avion. Si le contenu d'une partie change de forme, augmenter `SNAPSHOT_VERSION` : les anciennes sauvegardes sont alors ignorées.
 - `src/ui/`, `src/main.ts` : l'affichage radar (Canvas 2D), le panneau et la voix.
 - `src/data/` : fichiers **générés**, trois par aéroport (données, fond de carte, altitudes minimales). Les deux derniers se chargent quand on choisit le terrain.
 - `tools/` : `npm run data` reconstruit `src/data/` depuis les sources (`npm run data -- KJFK` pour un seul aéroport ; demande `unzip`). `tools/sources/` contient un lecteur par source : SIA, FAA, données ouvertes. `node tools/extract-mva.mjs` relit d'abord les cartes d'altitudes minimales, si elles ont changé (demande `poppler-utils`).

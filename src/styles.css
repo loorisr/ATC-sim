@@ -137,6 +137,30 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: 
 #feedback { color: var(--alert); font-size: 14px; }
 #feedback:empty { display: none; }
 
+#card, #coach { grid-area: scope; z-index: 1; background: rgb(34 40 42 / .96); border: 1px solid var(--line); border-radius: 6px; }
+#card { place-self: center; width: min(400px, calc(100% - 24px)); padding: 18px 20px; }
+#card h2 { font-size: 18px; }
+#card p { margin-top: 6px; color: #d9dcd5; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+/* Le trafic du tutoriel vient de l'ouest : le guide se tient à droite, sur la mer. */
+#coach { place-self: start end; margin: 12px; width: 300px; padding: 12px 14px; font-size: 14px; }
+#coach h2 { margin-top: 2px; font-size: 16px; }
+#coach p { margin-top: 6px; color: #d9dcd5; }
+#coach #coach-rank, #coach #coach-wait { margin-top: 0; color: var(--dim); font-size: 13px; }
+#coach #coach-wait { margin-top: 8px; }
+#coach ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+#coach li { padding-left: 20px; position: relative; }
+#coach li::before { content: '○'; position: absolute; left: 0; }
+#coach li.given::before { content: '●'; }
+#coach li.done { color: var(--dim); }
+#coach li.done::before { content: '✓'; }
+#coach .advice { min-height: 32px; padding: 0 8px; color: var(--given); font: 13px 'B612 Mono', ui-monospace, monospace; }
+#coach .actions { margin-top: 12px; }
+#coach .actions button { min-height: 36px; font-size: 13px; }
+/* Ce que le tutoriel invite à toucher. */
+.next { outline: 2px solid var(--ink) !important; outline-offset: 3px; border-radius: 4px; }
+.strip.next { outline-color: var(--paper-ink) !important; outline-offset: -4px; }
+
 dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 20px 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
 dialog::backdrop { background: rgb(10 16 18 / .7); }
 dialog h2 { font-size: 22px; }
@@ -181,6 +205,14 @@ dialog form { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
   #alerts { top: 8px; left: 8px; }
   #pause { min-width: 96px; }
   main { grid-template: "scope" minmax(0, 1fr) "strips" auto "radio" auto "console" auto / minmax(0, 1fr); }
+  .coached main { grid-template: "scope" minmax(0, 1fr) "coach" auto "radio" auto "console" auto / minmax(0, 1fr); }
+  .coached .strips { display: none; }
+  #coach { grid-area: coach; place-self: stretch; width: auto; margin: 0; padding: 8px 10px; border: 0; border-radius: 0; border-top: 1px solid var(--line); font-size: 13px; }
+  #coach h2 { margin-top: 0; font-size: 15px; }
+  #coach-rank, #coach #coach-wait { display: none; }
+  #coach p { margin-top: 3px; }
+  #coach ul { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  #coach .actions { margin-top: 6px; }
   .strips { padding: 6px 10px; }
   .strips h2, .radio h2, .radio p { display: none; }
   .strips ol { flex-direction: row; overflow: auto hidden; }
