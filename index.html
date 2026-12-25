@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Simulateur d'approche radar</title>
+<meta name="claude:search" content="Simulateur de contrôle aérien en approche radar, en français. On guide des avions en arrivée à Nice, Toulouse ou Roissy avec des caps, des niveaux et des vitesses, à la souris, au doigt ou au clavier. Écran radar sombre avec relief, étiquettes d'avions, strips et fréquence radio. Aussi appelé jeu ATC, contrôleur aérien, ATC simulator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22282a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b323c'/%3E%3Cpath d='M16 16 26 8' stroke='%237fdcf5' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23f3f2ec'/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <h1>Approche radar</h1>
+  <div class="settings">
+    <label>Aéroport <select id="airport"></select></label>
+    <label>Pistes <select id="config"></select></label>
+    <label>Trafic <select id="level"></select></label>
+  </div>
+  <div class="clock">
+    <output id="clock" aria-label="Temps simulé">00:00:00</output>
+    <button id="pause" type="button" aria-pressed="false">Pause</button>
+    <div class="speeds" role="group" aria-label="Vitesse du temps">
+      <button type="button" data-speed="1" aria-pressed="true">×1</button>
+      <button type="button" data-speed="2" aria-pressed="false">×2</button>
+      <button type="button" data-speed="4" aria-pressed="false">×4</button>
+    </div>
+    <button id="help-open" type="button">Aide</button>
+  </div>
+</header>
+<main>
+  <section class="scope" aria-label="Écran radar">
+    <canvas id="radar" role="img" aria-label="Carte radar. Les mêmes avions sont listés dans les strips."></canvas>
+    <div class="zoom">
+      <button id="zoom-in" type="button" aria-label="Zoomer">+</button>
+      <button id="zoom-out" type="button" aria-label="Dézoomer">−</button>
+      <button id="recenter" type="button">Centrer</button>
+    </div>
+  </section>
+  <section class="strips" aria-label="Strips">
+    <h2>Arrivées <span id="count">0</span></h2>
+    <ol id="strips"></ol>
+  </section>
+  <section class="radio" aria-label="Fréquence">
+    <h2 id="frequency">Fréquence</h2>
+    <ol id="radio" aria-live="polite"></ol>
+  </section>
+  <form class="console" id="console" autocomplete="off">
+    <p id="selected">Touchez un avion ou un strip pour lui parler.</p>
+    <fieldset id="controls" disabled>
+      <div class="field heading" role="group" aria-label="Cap">
+        <span>Cap</span>
+        <button type="button" data-turn="-10">−10</button>
+        <button type="button" data-turn="-5">−5</button>
+        <output id="heading">---</output>
+        <button type="button" data-turn="5">+5</button>
+        <button type="button" data-turn="10">+10</button>
+      </div>
+      <label class="field">Niveau <select id="altitude"></select></label>
+      <label class="field">Vitesse <select id="speed"></select></label>
+      <label class="field">Route <select id="route"></select></label>
+    </fieldset>
+    <div class="line">
+      <input id="command" type="text" aria-label="Commande" placeholder="AFR1234 C180 D4000 V210" spellcheck="false" autocapitalize="characters" enterkeyhint="send">
+      <button class="send" type="submit">Transmettre</button>
+    </div>
+    <p id="feedback" role="alert"></p>
+  </form>
+</main>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Parler aux avions</h2>
+  <p>Tirez depuis un avion sur la carte pour lui donner un cap. Pour le reste, utilisez le panneau ou tapez une commande : l'indicatif, puis une ou plusieurs instructions. Les trois ou quatre chiffres du vol suffisent, et l'indicatif est inutile si l'avion est déjà choisi.</p>
+  <table>
+    <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+    <tbody>
+      <tr><td><code>C180</code></td><td>Cap 180, par le plus court</td></tr>
+      <tr><td><code>CG180</code> <code>CD180</code></td><td>Cap 180, par la gauche ou par la droite</td></tr>
+      <tr><td><code>D4000</code> <code>M9000</code></td><td>Descendre, monter à cette altitude</td></tr>
+      <tr><td><code>F80</code></td><td>Rejoindre le niveau 80</td></tr>
+      <tr><td><code>V210</code> <code>VL</code></td><td>Vitesse 210 nœuds, vitesse libre</td></tr>
+      <tr><td><code>DCT MUS</code></td><td>Direct vers un point</td></tr>
+      <tr><td><code>ATT MUS</code></td><td>Attente sur un point</td></tr>
+      <tr><td><code>R</code></td><td>Reprendre l'arrivée publiée</td></tr>
+    </tbody>
+  </table>
+  <h3>Lire l'étiquette</h3>
+  <p>Sous l'indicatif : niveau actuel, niveau autorisé et vitesse sol en dizaines de nœuds. <b class="given">En cyan</b>, tout ce que vous avez autorisé. L'image radar se rafraîchit toutes les quatre secondes.</p>
+  <h3>Limites de cette version</h3>
+  <p>Les avions volent et obéissent, mais ne se posent pas encore : ni ILS, ni alerte de séparation, ni altitude de sécurité liée au relief, ni vent. Sans instruction, ils attendent au bout de leur arrivée.</p>
+  <h3>Sources</h3>
+  <p id="sources"></p>
+  <form method="dialog"><button class="send">Fermer</button></form>
+</dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

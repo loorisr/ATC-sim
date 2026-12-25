@@ -1,0 +1,747 @@
+{
+ "icao": "LFMN",
+ "name": "Nice Côte d'Azur",
+ "shortName": "Nice",
+ "callsign": "Nice Approche",
+ "frequency": "120.655",
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 43.665278,
+  "lon": 7.215
+ },
+ "magVar": 3,
+ "transitionAltitude": 5000,
+ "range": {
+  "handover": 50,
+  "exit": 75
+ },
+ "runways": [
+  [
+   {
+    "id": "04L",
+    "lat": 43.651808,
+    "lon": 7.204042,
+    "elevation": 10,
+    "landing": {
+     "lat": 43.652381,
+     "lon": 7.204828
+    }
+   },
+   {
+    "id": "22R",
+    "lat": 43.668544,
+    "lon": 7.227061,
+    "elevation": 10,
+    "landing": {
+     "lat": 43.668178,
+     "lon": 7.226556
+    }
+   }
+  ],
+  [
+   {
+    "id": "04R",
+    "lat": 43.646739,
+    "lon": 7.202492,
+    "elevation": 10
+   },
+   {
+    "id": "22L",
+    "lat": 43.665608,
+    "lon": 7.228444,
+    "elevation": 11
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "LFMD",
+   "line": [
+    43.543411,
+    6.953372,
+    43.548278,
+    6.960117
+   ]
+  },
+  {
+   "airport": "LFMD",
+   "line": [
+    43.554417,
+    6.949711,
+    43.540669,
+    6.952147
+   ]
+  },
+  {
+   "airport": "LFMD",
+   "line": [
+    43.549456,
+    6.951642,
+    43.544553,
+    6.952522
+   ]
+  }
+ ],
+ "fixes": {
+  "NISAR": {
+   "lat": 44.495278,
+   "lon": 5.071389,
+   "kind": "fix"
+  },
+  "TUPOX": {
+   "lat": 43.975833,
+   "lon": 5.403056,
+   "kind": "fix"
+  },
+  "AMFOU": {
+   "lat": 43.595833,
+   "lon": 6.101111,
+   "kind": "fix"
+  },
+  "TIPIK": {
+   "lat": 43.503889,
+   "lon": 6.434444,
+   "kind": "fix"
+  },
+  "MUS": {
+   "lat": 43.384583,
+   "lon": 6.606361,
+   "kind": "navaid"
+  },
+  "XIRBI": {
+   "lat": 44.372778,
+   "lon": 5.265556,
+   "kind": "fix"
+  },
+  "DOTIG": {
+   "lat": 44.156389,
+   "lon": 5.501111,
+   "kind": "fix"
+  },
+  "VEDIK": {
+   "lat": 43.857222,
+   "lon": 5.823333,
+   "kind": "fix"
+  },
+  "ABDIL": {
+   "lat": 44.1525,
+   "lon": 5.341944,
+   "kind": "fix"
+  },
+  "GIROL": {
+   "lat": 44.071278,
+   "lon": 5.454667,
+   "kind": "fix"
+  },
+  "PERUS": {
+   "lat": 44.153333,
+   "lon": 6.103333,
+   "kind": "fix"
+  },
+  "BIRGO": {
+   "lat": 43.391667,
+   "lon": 6.119722,
+   "kind": "fix"
+  },
+  "ABLAK": {
+   "lat": 43.501389,
+   "lon": 5.438333,
+   "kind": "fix"
+  },
+  "ABILI": {
+   "lat": 43.567778,
+   "lon": 5.674722,
+   "kind": "fix"
+  },
+  "OZMIC": {
+   "lat": 43.599667,
+   "lon": 8.214389,
+   "kind": "fix"
+  },
+  "OTOKE": {
+   "lat": 43.528556,
+   "lon": 8.128111,
+   "kind": "fix"
+  },
+  "MN800": {
+   "lat": 43.369611,
+   "lon": 7.936306,
+   "kind": "fix"
+  },
+  "NERAS": {
+   "lat": 43.41575,
+   "lon": 7.824278,
+   "kind": "fix"
+  },
+  "BORDI": {
+   "lat": 44.023056,
+   "lon": 7.751944,
+   "kind": "fix"
+  },
+  "AMGEL": {
+   "lat": 43.832056,
+   "lon": 7.374639,
+   "kind": "fix"
+  },
+  "MIKRU": {
+   "lat": 43.679361,
+   "lon": 7.545278,
+   "kind": "fix"
+  },
+  "VEVAR": {
+   "lat": 44.8,
+   "lon": 7.0125,
+   "kind": "fix"
+  },
+  "GAPDO": {
+   "lat": 44.214444,
+   "lon": 7.151139,
+   "kind": "fix"
+  },
+  "LONSU": {
+   "lat": 42.776861,
+   "lon": 8.023972,
+   "kind": "fix"
+  },
+  "KESAK": {
+   "lat": 43.300778,
+   "lon": 8.102667,
+   "kind": "fix"
+  },
+  "SODRI": {
+   "lat": 43.013056,
+   "lon": 8.371944,
+   "kind": "fix"
+  },
+  "KERIT": {
+   "lat": 43.342222,
+   "lon": 8.592778,
+   "kind": "fix"
+  }
+ },
+ "cities": [
+  {
+   "name": "Antibes",
+   "lat": 43.581,
+   "lon": 7.125
+  },
+  {
+   "name": "Cannes",
+   "lat": 43.552,
+   "lon": 7.017
+  },
+  {
+   "name": "Monaco",
+   "lat": 43.738,
+   "lon": 7.424
+  },
+  {
+   "name": "Saint-Tropez",
+   "lat": 43.273,
+   "lon": 6.64
+  },
+  {
+   "name": "Sanremo",
+   "lat": 43.816,
+   "lon": 7.776
+  },
+  {
+   "name": "Digne",
+   "lat": 44.092,
+   "lon": 6.236
+  },
+  {
+   "name": "Toulon",
+   "lat": 43.125,
+   "lon": 5.93
+  },
+  {
+   "name": "Imperia",
+   "lat": 43.887,
+   "lon": 8.03
+  }
+ ],
+ "configs": [
+  {
+   "id": "04",
+   "label": "04L, face au nord-est",
+   "landing": [
+    "04L"
+   ],
+   "stars": [
+    {
+     "id": "NISAR 8T",
+     "legs": [
+      {
+       "fix": "NISAR",
+       "max": 34000
+      },
+      {
+       "fix": "TUPOX",
+       "track": 155.2,
+       "dist": 34.3,
+       "min": 20000,
+       "max": 32000
+      },
+      {
+       "fix": "AMFOU",
+       "track": 126.7,
+       "dist": 38,
+       "max": 16000
+      },
+      {
+       "fix": "TIPIK",
+       "track": 110.7,
+       "dist": 15.6,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "MUS",
+       "track": 133.6,
+       "dist": 10.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "NISAR 8R",
+     "legs": [
+      {
+       "fix": "NISAR",
+       "max": 34000
+      },
+      {
+       "fix": "XIRBI",
+       "track": 131.3,
+       "dist": 11.1,
+       "max": 32000
+      },
+      {
+       "fix": "DOTIG",
+       "track": 141.5,
+       "dist": 16.5
+      },
+      {
+       "fix": "VEDIK",
+       "track": 142,
+       "dist": 22.8,
+       "min": 20000,
+       "max": 24000
+      },
+      {
+       "fix": "AMFOU",
+       "track": 142.3,
+       "dist": 19.8,
+       "max": 16000
+      },
+      {
+       "fix": "TIPIK",
+       "track": 110.7,
+       "dist": 15.6,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "MUS",
+       "track": 133.6,
+       "dist": 10.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "TUPOX 8T",
+     "legs": [
+      {
+       "fix": "TUPOX",
+       "min": 20000,
+       "max": 32000
+      },
+      {
+       "fix": "AMFOU",
+       "track": 126.7,
+       "dist": 38,
+       "max": 16000
+      },
+      {
+       "fix": "TIPIK",
+       "track": 110.7,
+       "dist": 15.6,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "MUS",
+       "track": 133.6,
+       "dist": 10.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "XIRBI 8R",
+     "legs": [
+      {
+       "fix": "XIRBI",
+       "max": 32000
+      },
+      {
+       "fix": "DOTIG",
+       "track": 141.5,
+       "dist": 16.5
+      },
+      {
+       "fix": "VEDIK",
+       "track": 142,
+       "dist": 22.8,
+       "min": 20000,
+       "max": 24000
+      },
+      {
+       "fix": "AMFOU",
+       "track": 142.3,
+       "dist": 19.8,
+       "max": 16000
+      },
+      {
+       "fix": "TIPIK",
+       "track": 110.7,
+       "dist": 15.6,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "MUS",
+       "track": 133.6,
+       "dist": 10.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "ABDIL 8R",
+     "legs": [
+      {
+       "fix": "ABDIL",
+       "max": 19000
+      },
+      {
+       "fix": "GIROL",
+       "track": 134.9,
+       "dist": 6.9
+      },
+      {
+       "fix": "AMFOU",
+       "track": 135.2,
+       "dist": 40,
+       "max": 16000
+      },
+      {
+       "fix": "TIPIK",
+       "track": 110.7,
+       "dist": 15.6,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "MUS",
+       "track": 133.6,
+       "dist": 10.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "ABDIL 8T",
+     "legs": [
+      {
+       "fix": "ABDIL",
+       "max": 19000
+      },
+      {
+       "fix": "TUPOX",
+       "track": 166,
+       "dist": 10.9
+      },
+      {
+       "fix": "AMFOU",
+       "track": 126.7,
+       "dist": 38,
+       "max": 16000
+      },
+      {
+       "fix": "TIPIK",
+       "track": 110.7,
+       "dist": 15.6,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "MUS",
+       "track": 133.6,
+       "dist": 10.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "PERUS 8R",
+     "legs": [
+      {
+       "fix": "PERUS",
+       "max": 19000
+      },
+      {
+       "fix": "AMFOU",
+       "track": 180.2,
+       "dist": 33.5,
+       "max": 16000
+      },
+      {
+       "fix": "TIPIK",
+       "track": 110.7,
+       "dist": 15.6,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "MUS",
+       "track": 133.6,
+       "dist": 10.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "BIRGO 8R",
+     "legs": [
+      {
+       "fix": "BIRGO",
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "MUS",
+       "track": 91,
+       "dist": 21.3,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "ABLAK 8R",
+     "legs": [
+      {
+       "fix": "ABLAK",
+       "max": 22000
+      },
+      {
+       "fix": "ABILI",
+       "track": 68.8,
+       "dist": 11.1
+      },
+      {
+       "fix": "AMFOU",
+       "track": 84.7,
+       "dist": 18.7,
+       "max": 16000
+      },
+      {
+       "fix": "TIPIK",
+       "track": 110.7,
+       "dist": 15.6,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "MUS",
+       "track": 133.6,
+       "dist": 10.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "OZMIC 8R",
+     "legs": [
+      {
+       "fix": "OZMIC",
+       "max": 17000
+      },
+      {
+       "fix": "OTOKE",
+       "track": 221.5,
+       "dist": 5.7
+      },
+      {
+       "fix": "MN800",
+       "track": 221.4,
+       "dist": 12.7
+      },
+      {
+       "fix": "NERAS",
+       "track": 299.5,
+       "dist": 5.6,
+       "min": 4000
+      }
+     ]
+    },
+    {
+     "id": "BORDI 8R",
+     "legs": [
+      {
+       "fix": "BORDI",
+       "max": 17000
+      },
+      {
+       "fix": "AMGEL",
+       "track": 235.1,
+       "dist": 20,
+       "min": 13000
+      },
+      {
+       "fix": "MIKRU",
+       "track": 140.9,
+       "dist": 11.8,
+       "min": 11000
+      },
+      {
+       "fix": "OTOKE",
+       "track": 109.4,
+       "dist": 27
+      },
+      {
+       "fix": "MN800",
+       "track": 221.4,
+       "dist": 12.7
+      },
+      {
+       "fix": "NERAS",
+       "track": 299.5,
+       "dist": 5.6,
+       "min": 4000
+      }
+     ]
+    },
+    {
+     "id": "VEVAR 8R",
+     "legs": [
+      {
+       "fix": "VEVAR"
+      },
+      {
+       "fix": "GAPDO",
+       "track": 170.3,
+       "dist": 35.6,
+       "min": 20000,
+       "max": 22000
+      },
+      {
+       "fix": "AMGEL",
+       "track": 157,
+       "dist": 24.9,
+       "min": 14000
+      },
+      {
+       "fix": "MIKRU",
+       "track": 140.9,
+       "dist": 11.8,
+       "min": 11000
+      },
+      {
+       "fix": "OTOKE",
+       "track": 109.4,
+       "dist": 27
+      },
+      {
+       "fix": "MN800",
+       "track": 221.4,
+       "dist": 12.7
+      },
+      {
+       "fix": "NERAS",
+       "track": 299.5,
+       "dist": 5.6,
+       "min": 4000
+      }
+     ]
+    },
+    {
+     "id": "LONSU 8R",
+     "legs": [
+      {
+       "fix": "LONSU",
+       "max": 17000
+      },
+      {
+       "fix": "KESAK",
+       "track": 6.3,
+       "dist": 31.6
+      },
+      {
+       "fix": "MN800",
+       "track": 299.6,
+       "dist": 8.4
+      },
+      {
+       "fix": "NERAS",
+       "track": 299.5,
+       "dist": 5.6,
+       "min": 4000
+      }
+     ]
+    },
+    {
+     "id": "SODRI 8R",
+     "legs": [
+      {
+       "fix": "SODRI"
+      },
+      {
+       "fix": "KESAK",
+       "track": 325.7,
+       "dist": 20.9
+      },
+      {
+       "fix": "MN800",
+       "track": 299.6,
+       "dist": 8.4
+      },
+      {
+       "fix": "NERAS",
+       "track": 299.5,
+       "dist": 5.6,
+       "min": 4000
+      }
+     ]
+    },
+    {
+     "id": "KERIT 8R",
+     "legs": [
+      {
+       "fix": "KERIT",
+       "max": 17000
+      },
+      {
+       "fix": "KESAK",
+       "track": 263.6,
+       "dist": 21.6
+      },
+      {
+       "fix": "MN800",
+       "track": 299.6,
+       "dist": 8.4
+      },
+      {
+       "fix": "NERAS",
+       "track": 299.5,
+       "dist": 5.6,
+       "min": 4000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+  "32": {
+    "AFRIC 8N": [
+      {"fix": "AFRIC"},
+      {"fix": "FARCI", "track": 222.0, "dist": 19.1},
+      {"fix": "ADIMO", "track": 264.9, "dist": 29.3, "min": 8000}
+    ],
+    "ASPET 8N": [
+      {"fix": "ASPET"},
+      {"fix": "OGRIL", "track": 32.5, "dist": 20.8, "min": 8000, "ias": 250},
+      {"fix": "SULIT", "track": 7.9, "dist": 5.5, "min": 8000}
+    ],
+    "LMB 8N": [
+      {"fix": "LMB"},
+      {"fix": "TALOL", "track": 108.9, "dist": 26.7},
+      {"fix": "BOGRO", "track": 93.9, "dist": 8.4, "min": 15000, "max": 17000},
+      {"fix": "OGRIL", "track": 92.9, "dist": 21.3, "min": 8000, "ias": 250},
+      {"fix": "SULIT", "track": 7.9, "dist": 5.5, "min": 8000}
+    ],
+    "NARAK 8N": [
+      {"fix": "NARAK", "max": 19000},
+      {"fix": "FUZAP", "track": 214.6, "dist": 22.9, "min": 8000}
+    ],
+    "ORBIL 8N": [
+      {"fix": "ORBIL"},
+      {"fix": "SALSI", "track": 327.8, "dist": 11.2},
+      {"fix": "ADIMO", "track": 294.0, "dist": 21.4, "min": 8000}
+    ],
+    "SECHE 8N": [
+      {"fix": "SECHE", "min": 15000, "max": 24000},
+      {"fix": "AGN", "track": 154.8, "dist": 36.5},
+      {"fix": "AGENO", "track": 143.7, "dist": 29.6, "min": 8000},
+      {"fix": "SULIT", "track": 188.6, "dist": 6.4, "min": 8000}
+    ],
+    "TOPTU 8N": [
+      {"fix": "TOPTU"},
+      {"fix": "LALGO", "track": 53.0, "dist": 24.6, "min": 20000},
+      {"fix": "BOGRO", "track": 53.3, "dist": 27.2, "min": 15000, "max": 17000},
+      {"fix": "OGRIL", "track": 92.9, "dist": 21.3, "min": 8000, "ias": 250},
+      {"fix": "SULIT", "track": 7.9, "dist": 5.5, "min": 8000}
+    ]
+  },
+  "14": {
+    "AFRIC 8S": [
+      {"fix": "AFRIC"},
+      {"fix": "FARCI", "track": 222.0, "dist": 19.1},
+      {"fix": "ADIMO", "track": 264.9, "dist": 29.3, "min": 8000}
+    ],
+    "ASPET 8S": [
+      {"fix": "ASPET"},
+      {"fix": "OGRIL", "track": 32.5, "dist": 20.8, "max": 16000, "ias": 250},
+      {"fix": "SULIT", "track": 7.9, "dist": 5.5, "max": 14000},
+      {"fix": "SURAS", "track": 332.0, "dist": 17.6, "min": 8000}
+    ],
+    "LMB 8S": [
+      {"fix": "LMB"},
+      {"fix": "TADAN", "track": 75.1, "dist": 26.0},
+      {"fix": "SURAS", "track": 79.7, "dist": 22.3, "min": 8000}
+    ],
+    "NARAK 8S": [
+      {"fix": "NARAK", "max": 15000},
+      {"fix": "FUZAP", "track": 214.6, "dist": 22.9, "min": 8000}
+    ],
+    "ORBIL 8S": [
+      {"fix": "ORBIL"},
+      {"fix": "SALSI", "track": 327.8, "dist": 11.2},
+      {"fix": "ADIMO", "track": 294.0, "dist": 21.4, "min": 8000}
+    ],
+    "SECHE 8S": [
+      {"fix": "SECHE", "min": 15000, "max": 19000},
+      {"fix": "AGN", "track": 154.8, "dist": 36.5, "min": 8000, "max": 11000},
+      {"fix": "SURAS", "track": 150.7, "dist": 16.9, "min": 8000}
+    ],
+    "TOPTU 8S": [
+      {"fix": "TOPTU"},
+      {"fix": "LALGO", "track": 53.0, "dist": 24.6, "min": 20000},
+      {"fix": "BOGRO", "track": 53.3, "dist": 27.2, "min": 15000, "max": 19000},
+      {"fix": "OGRIL", "track": 92.9, "dist": 21.3, "max": 16000, "ias": 250},
+      {"fix": "SULIT", "track": 7.9, "dist": 5.5, "max": 14000},
+      {"fix": "SURAS", "track": 332.0, "dist": 17.6, "min": 8000}
+    ]
+  }
+}
