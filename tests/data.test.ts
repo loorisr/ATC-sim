@@ -3,8 +3,8 @@ import { angleDiff, distance, greatCircle, norm360 } from '../src/core/geo.ts';
 import { loadAirport } from '../src/core/airport.ts';
 import { AIRPORTS } from '../src/data/index.ts';
 
-describe.each(AIRPORTS.map(({ data, map }) => [data.icao, data, map] as const))('%s', (_, data, map) => {
-  const airport = loadAirport(data);
+describe.each(AIRPORTS.map(({ data, map, minimums }) => [data.icao, data, map, minimums] as const))('%s', (_, data, map, minimums) => {
+  const airport = loadAirport(data, minimums);
 
   test('les arrivées correspondent aux routes et distances publiées par le SIA', () => {
     const errors: string[] = [];

@@ -4,14 +4,15 @@ import { stepAircraft } from '../src/core/aircraft.ts';
 import { AIRCRAFT_TYPES } from '../src/core/performance.ts';
 import { AIRPORTS } from '../src/data/index.ts';
 
-export const airportOf = (icao: string): Airport => loadAirport(AIRPORTS.find((a) => a.data.icao === icao)!.data);
+const entryOf = (icao: string): (typeof AIRPORTS)[number] => AIRPORTS.find((a) => a.data.icao === icao)!;
+export const airportOf = (icao: string): Airport => loadAirport(entryOf(icao).data, entryOf(icao).minimums);
 
 export function makeAircraft(over: Partial<Aircraft> = {}): Aircraft {
   return {
     callsign: 'AFR1234', spoken: 'Air France 1234', type: AIRCRAFT_TYPES.A320, star: 'ABDIL 8R',
     pos: { x: 0, y: 0 }, altitude: 8000, verticalSpeed: 0, ias: 220, heading: 90, turnRate: 0,
     nav: { mode: 'heading', heading: 90, turn: null }, route: [], routeIas: null,
-    clearedAltitude: 8000, clearedIas: 220, ...over,
+    clearedAltitude: 8000, clearedIas: 220, armed: null, tower: false, ...over,
   };
 }
 

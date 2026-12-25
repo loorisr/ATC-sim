@@ -1,4 +1,6 @@
-import { bearing, project, type LatLon, type Point } from './geo.ts';
+import { bearing, norm360, project, type LatLon, type Point } from './geo.ts';
+import type { Ils, Turn } from './ils.ts';
+import { loadMinimums, type Minimums, type MinimumsData } from './minimums.ts';
 
 export interface StarLeg {
   fix: string;
@@ -40,6 +42,8 @@ export interface AirportData {
   neighbours: { airport: string; line: number[] }[];
   fixes: Record<string, LatLon & { kind: string }>;
   cities: ({ name: string } & LatLon)[];
+  /** Cap de remise de gaz magnétique, absent si elle se fait dans l'axe. */
+  ils: { runway: string; glide: number; missed: { altitude: number; heading?: number; turn?: Turn } }[];
   configs: { id: string; label: string; landing: string[]; stars: Star[] }[];
 }
 
@@ -75,9 +79,11 @@ export interface Airport {
   neighbours: [Point, Point][];
   fixes: Map<string, Fix>;
   cities: { name: string; pos: Point }[];
+  ils: Map<string, Ils>;
+  minimums: Minimums;
 }
 
-export function loadAirport(data: AirportData): Airport {
+export function loadAirport(data: AirportData, minimums: MinimumsData): Airport {
   const at = (p: LatLon): Point => project(p, data.arp);
   const runways = new Map<string, RunwayEnd>();
   const strips: [Point, Point][] = [];
@@ -103,5 +109,11 @@ export function loadAirport(data: AirportData): Airport {
     ]),
     fixes: new Map(Object.entries(data.fixes).map(([name, f]) => [name, { name, kind: f.kind, pos: at(f) }])),
     cities: data.cities.map((c) => ({ name: c.name, pos: at(c) })),
+    ils: new Map(data.ils.map(({ runway, glide, missed }) => {
+      const { threshold, course, elevation } = runways.get(runway)!;
+      const heading = missed.heading === undefined ? null : norm360(missed.heading + data.magVar);
+      return [runway, { runway, course, threshold, elevation, glide, missed: { altitude: missed.altitude, heading, turn: missed.turn ?? null } }];
+    })),
+    minimums: loadMinimums(minimums),
   };
 }

@@ -35,6 +35,14 @@ describe.each(CASES)('%s face %s', (icao, config) => {
     }
   });
 
+  test('le trafic est livré sans conflit : aucune faute pendant les deux premières minutes', () => {
+    for (let seed = 1; seed <= 25; seed++) {
+      const sim = make(icao, config, LEVELS[3], seed);
+      sim.advance(120);
+      expect(sim.incidents).toEqual([]);
+    }
+  });
+
   test('toutes les arrivées publiées reçoivent du trafic', () => {
     const seen = new Set<string>();
     for (let seed = 1; seed <= 150; seed++) for (const a of make(icao, config, LEVELS[3], seed).aircraft) seen.add(a.star);
