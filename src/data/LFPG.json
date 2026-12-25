@@ -371,6 +371,36 @@
    "lon": 4.074
   }
  ],
+ "ils": [
+  {
+   "runway": "26L",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000
+   }
+  },
+  {
+   "runway": "27R",
+   "glide": 3,
+   "missed": {
+    "altitude": 5000
+   }
+  },
+  {
+   "runway": "08R",
+   "glide": 3,
+   "missed": {
+    "altitude": 5000
+   }
+  },
+  {
+   "runway": "09L",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000
+   }
+  }
+ ],
  "configs": [
   {
    "id": "west",

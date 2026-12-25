@@ -261,6 +261,17 @@
    "lon": 8.03
   }
  ],
+ "ils": [
+  {
+   "runway": "04L",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000,
+    "heading": 140,
+    "turn": "right"
+   }
+  }
+ ],
  "configs": [
   {
    "id": "04",

@@ -1,35 +1,11 @@
-// Construit src/data/<OACI>.json (aéroport) et src/data/<OACI>.map.json (fond de carte)
+// Construit src/data/<OACI>.json (aéroport), .map.json (fond de carte) et .minimums.json (altitudes minimales)
 // à partir de sources ouvertes. Usage : npm run data [-- LFMN LFBO]
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { contours } from 'd3-contour';
 import { PNG } from 'pngjs';
 import { greatCircle, project, unproject } from '../src/core/geo.ts';
 import { AIRAC, AIRPORTS, MAP_HALF_NM } from './airports.mjs';
-
-const ROOT = new URL('..', import.meta.url).pathname;
-const CACHE = `${ROOT}.cache/`;
-const [Y, M, D] = AIRAC.split('-');
-const MONTH = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][M - 1];
-const EAIP = `https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_${D}_${MONTH}_${Y}/FRANCE/AIRAC-${AIRAC}/html/eAIP/`;
-
-async function get(url) {
-  await mkdir(CACHE, { recursive: true });
-  const file = CACHE + createHash('sha1').update(url).digest('hex');
-  if (existsSync(file)) return readFile(file);
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(90_000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const body = Buffer.from(await res.arrayBuffer());
-      await writeFile(file, body);
-      return body;
-    } catch (err) {
-      if (attempt === 3) throw new Error(`${url} : ${err.message}`);
-    }
-  }
-}
+import { EAIP, get, ROOT, simplify } from './lib.mjs';
 
 const round = (v, d) => Number(v.toFixed(d));
 
@@ -195,31 +171,6 @@ function smooth({ size, step, half, values }, passes) {
   return { size, step, half, values: src };
 }
 
-function simplify(points, tolerance) {
-  if (points.length < 3) return points;
-  const keep = new Uint8Array(points.length);
-  keep[0] = keep[points.length - 1] = 1;
-  const stack = [[0, points.length - 1]];
-  while (stack.length) {
-    const [a, b] = stack.pop();
-    const [ax, ay] = points[a];
-    const [bx, by] = points[b];
-    const len = Math.hypot(bx - ax, by - ay);
-    let worst = tolerance;
-    let at = -1;
-    for (let i = a + 1; i < b; i++) {
-      const [px, py] = points[i];
-      const d = len === 0 ? Math.hypot(px - ax, py - ay) : Math.abs((bx - ax) * (ay - py) - (ax - px) * (by - ay)) / len;
-      if (d > worst) [worst, at] = [d, i];
-    }
-    if (at >= 0) {
-      keep[at] = 1;
-      stack.push([a, at], [at, b]);
-    }
-  }
-  return points.filter((_, i) => keep[i]);
-}
-
 /** Centièmes de NM, à plat : [x0, y0, x1, y1, …]. */
 const pack = (points) => points.flatMap(([x, y]) => [Math.round(x * 100), Math.round(y * 100)]);
 
@@ -273,19 +224,52 @@ async function loadRivers(names, arp, half) {
   return lines;
 }
 
-async function buildMap(spec, arp) {
+async function buildMap(spec, arp, elevation) {
   const half = MAP_HALF_NM;
   const map = { land: null, relief: [], rivers: await loadRivers(spec.rivers, arp, half) };
-  if (spec.terrainZoom !== null) {
-    const elevation = await loadElevation(arp, spec.terrainZoom, half);
-    if (spec.sea) map.land = contourRings(sampleGrid(elevation, arp, 0.07, half), 0.5, 0.035, 0.04);
-    const coarse = smooth(sampleGrid(elevation, arp, 0.25, half), 3);
-    for (const ft of [2000, 5000, 8000]) {
-      const rings = contourRings(coarse, ft / 3.28084, 0.12, 2);
-      if (rings.length) map.relief.push({ ft, rings });
-    }
+  if (spec.sea) map.land = contourRings(sampleGrid(elevation, arp, 0.07, half), 0.5, 0.035, 0.04);
+  const coarse = smooth(sampleGrid(elevation, arp, 0.25, half), 3);
+  for (const ft of [2000, 5000, 8000]) {
+    const rings = contourRings(coarse, ft / 3.28084, 0.12, 2);
+    if (rings.length) map.relief.push({ ft, rings });
   }
   return map;
+}
+
+/* ---------- Altitudes minimales ---------- */
+
+const FALLBACK_STEP = 5;
+
+/**
+ * Secteurs publiés par le SIA, du plus petit au plus grand (les petits sont imbriqués dans les grands).
+ * Ailleurs, valeur calculée : point le plus haut à 3 NM à la ronde, plus 1000 ft (2000 ft en montagne).
+ */
+async function buildMinimums(spec, arp, elevation) {
+  const { source, sectors } = JSON.parse(await readFile(`${ROOT}tools/mva/${spec.icao}.json`, 'utf8'));
+  const size = (2 * MAP_HALF_NM) / FALLBACK_STEP;
+  const values = [];
+  for (let j = 0; j < size; j++) {
+    for (let i = 0; i < size; i++) {
+      let top = 0;
+      for (let dy = -3; dy <= FALLBACK_STEP + 3; dy += 0.25) {
+        for (let dx = -3; dx <= FALLBACK_STEP + 3; dx += 0.25) {
+          const p = { x: -MAP_HALF_NM + i * FALLBACK_STEP + dx, y: MAP_HALF_NM - j * FALLBACK_STEP - dy };
+          top = Math.max(top, elevation(unproject(p, arp)) * 3.28084);
+        }
+      }
+      values.push(Math.max(15, Math.ceil((top + (top > 5000 ? 2000 : 1000)) / 500) * 5));
+    }
+  }
+  const at = ([lat, lon]) => { const p = project({ lat, lon }, arp); return [p.x, p.y]; };
+  return {
+    source,
+    sectors: sectors
+      .map((s) => ({ altitude: s.altitude, label: pack([at(s.label)]), ring: s.ring.map(at) }))
+      .toSorted((a, b) => area(a.ring) - area(b.ring))
+      .map((s) => ({ ...s, ring: pack(s.ring) })),
+    // Centaines de pieds, ligne par ligne depuis le nord-ouest.
+    fallback: { half: MAP_HALF_NM, step: FALLBACK_STEP, values },
+  };
 }
 
 /* ---------- Assemblage ---------- */
@@ -315,16 +299,20 @@ await Promise.all(
       neighbours: await loadNeighbours(spec.neighbours),
       fixes,
       cities: spec.cities.map(([name, lat, lon]) => ({ name, lat, lon })),
+      ils: Object.entries(spec.missed).map(([runway, missed]) => ({ runway, glide: 3, missed })),
       configs: spec.configs.map((c) => ({
         ...c,
         stars: Object.entries(routes[c.id]).map(([id, legs]) => ({ id, legs })),
       })),
     };
-    const map = await buildMap(spec, arp);
+    const elevation = await loadElevation(arp, spec.terrainZoom, MAP_HALF_NM + 6);
+    const map = await buildMap(spec, arp, elevation);
+    const minimums = await buildMinimums(spec, arp, elevation);
     const json = JSON.stringify(airport, null, 1);
     const mapJson = JSON.stringify(map);
     await writeFile(`${ROOT}src/data/${spec.icao}.json`, `${json}\n`);
     await writeFile(`${ROOT}src/data/${spec.icao}.map.json`, `${mapJson}\n`);
+    await writeFile(`${ROOT}src/data/${spec.icao}.minimums.json`, `${JSON.stringify(minimums)}\n`);
     console.log(`${spec.icao} : ${runways.length} pistes, ${Object.keys(fixes).length} points, carte ${Math.round(mapJson.length / 1024)} Ko`);
   }),
 );
