@@ -9,7 +9,7 @@ const nice = airportOf('LFMN');
 const send = (ac: ReturnType<typeof makeAircraft>, text: string) => {
   const parsed = parse(text);
   if (!parsed.ok) throw new Error(parsed.error);
-  return applyInstructions(ac, parsed.instructions, nice);
+  return applyInstructions(ac, parsed.instructions, nice, ['04L']);
 };
 
 describe('lecture des commandes', () => {

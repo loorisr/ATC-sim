@@ -1,5 +1,6 @@
 import { angleDiff, formatHeading, norm360 } from './geo.ts';
-import { minimumIas, type Aircraft, type RouteLeg, type Turn } from './aircraft.ts';
+import { minimumIas, type Aircraft, type RouteLeg } from './aircraft.ts';
+import { ilsPosition, type Turn } from './ils.ts';
 import type { Airport } from './airport.ts';
 
 export type Instruction =
@@ -8,17 +9,21 @@ export type Instruction =
   | { kind: 'speed'; ias: number | null }
   | { kind: 'direct'; fix: string }
   | { kind: 'hold'; fix: string }
-  | { kind: 'resume' };
+  | { kind: 'resume' }
+  /** runway null : la piste en service dont l'axe est le plus proche. */
+  | { kind: 'approach'; runway: string | null }
+  | { kind: 'transfer' };
 
 export type Parsed = { ok: true; callsign: string | null; instructions: Instruction[] } | { ok: false; error: string };
 
-const LOWEST_ALTITUDE = 2000;
+export const LOWEST_ALTITUDE = 1500;
 const HIGHEST_ALTITUDE = 24000;
 
 /**
  * Syntaxe : `[indicatif] instruction…`
  * C180 (cap), CG180 / CD180 (par la gauche / droite), D4000 M8000 A4000 F120 (altitude ou niveau),
- * V210 (vitesse), VL (vitesse libre), DCT POINT, ATT POINT, R (reprendre l'arrivée).
+ * V210 (vitesse), VL (vitesse libre), DCT POINT, ATT POINT, R (reprendre l'arrivée),
+ * ILS ou ILS 26L (autorisé à l'approche), TWR (transfert à la tour).
  */
 export function parseCommand(text: string, callsigns: readonly string[]): Parsed {
   const tokens = text.trim().toUpperCase().split(/\s+/).filter(Boolean);
@@ -44,7 +49,7 @@ export function parseCommand(text: string, callsigns: readonly string[]): Parsed
     const token = tokens.shift()!;
     const parsed = parseInstruction(token, tokens);
     if (typeof parsed === 'string') return { ok: false, error: parsed };
-    if (instructions.some((i) => family(i) === family(parsed))) {
+    if (instructions.some((i) => family(i) === family(parsed)) || (has(instructions, parsed, 'hold') && has(instructions, parsed, 'approach'))) {
       return { ok: false, error: `« ${token} » contredit une instruction précédente.` };
     }
     instructions.push(parsed);
@@ -52,11 +57,13 @@ export function parseCommand(text: string, callsigns: readonly string[]): Parsed
   return { ok: true, callsign, instructions };
 }
 
-const isInstruction = (t: string): boolean => /^(C[GD]?\d{1,3}|[DMA]\d{2,5}|FL?\d{2,3}|V\d{2,3}|VL|DCT|ATT|R)$/.test(t);
+const isInstruction = (t: string): boolean => /^(C[GD]?\d{1,3}|[DMA]\d{2,5}|FL?\d{2,3}|V\d{2,3}|VL|DCT|ATT|R|ILS(\d{2}[LCR]?)?|TWR)$/.test(t);
+
+const has = (list: Instruction[], last: Instruction, kind: Instruction['kind']): boolean => [...list, last].some((i) => i.kind === kind);
 
 /** Deux instructions de la même famille se contredisent (un cap et un direct, par exemple). */
 function family(i: Instruction): string {
-  return i.kind === 'altitude' || i.kind === 'speed' ? i.kind : 'lateral';
+  return ['heading', 'direct', 'hold', 'resume'].includes(i.kind) ? 'lateral' : i.kind;
 }
 
 function parseInstruction(token: string, rest: string[]): Instruction | string {
@@ -80,6 +87,10 @@ function parseInstruction(token: string, rest: string[]): Instruction | string {
   if (token === 'VL') return { kind: 'speed', ias: null };
   if ((m = /^V(\d{2,3})$/.exec(token))) return { kind: 'speed', ias: Number(m[1]) };
   if (token === 'R') return { kind: 'resume' };
+  if (token === 'TWR') return { kind: 'transfer' };
+  if ((m = /^ILS(\d{2}[LCR]?)?$/.exec(token))) {
+    return { kind: 'approach', runway: m[1] ?? (/^\d{2}[LCR]?$/.test(rest[0] ?? '') ? rest.shift()! : null) };
+  }
   if (token === 'DCT' || token === 'ATT') {
     const fix = rest.shift();
     if (!fix) return `${token} doit être suivi d'un point, par exemple ${token} MUS.`;
@@ -95,12 +106,22 @@ export type Outcome =
   | { ok: false; order: string; refusal: string };
 
 /** Applique toutes les instructions, ou aucune si l'une d'elles est refusée. */
-export function applyInstructions(ac: Aircraft, instructions: Instruction[], airport: Airport): Outcome {
+export function applyInstructions(ac: Aircraft, instructions: Instruction[], airport: Airport, landing: readonly string[]): Outcome {
   if (instructions.length === 0) return { ok: false, error: `Quelle instruction pour ${ac.callsign} ?` };
   const orders: string[] = [];
   const readbacks: string[] = [];
   const actions: (() => void)[] = [];
   const refusals: string[] = [];
+
+  // Sur l'axe, tout ce qui écarte l'avion de l'ILS annule l'approche.
+  const kinds = new Set(instructions.map((i) => i.kind));
+  const lateral = instructions.some((i) => family(i) === 'lateral');
+  const breaksOff = ac.nav.mode === 'localizer' && !kinds.has('approach') && (lateral || (kinds.has('altitude') && ac.nav.glide));
+  if (breaksOff) {
+    orders.push("annulez l'approche");
+    readbacks.push('approche annulée');
+    actions.push(() => (ac.nav = { mode: 'heading', heading: ac.heading, turn: null }));
+  }
 
   for (const i of instructions) {
     switch (i.kind) {
@@ -160,7 +181,10 @@ export function applyInstructions(ac: Aircraft, instructions: Instruction[], air
         } else {
           orders.push(`attente sur ${fix.name}`);
           readbacks.push(`attente sur ${fix.name}`);
-          actions.push(() => (ac.nav = { mode: 'hold', fix: fix.name, pos: fix.pos, inbound: ac.heading, phase: 'entry', timer: 0 }));
+          actions.push(() => {
+            ac.nav = { mode: 'hold', fix: fix.name, pos: fix.pos, inbound: ac.heading, phase: 'entry', timer: 0 };
+            ac.armed = null;
+          });
         }
         break;
       }
@@ -169,6 +193,31 @@ export function applyInstructions(ac: Aircraft, instructions: Instruction[], air
         readbacks.push(`reprenons l'arrivée ${ac.star}`);
         if (ac.route.length === 0) refusals.push("nous avons terminé l'arrivée, donnez-nous un cap ou un point");
         actions.push(() => (ac.nav = { mode: 'route' }));
+        break;
+      }
+      case 'approach': {
+        const candidates = landing.filter((r) => !i.runway || r === i.runway || r.slice(0, 2) === i.runway).map((r) => airport.ils.get(r)!);
+        if (candidates.length === 0) return { ok: false, error: `Piste ${i.runway} : pas en service, on se pose en ${landing.join(' et ')}.` };
+        const offset = (ils: (typeof candidates)[number]): number => Math.abs(ilsPosition(ils, ac.pos).cross);
+        const ils = candidates.reduce((a, b) => (offset(b) < offset(a) ? b : a));
+        orders.push(`autorisé approche ILS ${ils.runway}, rappelez établi`);
+        readbacks.push(`autorisés approche ILS ${ils.runway}, rappellerons établis`);
+        if (ac.nav.mode === 'hold' && !lateral) refusals.push('nous sommes en attente, donnez-nous un cap pour intercepter');
+        else if (ac.nav.mode === 'missed' && !lateral) refusals.push('nous sommes en remise de gaz, donnez-nous un cap');
+        actions.push(() => {
+          if (ac.nav.mode === 'localizer') {
+            if (ac.nav.ils.runway === ils.runway) return;
+            ac.nav = { mode: 'heading', heading: ac.heading, turn: null };
+          }
+          ac.armed = ils;
+        });
+        break;
+      }
+      case 'transfer': {
+        orders.push('contactez la tour, au revoir');
+        readbacks.push('avec la tour, au revoir');
+        if (ac.nav.mode !== 'localizer' || breaksOff) refusals.push("nous ne sommes pas encore établis sur l'ILS");
+        actions.push(() => (ac.tower = true));
         break;
       }
     }

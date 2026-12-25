@@ -28,7 +28,7 @@ type Gesture =
 const COLORS = {
   sea: '#1b323c', land: '#333a3b', relief: ['#40463f', '#4f5046', '#626052'], coast: '#6d7d7c', river: '#28454f',
   ring: 'rgba(243,242,236,.09)', faint: 'rgba(243,242,236,.42)', star: 'rgba(243,242,236,.2)', runway: '#f3f2ec', ink: '#f3f2ec',
-  given: '#7fdcf5', paper: '#f3f2ec', paperInk: '#1d2122', paperGiven: '#00596f',
+  given: '#7fdcf5', alert: '#ffa36b', minimum: 'rgba(243,242,236,.3)', paper: '#f3f2ec', paperInk: '#1d2122', paperGiven: '#00596f',
 };
 const TRAIL = 6;
 const FONT = '"B612 Mono", ui-monospace, monospace';
@@ -36,6 +36,14 @@ const MAX_SCALE = 80;
 /** Demi-largeur du fond de carte : la vue n'en sort jamais. Voir tools/airports.mjs. */
 const MAP_HALF_NM = 120;
 const DRAG_THRESHOLD = 14;
+
+/** Ce que la surveillance fait ressortir sur l'écran. */
+export interface RadarAlerts {
+  /** Avions en faute en ce moment. */
+  faulty: ReadonlySet<string>;
+  /** Paires à relier : séparation perdue (`lost`) ou seulement menacée. */
+  pairs: readonly { callsigns: readonly [string, string]; lost: boolean }[];
+}
 
 export interface RadarCallbacks {
   onSelect(callsign: string | null): void;
@@ -50,7 +58,11 @@ export class Radar {
   private airport!: Airport;
   private stars: Star[] = [];
   private landing: string[] = [];
-  private paths: { land: Path2D | null; relief: Path2D[]; rivers: Path2D } | null = null;
+  private paths: { land: Path2D | null; relief: Path2D[]; rivers: Path2D; sectors: Path2D[] } | null = null;
+  private alerts: RadarAlerts = { faulty: new Set(), pairs: [] };
+  private showMinimums = false;
+  /** Calque où l'on découpe les zones trop basses pour l'avion choisi. */
+  private readonly mask = document.createElement('canvas');
   private plots = new Map<string, Plot>();
   private labels = new Map<string, Box & { slot: number }>();
   private aircraft: readonly Aircraft[] = [];
@@ -97,6 +109,7 @@ export class Radar {
       land: map.land && path(map.land, true),
       relief: map.relief.map((r) => path(r.rings, true)),
       rivers: path(map.rivers, false),
+      sectors: airport.minimums.data.sectors.map((s) => path([s.ring], true)),
     };
     this.plots.clear();
     this.labels.clear();
@@ -131,6 +144,16 @@ export class Radar {
 
   select(callsign: string | null): void {
     this.selected = callsign;
+    this.dirty = true;
+  }
+
+  setAlerts(alerts: RadarAlerts): void {
+    this.alerts = alerts;
+    this.dirty = true;
+  }
+
+  setMinimums(visible: boolean): void {
+    this.showMinimums = visible;
     this.dirty = true;
   }
 
@@ -267,6 +290,7 @@ export class Radar {
     const ratio = this.canvas.width / this.width;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     this.drawMap(ratio);
+    if (this.showMinimums) this.drawMinimums(ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     this.drawAids();
     this.drawTraffic();
@@ -297,6 +321,44 @@ export class Radar {
       ctx.lineWidth = 1 / k;
       ctx.stroke(paths.land);
     }
+  }
+
+  /** Secteurs d'altitude minimale ; ceux où l'avion choisi ne doit pas aller à son niveau autorisé sont teintés. */
+  private drawMinimums(ratio: number): void {
+    const { ctx } = this;
+    const { sectors, fallback } = this.airport.minimums.data;
+    const paths = this.paths!.sectors;
+    const k = this.scale / 100;
+    const o = this.toScreen({ x: 0, y: 0 });
+    const ac = this.aircraft.find((a) => a.callsign === this.selected);
+    if (ac && ac.nav.mode !== 'localizer' && ac.nav.mode !== 'missed') {
+      const level = ac.clearedAltitude;
+      this.mask.width = this.canvas.width;
+      this.mask.height = this.canvas.height;
+      const m = this.mask.getContext('2d')!;
+      m.setTransform(ratio * k, 0, 0, -ratio * k, ratio * o.x, ratio * o.y);
+      m.fillStyle = COLORS.alert;
+      const [half, step] = [fallback.half * 100, fallback.step * 100];
+      const columns = (2 * half) / step;
+      fallback.values.forEach((v, i) => {
+        if (v * 100 > level) m.fillRect(-half + (i % columns) * step, half - (Math.floor(i / columns) + 1) * step, step + 1, step + 1);
+      });
+      // Du plus grand au plus petit : un secteur imbriqué remplace celui qui l'entoure.
+      for (let i = sectors.length - 1; i >= 0; i--) {
+        m.globalCompositeOperation = sectors[i]!.altitude > level ? 'source-over' : 'destination-out';
+        m.fill(paths[i]!);
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 0.17;
+      ctx.drawImage(this.mask, 0, 0);
+      ctx.globalAlpha = 1;
+    }
+    ctx.setTransform(ratio * k, 0, 0, -ratio * k, ratio * o.x, ratio * o.y);
+    ctx.strokeStyle = COLORS.minimum;
+    ctx.lineWidth = 1 / k;
+    ctx.setLineDash([2 / k, 4 / k]);
+    for (const p of paths) ctx.stroke(p);
+    ctx.setLineDash([]);
   }
 
   private line(a: Point, b: Point): void {
@@ -380,6 +442,13 @@ export class Radar {
       ctx.fill();
       place(name, p, 12);
     }
+    if (this.showMinimums) {
+      // Centaines de pieds, comme sur les étiquettes.
+      ctx.fillStyle = 'rgba(243,242,236,.55)';
+      for (const { altitude, label } of airport.minimums.data.sectors) {
+        place(String(altitude / 100).padStart(3, '0'), this.toScreen({ x: label[0]! / 100, y: label[1]! / 100 }), 0);
+      }
+    }
     ctx.fillStyle = COLORS.faint;
     ctx.font = 'italic 12px "B612", sans-serif';
     for (const c of airport.cities) place(c.name, this.toScreen(c.pos), 0);
@@ -389,6 +458,15 @@ export class Radar {
     const { ctx } = this;
     const selected = this.aircraft.find((a) => a.callsign === this.selected);
     if (selected) this.drawIntent(selected);
+    ctx.strokeStyle = COLORS.alert;
+    for (const { callsigns, lost } of this.alerts.pairs) {
+      const [a, b] = callsigns.map((c) => this.plots.get(c)?.pos);
+      if (!a || !b) continue;
+      ctx.lineWidth = lost ? 2 : 1.5;
+      ctx.setLineDash(lost ? [] : [3, 5]);
+      this.line(a, b);
+    }
+    ctx.setLineDash([]);
 
     for (const [callsign, plot] of this.plots) {
       const chosen = callsign === this.selected;
@@ -404,8 +482,16 @@ export class Radar {
       ctx.strokeStyle = COLORS.ink;
       ctx.lineWidth = 1;
       this.line(plot.pos, offset(plot.pos, plot.heading, plot.groundSpeed / 60));
-      ctx.fillStyle = COLORS.ink;
+      const faulty = this.alerts.faulty.has(callsign);
+      ctx.fillStyle = faulty ? COLORS.alert : COLORS.ink;
       ctx.fillRect(p.x - 4, p.y - 4, 8, 8);
+      if (faulty) {
+        ctx.strokeStyle = COLORS.alert;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 14, 0, 2 * Math.PI);
+        ctx.stroke();
+      }
       if (chosen) {
         ctx.strokeStyle = COLORS.given;
         ctx.lineWidth = 2;
@@ -446,6 +532,8 @@ export class Radar {
     ctx.lineWidth = 1.5;
     ctx.setLineDash([6, 5]);
     if (ac.nav.mode === 'heading') this.line(from, offset(from, ac.nav.heading, 12));
+    if (ac.nav.mode === 'localizer') this.line(from, ac.nav.ils.threshold);
+    if (ac.nav.mode === 'missed') this.line(from, offset(from, ac.nav.ils.missed.heading ?? ac.nav.ils.course, 12));
     if (ac.nav.mode === 'hold') this.line(from, ac.nav.pos);
     if (ac.nav.mode === 'route') {
       let last = from;
@@ -503,6 +591,10 @@ export class Radar {
       ctx.stroke();
       ctx.fillStyle = chosen ? COLORS.paper : 'rgba(34,40,42,.88)';
       ctx.fillRect(box.x, box.y, w, h);
+      if (this.alerts.faulty.has(ac.callsign)) {
+        ctx.fillStyle = COLORS.alert;
+        ctx.fillRect(box.x, box.y, 3, h);
+      }
       lines.forEach((parts, row) => {
         let x = box.x + 4;
         ctx.font = `${row === 0 ? 700 : 400} 13px ${FONT}`;
@@ -520,7 +612,7 @@ export class Radar {
 function tagLines(ac: Aircraft, plot: Plot, magVar: number): [string, boolean][][] {
   const hundreds = (ft: number): string => String(Math.round(ft / 100)).padStart(3, '0');
   const level: [string, boolean][] = [[hundreds(plot.altitude), false]];
-  if (Math.abs(ac.clearedAltitude - plot.altitude) >= 50) {
+  if (!onGlide(ac) && Math.abs(ac.clearedAltitude - plot.altitude) >= 50) {
     level.push([ac.clearedAltitude < plot.altitude ? '↓' : '↑', false], [hundreds(ac.clearedAltitude), true]);
   }
   level.push([` ${Math.round(plot.groundSpeed / 10)}`, false]);
@@ -530,7 +622,16 @@ function tagLines(ac: Aircraft, plot: Plot, magVar: number): [string, boolean][]
   return lines;
 }
 
+/** Sur le plan de descente, l'altitude autorisée n'a plus cours. */
+export const onGlide = (ac: Aircraft): boolean => ac.nav.mode === 'localizer' && ac.nav.glide;
+
 export function lateralText(ac: Aircraft, magVar: number): string {
+  if (ac.nav.mode === 'localizer') return `${ac.tower ? 'TWR' : 'ILS'} ${ac.nav.ils.runway}`;
+  if (ac.nav.mode === 'missed') return 'REMISE GAZ';
+  return routeText(ac, magVar) + (ac.armed ? ' ILS' : '');
+}
+
+function routeText(ac: Aircraft, magVar: number): string {
   if (ac.nav.mode === 'heading') return `C${magneticHeading(ac.nav.heading, magVar)}`;
   if (ac.nav.mode === 'hold') return `ATT ${ac.nav.fix}`;
   return ac.route[0]?.fix ?? '';

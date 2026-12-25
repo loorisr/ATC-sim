@@ -7,10 +7,11 @@ import './styles.css';
 import { norm360 } from './core/geo.ts';
 import { loadAirport } from './core/airport.ts';
 import { minimumIas, type Aircraft } from './core/aircraft.ts';
-import { formatLevel } from './core/commands.ts';
-import { LEVELS, magneticHeading, Simulation } from './core/simulation.ts';
+import { formatLevel, LOWEST_ALTITUDE } from './core/commands.ts';
+import { LEVELS, magneticHeading, Simulation, type AidId } from './core/simulation.ts';
+import type { Incident } from './core/score.ts';
 import { AIRPORTS } from './data/index.ts';
-import { lateralText, Radar } from './ui/radar.ts';
+import { lateralText, onGlide, Radar } from './ui/radar.ts';
 
 const SWEEP_SECONDS = 4;
 const STORAGE_KEY = 'atc-sim.settings';
@@ -25,11 +26,16 @@ const headingOutput = $('heading');
 const altitudeSelect = $<HTMLSelectElement>('altitude');
 const speedSelect = $<HTMLSelectElement>('speed');
 const routeSelect = $<HTMLSelectElement>('route');
+const approachSelect = $<HTMLSelectElement>('approach');
+const panelSelects = [altitudeSelect, speedSelect, routeSelect, approachSelect];
 const commandInput = $<HTMLInputElement>('command');
 const feedback = $('feedback');
 const stripList = $('strips');
 const radioList = $('radio');
 const help = $<HTMLDialogElement>('help');
+const report = $<HTMLDialogElement>('report');
+const alertList = $('alerts');
+const aidInputs = [...document.querySelectorAll<HTMLInputElement>('[data-aid]')];
 
 let sim: Simulation;
 let selected: string | null = null;
@@ -79,8 +85,8 @@ function fillConfigs(): void {
 }
 
 function newGame(): void {
-  const { data, map } = currentAirport();
-  const airport = loadAirport(data);
+  const { data, map, minimums } = currentAirport();
+  const airport = loadAirport(data, minimums);
   const level = LEVELS.find((l) => l.id === levelSelect.value) ?? LEVELS[0]!;
   sim = new Simulation({ airport, configId: configSelect.value, level, seed: (Math.random() * 2 ** 32) >>> 0 });
   lastSweep = 0;
@@ -90,6 +96,12 @@ function newGame(): void {
   radioList.replaceChildren();
   $('frequency').textContent = data.frequency ? `${data.callsign}, ${data.frequency}` : data.callsign;
   radar.setScene(airport, map, sim.stars, sim.landing);
+  for (const input of aidInputs) input.checked = sim.aids[input.dataset.aid as AidId];
+  radar.setMinimums(sim.aids.minimums);
+  pauseButton.disabled = !level.canPause;
+  pauseButton.title = level.canPause ? '' : 'Pas de pause au niveau Expert';
+  $('slow').hidden = !level.canSlow;
+  if (!level.canSlow && speed < 1) setSpeed(1);
   select(null);
   setPaused(false);
   sweep();
@@ -99,11 +111,20 @@ function newGame(): void {
 function sweep(): void {
   radar.sweep(sim.aircraft);
   if (selected && !sim.find(selected)) select(null);
+  refreshPanel();
   renderStrips();
   renderRadio();
+  renderAlerts();
+  renderScore();
+}
+
+function setSpeed(value: number): void {
+  speed = value;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-speed]')) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === value));
 }
 
 function setPaused(value: boolean): void {
+  if (value && !sim.level.canPause) return;
   paused = value;
   pauseButton.setAttribute('aria-pressed', String(value));
   pauseButton.textContent = value ? 'Reprendre' : 'Pause';
@@ -122,6 +143,7 @@ function send(text: string): void {
   radar.invalidate();
   renderStrips();
   renderRadio();
+  renderAlerts();
 }
 
 function select(callsign: string | null): void {
@@ -132,43 +154,67 @@ function select(callsign: string | null): void {
   for (const [id, li] of strips) li.firstElementChild!.setAttribute('aria-pressed', String(id === callsign));
 }
 
+/** Ce qui, chez un avion, change le contenu du panneau. */
+function panelState(ac: Aircraft | undefined): string {
+  return ac ? [ac.callsign, ac.nav.mode, ac.armed?.runway, ac.tower, onGlide(ac), ac.clearedAltitude, ac.clearedIas, ac.route.length].join() : '';
+}
+let shownState = '';
+
+/** L'avion évolue tout seul (établi, remise de gaz…) : le panneau suit, sans effacer un ordre en préparation. */
+function refreshPanel(): void {
+  const ac = selected ? sim.find(selected) : undefined;
+  if (panelState(ac) === shownState) return;
+  if (!commandInput.value) resetPanel();
+  else if (ac?.tower) controls.disabled = true;
+}
+
 function resetPanel(): void {
   pendingHeading = null;
   commandInput.value = '';
   const ac = selected ? sim.find(selected) : undefined;
+  shownState = panelState(ac);
   controls.disabled = !ac;
   const title = $('selected');
   if (!ac) {
     title.textContent = 'Touchez un avion ou un strip pour lui parler.';
     headingOutput.textContent = '---';
     headingOutput.className = '';
-    for (const s of [altitudeSelect, speedSelect, routeSelect]) s.replaceChildren(option('', '—'));
+    for (const s of panelSelects) s.replaceChildren(option('', '—'));
     return;
   }
+  controls.disabled = ac.tower;
   const name = document.createElement('b');
   name.textContent = ac.callsign;
-  title.replaceChildren(name, ` ${ac.spoken}, ${ac.type.id}, arrivée ${ac.star}`);
+  title.replaceChildren(name, ` ${ac.spoken}, ${ac.type.id}, ${ac.tower ? 'avec la tour' : `arrivée ${ac.star}`}`);
   headingOutput.textContent = magneticHeading(ac.heading, sim.airport.magVar);
 
   const ta = sim.airport.data.transitionAltitude;
   const levels: number[] = [];
   for (let a = Math.min(24000, ac.type.ceiling); a > ta; a -= 1000) levels.push(a);
-  for (let a = ta; a >= 2000; a -= 500) levels.push(a);
+  for (let a = ta; a >= LOWEST_ALTITUDE; a -= 500) levels.push(a);
   altitudeSelect.replaceChildren(
-    option('', `${formatLevel(ac.clearedAltitude, ta)}, autorisé`),
+    option('', onGlide(ac) ? 'plan de descente' : formatLevel(ac.clearedAltitude, ta)),
     ...levels.map((a) => option(`${a > ta ? 'F' : 'A'}${a > ta ? a / 100 : a}`, formatLevel(a, ta))),
   );
 
   const speeds: number[] = [];
   for (let v = Math.floor((ac.type.descentIas + 20) / 10) * 10; v >= minimumIas(ac); v -= 10) speeds.push(v);
   speedSelect.replaceChildren(
-    option('', ac.clearedIas === null ? 'libre' : `${ac.clearedIas} kt, demandée`),
+    option('', ac.clearedIas === null ? 'libre' : `${ac.clearedIas} kt`),
     ...(ac.clearedIas === null ? [] : [option('VL', 'libre')]),
     ...speeds.map((v) => option(`V${v}`, `${v} kt`)),
   );
 
   routeSelect.replaceChildren(option('', 'inchangée'), ...routeOptions(ac));
+  approachSelect.replaceChildren(...approachOptions(ac));
   markChanges();
+}
+
+function approachOptions(ac: Aircraft): HTMLOptionElement[] {
+  if (ac.nav.mode === 'localizer') {
+    return [option('', `${ac.nav.ils.runway}, établi`), ...(ac.tower ? [] : [option('TWR', 'contacter la tour')])];
+  }
+  return [option('', ac.armed ? `${ac.armed.runway}, autorisé` : 'non autorisé'), ...sim.landing.map((r) => option(`ILS ${r}`, `autoriser ${r}`))];
 }
 
 function routeOptions(ac: Aircraft): HTMLOptionElement[] {
@@ -188,6 +234,7 @@ function composeCommand(): void {
     routeSelect.value,
     altitudeSelect.value,
     speedSelect.value,
+    approachSelect.value,
   ].filter(Boolean);
   commandInput.value = parts.length > 0 && selected ? [selected, ...parts].join(' ') : '';
   feedback.textContent = '';
@@ -196,7 +243,7 @@ function composeCommand(): void {
 
 function markChanges(): void {
   headingOutput.classList.toggle('changed', pendingHeading !== null);
-  for (const s of [altitudeSelect, speedSelect, routeSelect]) s.classList.toggle('changed', s.value !== '');
+  for (const s of panelSelects) s.classList.toggle('changed', s.value !== '');
 }
 
 /* ---------- Strips et fréquence ---------- */
@@ -235,7 +282,8 @@ function renderStrips(): void {
     set(1, hundreds(ac.altitude));
     set(2, lateralText(ac, magVar), true);
     set(3, `${ac.type.id}/${ac.type.wake} ${ac.star.split(' ')[0]}`);
-    set(4, ac.clearedAltitude === ac.altitude ? '' : `${ac.clearedAltitude < ac.altitude ? '↓' : '↑'}${hundreds(ac.clearedAltitude)}`, true);
+    set(4, onGlide(ac) || ac.clearedAltitude === ac.altitude ? '' : `${ac.clearedAltitude < ac.altitude ? '↓' : '↑'}${hundreds(ac.clearedAltitude)}`, true);
+    li.classList.toggle('tower', ac.tower);
     set(5, ac.clearedIas === null ? `${Math.round(ac.ias)} kt` : `V${ac.clearedIas}`, ac.clearedIas !== null);
   }
   $('count').textContent = String(sim.aircraft.length);
@@ -257,6 +305,132 @@ function renderRadio(): void {
   radioList.scrollTop = radioList.scrollHeight;
 }
 
+/* ---------- Alertes et score ---------- */
+
+const decimal = (v: number): string => v.toFixed(1).replace('.', ',');
+const alertItems = new Map<string, { li: HTMLLIElement; title: Text; who: HTMLElement; detail: HTMLElement; advice: HTMLButtonElement }>();
+
+function renderAlerts(): void {
+  radar.setAlerts({
+    faulty: new Set([...sim.losses.flatMap((l) => l.callsigns), ...sim.low.filter((l) => l.seconds === 0).map((l) => l.callsign)]),
+    pairs: [...sim.losses.map((l) => ({ callsigns: l.callsigns, lost: true })), ...sim.conflicts.map((c) => ({ callsigns: c.callsigns, lost: false }))],
+  });
+  const ta = sim.airport.data.transitionAltitude;
+  const entries: { key: string; now: boolean; title: string; callsigns: string[]; detail: string; advice?: { callsign: string; command: string } | null }[] = [];
+  if (sim.aids.alerts) {
+    for (const l of sim.losses) {
+      entries.push({ key: `S ${l.callsigns.join(' ')}`, now: true, title: 'Séparation perdue', callsigns: l.callsigns, detail: `${decimal(l.distance)} NM, ${Math.round(l.vertical / 100) * 100} ft` });
+    }
+    for (const l of sim.low) {
+      if (l.seconds === 0) entries.push({ key: `B ${l.callsign}`, now: true, title: 'Trop bas', callsigns: [l.callsign], detail: `minimum ${formatLevel(l.minimum, ta)}` });
+    }
+  }
+  for (const c of sim.conflicts) {
+    entries.push({ key: `C ${c.callsigns.join(' ')}`, now: false, title: 'Conflit prévu', callsigns: c.callsigns, detail: `dans ${c.seconds} s, ${decimal(c.distance)} NM`, advice: c.advice });
+  }
+  for (const l of sim.low) {
+    if (l.seconds > 0) entries.push({ key: `P ${l.callsign}`, now: false, title: 'Relief', callsigns: [l.callsign], detail: `dans ${l.seconds} s, minimum ${formatLevel(l.minimum, ta)}` });
+  }
+  const shown = entries.slice(0, 5);
+  for (const [key, { li }] of alertItems) {
+    if (!shown.some((e) => e.key === key)) {
+      li.remove();
+      alertItems.delete(key);
+    }
+  }
+  for (const e of shown) {
+    let item = alertItems.get(e.key);
+    if (!item) {
+      const [li, focus, advice] = [document.createElement('li'), document.createElement('button'), document.createElement('button')];
+      const [who, detail, title] = [document.createElement('b'), document.createElement('span'), document.createTextNode(e.title)];
+      focus.type = advice.type = 'button';
+      advice.className = 'advice';
+      // Le compte à rebours change sans cesse : seule l'apparition de l'alerte est lue à voix haute.
+      detail.setAttribute('aria-hidden', 'true');
+      focus.append(title, who, detail);
+      focus.addEventListener('click', () => {
+        const next = e.callsigns.find((c) => c !== selected && sim.find(c)) ?? null;
+        if (next) select(next);
+      });
+      advice.addEventListener('click', () => {
+        const command = advice.textContent!;
+        select(command.split(' ')[0]!);
+        commandInput.value = command;
+      });
+      li.append(focus);
+      item = { li, title, who, detail, advice };
+      alertItems.set(e.key, item);
+    }
+    item.li.classList.toggle('now', e.now);
+    item.who.textContent = e.callsigns.join(' / ');
+    item.detail.textContent = e.detail;
+    const command = e.advice ? `${e.advice.callsign} ${e.advice.command}` : '';
+    if (item.advice.textContent !== command) item.advice.textContent = command;
+    if (command) item.li.append(item.advice);
+    else item.advice.remove();
+    alertList.append(item.li);
+  }
+}
+
+const plural = (n: number, word: string): string => `${n} ${word}${Math.abs(n) > 1 ? 's' : ''}`;
+
+function renderScore(): void {
+  $('score').textContent = `${plural(sim.landings.length, 'posé')}, ${plural(sim.report().total, 'pt')}`;
+}
+
+const minutes = (s: number): string => `${Math.floor(s / 60)} min ${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+function describeIncident(i: Incident): string {
+  const ta = sim.airport.data.transitionAltitude;
+  switch (i.kind) {
+    case 'separation':
+      return `${i.callsigns.join(' et ')} à ${decimal(i.distance)} NM et ${Math.round(i.vertical / 100) * 100} ft${i.serious ? ', situation grave' : ''}`;
+    case 'minimum':
+      return `${i.callsign} à ${Math.round(i.altitude / 100) * 100} pieds, minimum ${formatLevel(i.minimum, ta)}`;
+    case 'goAround':
+      return `${i.callsign} remet les gaz : ${i.reason}`;
+    case 'exit':
+      return `${i.callsign} sort du secteur sans se poser`;
+  }
+}
+
+function openReport(): void {
+  const { total, lines, averageDelay } = sim.report();
+  const landed = sim.landings.length;
+  const { data } = sim.airport;
+  $('report-title').textContent = `Bilan : ${plural(total, 'point')}`;
+  $('report-summary').textContent =
+    `${data.shortName}, niveau ${sim.level.label.toLowerCase()}, ${minutes(sim.time)} de trafic. ` +
+    (landed === 0 ? "Aucun avion posé pour l'instant." : `Retard moyen des avions posés : ${averageDelay < 30 ? 'aucun' : minutes(averageDelay)}.`);
+  const row = (cells: string[], className = ''): HTMLTableRowElement => {
+    const tr = document.createElement('tr');
+    tr.className = className;
+    for (const text of cells) tr.insertCell().textContent = text;
+    return tr;
+  };
+  $('report-lines').replaceChildren(
+    ...lines.filter((l, i) => i === 0 || l.count > 0).map((l) => row([l.label, String(l.count), String(l.points)])),
+    row(['Total', '', String(total)], 'total'),
+  );
+  const box = $('report-incidents');
+  box.replaceChildren();
+  if (sim.incidents.length > 0) {
+    const title = document.createElement('h3');
+    title.textContent = 'À revoir';
+    const list = document.createElement('ol');
+    for (const i of sim.incidents.slice(-12)) {
+      const li = document.createElement('li');
+      const time = document.createElement('time');
+      time.textContent = minutes(i.time);
+      li.append(time, ` ${describeIncident(i)}`);
+      list.append(li);
+    }
+    box.append(title, list);
+  }
+  report.returnValue = '';
+  report.showModal();
+}
+
 /* ---------- Boucle ---------- */
 
 let previous = performance.now();
@@ -266,7 +440,7 @@ function frame(now: number): void {
   // Onglet en arrière-plan : le temps s'arrête au lieu de rattraper son retard.
   const elapsed = Math.min(0.25, (now - previous) / 1000);
   previous = now;
-  if (!paused && !help.open) {
+  if (!paused && !help.open && !report.open) {
     sim.advance(elapsed * speed);
     if (sim.time - lastSweep >= SWEEP_SECONDS) {
       lastSweep = sim.time;
@@ -290,15 +464,23 @@ configSelect.addEventListener('change', newGame);
 levelSelect.addEventListener('change', newGame);
 pauseButton.addEventListener('click', () => setPaused(!paused));
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-speed]')) {
-  button.addEventListener('click', () => {
-    speed = Number(button.dataset.speed);
-    for (const b of document.querySelectorAll('[data-speed]')) b.setAttribute('aria-pressed', String(b === button));
-  });
+  button.addEventListener('click', () => setSpeed(Number(button.dataset.speed)));
 }
 $('zoom-in').addEventListener('click', () => radar.zoom(1.4));
 $('zoom-out').addEventListener('click', () => radar.zoom(1 / 1.4));
 $('recenter').addEventListener('click', () => radar.recenter());
 $('help-open').addEventListener('click', () => help.showModal());
+$('finish').addEventListener('click', openReport);
+report.addEventListener('close', () => {
+  if (report.returnValue === 'restart') newGame();
+});
+for (const input of aidInputs) {
+  input.addEventListener('change', () => {
+    sim.setAid(input.dataset.aid as AidId, input.checked);
+    radar.setMinimums(sim.aids.minimums);
+    renderAlerts();
+  });
+}
 
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-turn]')) {
   button.addEventListener('click', () => {
@@ -313,6 +495,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-turn]')
 }
 altitudeSelect.addEventListener('change', composeCommand);
 speedSelect.addEventListener('change', composeCommand);
+approachSelect.addEventListener('change', composeCommand);
 routeSelect.addEventListener('change', () => {
   // Un cap et un direct s'excluent.
   pendingHeading = null;
@@ -332,7 +515,7 @@ commandInput.addEventListener('keydown', (e) => {
   commandInput.value = history[historyIndex] ?? '';
 });
 document.addEventListener('keydown', (e) => {
-  if (help.open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (help.open || report.open || e.ctrlKey || e.metaKey || e.altKey) return;
   const target = e.target as HTMLElement;
   if (e.key === 'Escape') {
     select(null);
@@ -354,7 +537,7 @@ if (LEVELS.some((l) => l.id === saved.level)) levelSelect.value = saved.level!;
 
 const airac = AIRPORTS[0]!.data.airac.split('-').reverse().join('/');
 $('sources').innerHTML =
-  `Pistes, points et arrivées : <a href="https://www.sia.aviation-civile.gouv.fr">Service de l'information aéronautique</a>, AIP France du ${airac}. ` +
+  `Pistes, points, arrivées, ILS et altitudes minimales : <a href="https://www.sia.aviation-civile.gouv.fr">Service de l'information aéronautique</a>, AIP France du ${airac}. ` +
   'Cours d’eau : IGN, BD CARTO. Relief et trait de côte : Terrain Tiles (Mapzen), à partir de SRTM, GMTED2010, ETOPO1 et EU-DEM (données Copernicus). ' +
   '<b>Ne pas utiliser pour la navigation réelle.</b>';
 
