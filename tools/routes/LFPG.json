@@ -1,0 +1,233 @@
+{
+  "west": {
+    "ENORI 9W": [
+      {"fix": "ENORI", "ias": 260},
+      {"fix": "DEVIM", "track": 255.6, "dist": 5.9, "max": 13000, "ias": 250},
+      {"fix": "LORNI", "track": 255.5, "dist": 7.3, "min": 7000, "max": 13000, "ias": 250}
+    ],
+    "MATIX 9W": [
+      {"fix": "MATIX", "ias": 280},
+      {"fix": "VAKOS", "track": 173.8, "dist": 31.9},
+      {"fix": "ENORI", "track": 237.1, "dist": 10.5},
+      {"fix": "DEVIM", "track": 255.6, "dist": 5.9, "max": 13000, "ias": 250},
+      {"fix": "LORNI", "track": 255.5, "dist": 7.3, "min": 7000, "max": 13000, "ias": 250}
+    ],
+    "MOPIL 9W": [
+      {"fix": "MOPIL", "max": 26000, "ias": 280},
+      {"fix": "XERAM", "track": 182.7, "dist": 33.1},
+      {"fix": "ENORI", "track": 237.2, "dist": 13.5},
+      {"fix": "DEVIM", "track": 255.6, "dist": 5.9, "max": 13000, "ias": 250},
+      {"fix": "LORNI", "track": 255.5, "dist": 7.3, "min": 7000, "max": 13000, "ias": 250}
+    ],
+    "VEDUS 9W": [
+      {"fix": "VEDUS", "max": 26000, "ias": 280},
+      {"fix": "XERAM", "track": 270.5, "dist": 27.9},
+      {"fix": "ENORI", "track": 237.2, "dist": 13.5},
+      {"fix": "DEVIM", "track": 255.6, "dist": 5.9, "max": 13000, "ias": 250},
+      {"fix": "LORNI", "track": 255.5, "dist": 7.3, "min": 7000, "max": 13000, "ias": 250}
+    ],
+    "EPL 9W": [
+      {"fix": "EPL"},
+      {"fix": "NANOP", "track": 268.0, "dist": 73.0},
+      {"fix": "FF301", "track": 309.5, "dist": 8.1, "max": 16000, "ias": 250},
+      {"fix": "URELO", "track": 309.4, "dist": 18.1, "max": 12000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 7000, "max": 11000}
+    ],
+    "RLP 9W": [
+      {"fix": "RLP"},
+      {"fix": "ERTIP", "track": 292.3, "dist": 36.6},
+      {"fix": "NANOP", "track": 318.8, "dist": 10.2},
+      {"fix": "FF301", "track": 309.5, "dist": 8.1, "max": 16000, "ias": 250},
+      {"fix": "URELO", "track": 309.4, "dist": 18.1, "max": 12000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 7000, "max": 11000}
+    ],
+    "TINIL 9W": [
+      {"fix": "TINIL"},
+      {"fix": "FF302", "track": 319.8, "dist": 11.7, "max": 28000, "ias": 280},
+      {"fix": "NANOP", "track": 319.5, "dist": 41.6},
+      {"fix": "FF301", "track": 309.5, "dist": 8.1, "max": 16000, "ias": 250},
+      {"fix": "URELO", "track": 309.4, "dist": 18.1, "max": 12000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 7000, "max": 11000}
+    ],
+    "DJL 9W": [
+      {"fix": "DJL"},
+      {"fix": "FF304", "track": 322.5, "dist": 25.3},
+      {"fix": "TRO", "track": 322.2, "dist": 49.3, "max": 16000, "ias": 250},
+      {"fix": "URELO", "track": 331.9, "dist": 19.6, "max": 12000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 7000, "max": 11000}
+    ],
+    "PIBAT 9W": [
+      {"fix": "PIBAT"},
+      {"fix": "AVLON", "track": 338.2, "dist": 48.8},
+      {"fix": "TRO", "track": 8.2, "dist": 41.9, "max": 16000, "ias": 250},
+      {"fix": "URELO", "track": 331.9, "dist": 19.6, "max": 12000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 7000, "max": 11000}
+    ],
+    "MOU 9W": [
+      {"fix": "MOU"},
+      {"fix": "TRO", "track": 8.2, "dist": 93.7, "max": 16000, "ias": 250},
+      {"fix": "URELO", "track": 331.9, "dist": 19.6, "max": 12000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 7000, "max": 11000}
+    ],
+    "TRO 9W": [
+      {"fix": "TRO", "max": 16000, "ias": 250},
+      {"fix": "URELO", "track": 331.9, "dist": 19.6, "max": 12000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 7000, "max": 11000}
+    ],
+    "KEPER 9W": [
+      {"fix": "KEPER", "max": 28000},
+      {"fix": "LUMAN", "track": 35.1, "dist": 9.8, "ias": 300},
+      {"fix": "ROMGO", "track": 35.1, "dist": 30.0, "ias": 300},
+      {"fix": "FF501", "track": 62.4, "dist": 8.5, "min": 19000, "max": 19000},
+      {"fix": "NERKI", "track": 62.6, "dist": 13.2, "max": 16000},
+      {"fix": "BANOX", "track": 62.6, "dist": 8.0, "min": 14000, "max": 15000, "ias": 300}
+    ],
+    "KOVAK 9W": [
+      {"fix": "KOVAK", "ias": 300},
+      {"fix": "BENAR", "track": 345.3, "dist": 16.1},
+      {"fix": "ROMGO", "track": 35.4, "dist": 6.9, "ias": 300},
+      {"fix": "FF501", "track": 62.4, "dist": 8.5},
+      {"fix": "NERKI", "track": 62.6, "dist": 13.2, "max": 16000},
+      {"fix": "BANOX", "track": 62.6, "dist": 8.0, "min": 14000, "max": 15000, "ias": 300}
+    ],
+    "SABLE 9W": [
+      {"fix": "SABLE"},
+      {"fix": "LUMAN", "track": 78.8, "dist": 27.3, "ias": 300},
+      {"fix": "ROMGO", "track": 35.1, "dist": 30.0, "ias": 300},
+      {"fix": "FF501", "track": 62.4, "dist": 8.5},
+      {"fix": "NERKI", "track": 62.6, "dist": 13.2, "max": 16000},
+      {"fix": "BANOX", "track": 62.6, "dist": 8.0, "min": 14000, "max": 15000, "ias": 300}
+    ],
+    "ROMGO 9W": [
+      {"fix": "ROMGO", "ias": 300},
+      {"fix": "FF501", "track": 62.4, "dist": 8.5, "min": 19000, "max": 19000},
+      {"fix": "NERKI", "track": 62.6, "dist": 13.2, "max": 16000},
+      {"fix": "BANOX", "track": 62.6, "dist": 8.0, "min": 14000, "max": 15000, "ias": 300}
+    ],
+    "BIBAX 9W": [
+      {"fix": "BIBAX", "max": 24000, "ias": 300},
+      {"fix": "KOLIV", "track": 154.1, "dist": 50.5, "max": 13000, "ias": 300},
+      {"fix": "MOPAR", "track": 93.8, "dist": 7.4, "min": 11000, "max": 12000, "ias": 300}
+    ],
+    "LUKIP 9W": [
+      {"fix": "LUKIP", "max": 24000, "ias": 300},
+      {"fix": "KOLIV", "track": 90.9, "dist": 42.2, "max": 13000, "ias": 300},
+      {"fix": "MOPAR", "track": 93.8, "dist": 7.4, "min": 11000, "max": 12000, "ias": 300}
+    ]
+  },
+  "east": {
+    "ENORI 9E": [
+      {"fix": "ENORI", "ias": 300},
+      {"fix": "DEVIM", "track": 255.6, "dist": 5.9, "max": 16000},
+      {"fix": "LORNI", "track": 255.5, "dist": 7.3, "min": 11000, "max": 15000, "ias": 300}
+    ],
+    "MATIX 9E": [
+      {"fix": "MATIX", "ias": 300},
+      {"fix": "VAKOS", "track": 173.8, "dist": 31.9},
+      {"fix": "ENORI", "track": 237.1, "dist": 10.5},
+      {"fix": "DEVIM", "track": 255.6, "dist": 5.9, "max": 16000},
+      {"fix": "LORNI", "track": 255.5, "dist": 7.3, "min": 11000, "max": 15000, "ias": 300}
+    ],
+    "MOPIL 9E": [
+      {"fix": "MOPIL", "max": 26000, "ias": 300},
+      {"fix": "XERAM", "track": 182.7, "dist": 33.1},
+      {"fix": "ENORI", "track": 237.2, "dist": 13.5},
+      {"fix": "DEVIM", "track": 255.6, "dist": 5.9, "max": 16000},
+      {"fix": "LORNI", "track": 255.5, "dist": 7.3, "min": 11000, "max": 15000, "ias": 300}
+    ],
+    "VEDUS 9E": [
+      {"fix": "VEDUS", "max": 28000, "ias": 300},
+      {"fix": "XERAM", "track": 270.5, "dist": 27.9},
+      {"fix": "ENORI", "track": 237.2, "dist": 13.5},
+      {"fix": "DEVIM", "track": 255.6, "dist": 5.9, "max": 16000},
+      {"fix": "LORNI", "track": 255.5, "dist": 7.3, "min": 11000, "max": 15000, "ias": 300}
+    ],
+    "EPL 9E": [
+      {"fix": "EPL"},
+      {"fix": "NANOP", "track": 268.0, "dist": 73.0},
+      {"fix": "FF301", "track": 309.5, "dist": 8.1, "max": 20000, "ias": 300},
+      {"fix": "URELO", "track": 309.4, "dist": 18.1, "max": 16000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 14000, "max": 15000}
+    ],
+    "RLP 9E": [
+      {"fix": "RLP"},
+      {"fix": "ERTIP", "track": 292.3, "dist": 36.6},
+      {"fix": "NANOP", "track": 318.8, "dist": 10.2},
+      {"fix": "FF301", "track": 309.5, "dist": 8.1, "max": 20000, "ias": 300},
+      {"fix": "URELO", "track": 309.4, "dist": 18.1, "max": 16000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 14000, "max": 15000}
+    ],
+    "TINIL 9E": [
+      {"fix": "TINIL"},
+      {"fix": "FF302", "track": 319.8, "dist": 11.7, "max": 28000},
+      {"fix": "NANOP", "track": 319.5, "dist": 41.6},
+      {"fix": "FF301", "track": 309.5, "dist": 8.1, "max": 20000, "ias": 300},
+      {"fix": "URELO", "track": 309.4, "dist": 18.1, "max": 16000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 14000, "max": 15000}
+    ],
+    "DJL 9E": [
+      {"fix": "DJL"},
+      {"fix": "TRO", "track": 322.5, "dist": 74.6, "max": 19000, "ias": 300},
+      {"fix": "URELO", "track": 331.9, "dist": 19.6, "max": 16000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 14000, "max": 15000}
+    ],
+    "PIBAT 9E": [
+      {"fix": "PIBAT"},
+      {"fix": "AVLON", "track": 338.2, "dist": 48.8},
+      {"fix": "TRO", "track": 8.2, "dist": 41.9, "max": 19000, "ias": 300},
+      {"fix": "URELO", "track": 331.9, "dist": 19.6, "max": 16000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 14000, "max": 15000}
+    ],
+    "MOU 9E": [
+      {"fix": "MOU"},
+      {"fix": "TRO", "track": 8.2, "dist": 93.7, "max": 19000, "ias": 300},
+      {"fix": "URELO", "track": 331.9, "dist": 19.6, "max": 16000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 14000, "max": 15000}
+    ],
+    "TRO 9E": [
+      {"fix": "TRO", "max": 19000, "ias": 300},
+      {"fix": "URELO", "track": 331.9, "dist": 19.6, "max": 16000},
+      {"fix": "OKIPA", "track": 303.0, "dist": 8.0, "min": 14000, "max": 15000}
+    ],
+    "KEPER 9E": [
+      {"fix": "KEPER", "max": 24000},
+      {"fix": "LUMAN", "track": 35.1, "dist": 9.8, "ias": 280},
+      {"fix": "ROMGO", "track": 35.1, "dist": 30.0},
+      {"fix": "FF501", "track": 62.4, "dist": 8.5, "min": 15000, "max": 15000},
+      {"fix": "NERKI", "track": 62.6, "dist": 13.2, "max": 12000, "ias": 250},
+      {"fix": "BANOX", "track": 62.6, "dist": 8.0, "min": 9000, "max": 11000, "ias": 250}
+    ],
+    "KOVAK 9E": [
+      {"fix": "KOVAK", "ias": 280},
+      {"fix": "BENAR", "track": 345.3, "dist": 16.1},
+      {"fix": "ROMGO", "track": 35.4, "dist": 6.9},
+      {"fix": "FF501", "track": 62.4, "dist": 8.5, "min": 15000, "max": 15000},
+      {"fix": "NERKI", "track": 62.6, "dist": 13.2, "max": 12000, "ias": 250},
+      {"fix": "BANOX", "track": 62.6, "dist": 8.0, "min": 9000, "max": 11000, "ias": 250}
+    ],
+    "SABLE 9E": [
+      {"fix": "SABLE"},
+      {"fix": "LUMAN", "track": 78.8, "dist": 27.3, "ias": 280},
+      {"fix": "ROMGO", "track": 35.1, "dist": 30.0},
+      {"fix": "FF501", "track": 62.4, "dist": 8.5, "min": 15000, "max": 15000},
+      {"fix": "NERKI", "track": 62.6, "dist": 13.2, "max": 12000, "ias": 250},
+      {"fix": "BANOX", "track": 62.6, "dist": 8.0, "min": 9000, "max": 11000, "ias": 250}
+    ],
+    "ROMGO 9E": [
+      {"fix": "ROMGO"},
+      {"fix": "FF501", "track": 62.4, "dist": 8.5, "min": 15000, "max": 15000},
+      {"fix": "NERKI", "track": 62.6, "dist": 13.2, "max": 12000, "ias": 250},
+      {"fix": "BANOX", "track": 62.6, "dist": 8.0, "min": 9000, "max": 11000, "ias": 250}
+    ],
+    "BIBAX 9E": [
+      {"fix": "BIBAX", "max": 24000, "ias": 280},
+      {"fix": "KOLIV", "track": 154.1, "dist": 50.5, "min": 10000, "max": 11000, "ias": 250},
+      {"fix": "MOPAR", "track": 93.8, "dist": 7.4, "min": 8000, "max": 10000, "ias": 250}
+    ],
+    "LUKIP 9E": [
+      {"fix": "LUKIP", "max": 24000, "ias": 280},
+      {"fix": "KOLIV", "track": 90.9, "dist": 42.2, "min": 10000, "max": 11000, "ias": 250},
+      {"fix": "MOPAR", "track": 93.8, "dist": 7.4, "min": 8000, "max": 10000, "ias": 250}
+    ]
+  }
+}

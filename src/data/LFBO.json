@@ -1,0 +1,555 @@
+{
+ "icao": "LFBO",
+ "name": "Toulouse Blagnac",
+ "shortName": "Toulouse",
+ "callsign": "Toulouse Approche",
+ "frequency": "123.850",
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 43.635,
+  "lon": 1.367778
+ },
+ "magVar": 1.66,
+ "transitionAltitude": 5000,
+ "range": {
+  "handover": 50,
+  "exit": 75
+ },
+ "runways": [
+  [
+   {
+    "id": "14L",
+    "lat": 43.637364,
+    "lon": 1.357625,
+    "elevation": 489
+   },
+   {
+    "id": "32R",
+    "lat": 43.615636,
+    "lon": 1.380236,
+    "elevation": 497
+   }
+  ],
+  [
+   {
+    "id": "14R",
+    "lat": 43.644114,
+    "lon": 1.345933,
+    "elevation": 488
+   },
+   {
+    "id": "32L",
+    "lat": 43.618964,
+    "lon": 1.372117,
+    "elevation": 497
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "LFBF",
+   "line": [
+    43.549083,
+    1.357197,
+    43.542269,
+    1.377403
+   ]
+  }
+ ],
+ "fixes": {
+  "AFRIC": {
+   "lat": 43.774167,
+   "lon": 2.869167,
+   "kind": "fix"
+  },
+  "FARCI": {
+   "lat": 43.537611,
+   "lon": 2.576333,
+   "kind": "fix"
+  },
+  "ADIMO": {
+   "lat": 43.492,
+   "lon": 1.90875,
+   "kind": "fix"
+  },
+  "ASPET": {
+   "lat": 43,
+   "lon": 0.979722,
+   "kind": "fix"
+  },
+  "OGRIL": {
+   "lat": 43.292333,
+   "lon": 1.235083,
+   "kind": "fix"
+  },
+  "SULIT": {
+   "lat": 43.383694,
+   "lon": 1.252556,
+   "kind": "fix"
+  },
+  "SURAS": {
+   "lat": 43.642444,
+   "lon": 1.062833,
+   "kind": "fix"
+  },
+  "LMB": {
+   "lat": 43.466667,
+   "lon": -0.018417,
+   "kind": "navaid"
+  },
+  "TADAN": {
+   "lat": 43.576944,
+   "lon": 0.558333,
+   "kind": "fix"
+  },
+  "NARAK": {
+   "lat": 44.295278,
+   "lon": 1.748889,
+   "kind": "fix"
+  },
+  "FUZAP": {
+   "lat": 43.981306,
+   "lon": 1.449444,
+   "kind": "fix"
+  },
+  "ORBIL": {
+   "lat": 43.19,
+   "lon": 2.493333,
+   "kind": "fix"
+  },
+  "SALSI": {
+   "lat": 43.347778,
+   "lon": 2.357222,
+   "kind": "fix"
+  },
+  "SECHE": {
+   "lat": 44.438611,
+   "lon": 0.515278,
+   "kind": "fix"
+  },
+  "AGN": {
+   "lat": 43.888028,
+   "lon": 0.872861,
+   "kind": "navaid"
+  },
+  "TOPTU": {
+   "lat": 42.796611,
+   "lon": -0.193611,
+   "kind": "fix"
+  },
+  "LALGO": {
+   "lat": 43.042194,
+   "lon": 0.252778,
+   "kind": "fix"
+  },
+  "BOGRO": {
+   "lat": 43.311389,
+   "lon": 0.75,
+   "kind": "fix"
+  },
+  "TALOL": {
+   "lat": 43.321111,
+   "lon": 0.558333,
+   "kind": "fix"
+  },
+  "AGENO": {
+   "lat": 43.489778,
+   "lon": 1.274472,
+   "kind": "fix"
+  }
+ },
+ "cities": [
+  {
+   "name": "Toulouse",
+   "lat": 43.604,
+   "lon": 1.444
+  },
+  {
+   "name": "Montauban",
+   "lat": 44.018,
+   "lon": 1.355
+  },
+  {
+   "name": "Albi",
+   "lat": 43.929,
+   "lon": 2.148
+  },
+  {
+   "name": "Auch",
+   "lat": 43.646,
+   "lon": 0.586
+  },
+  {
+   "name": "Carcassonne",
+   "lat": 43.213,
+   "lon": 2.351
+  },
+  {
+   "name": "Foix",
+   "lat": 42.966,
+   "lon": 1.607
+  },
+  {
+   "name": "Agen",
+   "lat": 44.203,
+   "lon": 0.616
+  },
+  {
+   "name": "Tarbes",
+   "lat": 43.233,
+   "lon": 0.078
+  }
+ ],
+ "configs": [
+  {
+   "id": "32",
+   "label": "32L et 32R, face au nord-ouest",
+   "landing": [
+    "32L",
+    "32R"
+   ],
+   "stars": [
+    {
+     "id": "AFRIC 8N",
+     "legs": [
+      {
+       "fix": "AFRIC"
+      },
+      {
+       "fix": "FARCI",
+       "track": 222,
+       "dist": 19.1
+      },
+      {
+       "fix": "ADIMO",
+       "track": 264.9,
+       "dist": 29.3,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "ASPET 8N",
+     "legs": [
+      {
+       "fix": "ASPET"
+      },
+      {
+       "fix": "OGRIL",
+       "track": 32.5,
+       "dist": 20.8,
+       "min": 8000,
+       "ias": 250
+      },
+      {
+       "fix": "SULIT",
+       "track": 7.9,
+       "dist": 5.5,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "LMB 8N",
+     "legs": [
+      {
+       "fix": "LMB"
+      },
+      {
+       "fix": "TALOL",
+       "track": 108.9,
+       "dist": 26.7
+      },
+      {
+       "fix": "BOGRO",
+       "track": 93.9,
+       "dist": 8.4,
+       "min": 15000,
+       "max": 17000
+      },
+      {
+       "fix": "OGRIL",
+       "track": 92.9,
+       "dist": 21.3,
+       "min": 8000,
+       "ias": 250
+      },
+      {
+       "fix": "SULIT",
+       "track": 7.9,
+       "dist": 5.5,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "NARAK 8N",
+     "legs": [
+      {
+       "fix": "NARAK",
+       "max": 19000
+      },
+      {
+       "fix": "FUZAP",
+       "track": 214.6,
+       "dist": 22.9,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "ORBIL 8N",
+     "legs": [
+      {
+       "fix": "ORBIL"
+      },
+      {
+       "fix": "SALSI",
+       "track": 327.8,
+       "dist": 11.2
+      },
+      {
+       "fix": "ADIMO",
+       "track": 294,
+       "dist": 21.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "SECHE 8N",
+     "legs": [
+      {
+       "fix": "SECHE",
+       "min": 15000,
+       "max": 24000
+      },
+      {
+       "fix": "AGN",
+       "track": 154.8,
+       "dist": 36.5
+      },
+      {
+       "fix": "AGENO",
+       "track": 143.7,
+       "dist": 29.6,
+       "min": 8000
+      },
+      {
+       "fix": "SULIT",
+       "track": 188.6,
+       "dist": 6.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "TOPTU 8N",
+     "legs": [
+      {
+       "fix": "TOPTU"
+      },
+      {
+       "fix": "LALGO",
+       "track": 53,
+       "dist": 24.6,
+       "min": 20000
+      },
+      {
+       "fix": "BOGRO",
+       "track": 53.3,
+       "dist": 27.2,
+       "min": 15000,
+       "max": 17000
+      },
+      {
+       "fix": "OGRIL",
+       "track": 92.9,
+       "dist": 21.3,
+       "min": 8000,
+       "ias": 250
+      },
+      {
+       "fix": "SULIT",
+       "track": 7.9,
+       "dist": 5.5,
+       "min": 8000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "label": "14L et 14R, face au sud-est",
+   "landing": [
+    "14R",
+    "14L"
+   ],
+   "stars": [
+    {
+     "id": "AFRIC 8S",
+     "legs": [
+      {
+       "fix": "AFRIC"
+      },
+      {
+       "fix": "FARCI",
+       "track": 222,
+       "dist": 19.1
+      },
+      {
+       "fix": "ADIMO",
+       "track": 264.9,
+       "dist": 29.3,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "ASPET 8S",
+     "legs": [
+      {
+       "fix": "ASPET"
+      },
+      {
+       "fix": "OGRIL",
+       "track": 32.5,
+       "dist": 20.8,
+       "max": 16000,
+       "ias": 250
+      },
+      {
+       "fix": "SULIT",
+       "track": 7.9,
+       "dist": 5.5,
+       "max": 14000
+      },
+      {
+       "fix": "SURAS",
+       "track": 332,
+       "dist": 17.6,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "LMB 8S",
+     "legs": [
+      {
+       "fix": "LMB"
+      },
+      {
+       "fix": "TADAN",
+       "track": 75.1,
+       "dist": 26
+      },
+      {
+       "fix": "SURAS",
+       "track": 79.7,
+       "dist": 22.3,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "NARAK 8S",
+     "legs": [
+      {
+       "fix": "NARAK",
+       "max": 15000
+      },
+      {
+       "fix": "FUZAP",
+       "track": 214.6,
+       "dist": 22.9,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "ORBIL 8S",
+     "legs": [
+      {
+       "fix": "ORBIL"
+      },
+      {
+       "fix": "SALSI",
+       "track": 327.8,
+       "dist": 11.2
+      },
+      {
+       "fix": "ADIMO",
+       "track": 294,
+       "dist": 21.4,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "SECHE 8S",
+     "legs": [
+      {
+       "fix": "SECHE",
+       "min": 15000,
+       "max": 19000
+      },
+      {
+       "fix": "AGN",
+       "track": 154.8,
+       "dist": 36.5,
+       "min": 8000,
+       "max": 11000
+      },
+      {
+       "fix": "SURAS",
+       "track": 150.7,
+       "dist": 16.9,
+       "min": 8000
+      }
+     ]
+    },
+    {
+     "id": "TOPTU 8S",
+     "legs": [
+      {
+       "fix": "TOPTU"
+      },
+      {
+       "fix": "LALGO",
+       "track": 53,
+       "dist": 24.6,
+       "min": 20000
+      },
+      {
+       "fix": "BOGRO",
+       "track": 53.3,
+       "dist": 27.2,
+       "min": 15000,
+       "max": 19000
+      },
+      {
+       "fix": "OGRIL",
+       "track": 92.9,
+       "dist": 21.3,
+       "max": 16000,
+       "ias": 250
+      },
+      {
+       "fix": "SULIT",
+       "track": 7.9,
+       "dist": 5.5,
+       "max": 14000
+      },
+      {
+       "fix": "SURAS",
+       "track": 332,
+       "dist": 17.6,
+       "min": 8000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1504 @@
+{
+ "icao": "LFPG",
+ "name": "Paris Charles-de-Gaulle",
+ "shortName": "Roissy",
+ "callsign": "De Gaulle Approche",
+ "frequency": "118.155",
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 49.009722,
+  "lon": 2.547778
+ },
+ "magVar": 1.85,
+ "transitionAltitude": 5000,
+ "range": {
+  "handover": 65,
+  "exit": 90
+ },
+ "runways": [
+  [
+   {
+    "id": "08L",
+    "lat": 48.995686,
+    "lon": 2.552744,
+    "elevation": 338
+   },
+   {
+    "id": "26R",
+    "lat": 48.9987,
+    "lon": 2.609164,
+    "elevation": 316,
+    "landing": {
+     "lat": 48.998319,
+     "lon": 2.602011
+    }
+   }
+  ],
+  [
+   {
+    "id": "08R",
+    "lat": 48.992914,
+    "lon": 2.565661,
+    "elevation": 337
+   },
+   {
+    "id": "26L",
+    "lat": 48.994878,
+    "lon": 2.602436,
+    "elevation": 317
+   }
+  ],
+  [
+   {
+    "id": "09L",
+    "lat": 49.024719,
+    "lon": 2.524894,
+    "elevation": 378
+   },
+   {
+    "id": "27R",
+    "lat": 49.026694,
+    "lon": 2.561692,
+    "elevation": 391
+   }
+  ],
+  [
+   {
+    "id": "09R",
+    "lat": 49.020617,
+    "lon": 2.513058,
+    "elevation": 371
+   },
+   {
+    "id": "27L",
+    "lat": 49.023692,
+    "lon": 2.570294,
+    "elevation": 386,
+    "landing": {
+     "lat": 49.023253,
+     "lon": 2.562117
+    }
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "LFPB",
+   "line": [
+    48.948719,
+    2.426864,
+    48.968264,
+    2.440606
+   ]
+  },
+  {
+   "airport": "LFPB",
+   "line": [
+    48.963836,
+    2.420289,
+    48.974017,
+    2.458253
+   ]
+  },
+  {
+   "airport": "LFPB",
+   "line": [
+    48.963681,
+    2.420403,
+    48.965053,
+    2.445547
+   ]
+  },
+  {
+   "airport": "LFPO",
+   "line": [
+    48.717542,
+    2.376697,
+    48.738022,
+    2.386969
+   ]
+  },
+  {
+   "airport": "LFPO",
+   "line": [
+    48.719975,
+    2.316919,
+    48.735456,
+    2.360678
+   ]
+  },
+  {
+   "airport": "LFPO",
+   "line": [
+    48.719408,
+    2.358592,
+    48.727431,
+    2.402069
+   ]
+  }
+ ],
+ "fixes": {
+  "ENORI": {
+   "lat": 49.474694,
+   "lon": 3.777944,
+   "kind": "fix"
+  },
+  "DEVIM": {
+   "lat": 49.450167,
+   "lon": 3.632222,
+   "kind": "fix"
+  },
+  "LORNI": {
+   "lat": 49.419417,
+   "lon": 3.451389,
+   "kind": "fix"
+  },
+  "MATIX": {
+   "lat": 50.098333,
+   "lon": 3.914167,
+   "kind": "fix"
+  },
+  "VAKOS": {
+   "lat": 49.569639,
+   "lon": 4.002861,
+   "kind": "fix"
+  },
+  "MOPIL": {
+   "lat": 50.147778,
+   "lon": 4.107778,
+   "kind": "fix"
+  },
+  "XERAM": {
+   "lat": 49.596667,
+   "lon": 4.067222,
+   "kind": "fix"
+  },
+  "VEDUS": {
+   "lat": 49.594722,
+   "lon": 4.781389,
+   "kind": "fix"
+  },
+  "EPL": {
+   "lat": 48.317833,
+   "lon": 6.059417,
+   "kind": "navaid"
+  },
+  "NANOP": {
+   "lat": 48.261944,
+   "lon": 4.239444,
+   "kind": "fix"
+  },
+  "FF301": {
+   "lat": 48.3475,
+   "lon": 4.083611,
+   "kind": "fix"
+  },
+  "URELO": {
+   "lat": 48.538833,
+   "lon": 3.732028,
+   "kind": "fix"
+  },
+  "OKIPA": {
+   "lat": 48.611306,
+   "lon": 3.5635,
+   "kind": "fix"
+  },
+  "RLP": {
+   "lat": 47.906306,
+   "lon": 5.249167,
+   "kind": "navaid"
+  },
+  "ERTIP": {
+   "lat": 48.134444,
+   "lon": 4.406667,
+   "kind": "fix"
+  },
+  "TINIL": {
+   "lat": 47.588889,
+   "lon": 5.098611,
+   "kind": "fix"
+  },
+  "FF302": {
+   "lat": 47.736944,
+   "lon": 4.912778,
+   "kind": "fix"
+  },
+  "DJL": {
+   "lat": 47.270778,
+   "lon": 5.097333,
+   "kind": "navaid"
+  },
+  "FF304": {
+   "lat": 47.604722,
+   "lon": 4.717222,
+   "kind": "fix"
+  },
+  "TRO": {
+   "lat": 48.251222,
+   "lon": 3.963139,
+   "kind": "navaid"
+  },
+  "PIBAT": {
+   "lat": 46.805944,
+   "lon": 4.259139,
+   "kind": "fix"
+  },
+  "AVLON": {
+   "lat": 47.56,
+   "lon": 3.813333,
+   "kind": "fix"
+  },
+  "MOU": {
+   "lat": 46.706778,
+   "lon": 3.631667,
+   "kind": "navaid"
+  },
+  "KEPER": {
+   "lat": 47.806111,
+   "lon": 0.273889,
+   "kind": "fix"
+  },
+  "LUMAN": {
+   "lat": 47.939444,
+   "lon": 0.413333,
+   "kind": "fix"
+  },
+  "ROMGO": {
+   "lat": 48.346583,
+   "lon": 0.844111,
+   "kind": "fix"
+  },
+  "FF501": {
+   "lat": 48.411944,
+   "lon": 1.0325,
+   "kind": "fix"
+  },
+  "NERKI": {
+   "lat": 48.513056,
+   "lon": 1.327139,
+   "kind": "fix"
+  },
+  "BANOX": {
+   "lat": 48.574194,
+   "lon": 1.5055,
+   "kind": "fix"
+  },
+  "KOVAK": {
+   "lat": 47.993056,
+   "lon": 0.846667,
+   "kind": "fix"
+  },
+  "BENAR": {
+   "lat": 48.253056,
+   "lon": 0.744444,
+   "kind": "fix"
+  },
+  "SABLE": {
+   "lat": 47.853056,
+   "lon": -0.25,
+   "kind": "fix"
+  },
+  "BIBAX": {
+   "lat": 50.0575,
+   "lon": 1.008056,
+   "kind": "fix"
+  },
+  "KOLIV": {
+   "lat": 49.299972,
+   "lon": 1.570556,
+   "kind": "fix"
+  },
+  "MOPAR": {
+   "lat": 49.291722,
+   "lon": 1.757278,
+   "kind": "fix"
+  },
+  "LUKIP": {
+   "lat": 49.315833,
+   "lon": 0.496389,
+   "kind": "fix"
+  }
+ },
+ "cities": [
+  {
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352
+  },
+  {
+   "name": "Pontoise",
+   "lat": 49.051,
+   "lon": 2.101
+  },
+  {
+   "name": "Meaux",
+   "lat": 48.96,
+   "lon": 2.879
+  },
+  {
+   "name": "Beauvais",
+   "lat": 49.43,
+   "lon": 2.081
+  },
+  {
+   "name": "Chartres",
+   "lat": 48.446,
+   "lon": 1.489
+  },
+  {
+   "name": "Melun",
+   "lat": 48.54,
+   "lon": 2.66
+  },
+  {
+   "name": "Compiègne",
+   "lat": 49.418,
+   "lon": 2.826
+  },
+  {
+   "name": "Reims",
+   "lat": 49.258,
+   "lon": 4.032
+  },
+  {
+   "name": "Rouen",
+   "lat": 49.443,
+   "lon": 1.1
+  },
+  {
+   "name": "Troyes",
+   "lat": 48.297,
+   "lon": 4.074
+  }
+ ],
+ "configs": [
+  {
+   "id": "west",
+   "label": "26L et 27R, face à l'ouest",
+   "landing": [
+    "26L",
+    "27R"
+   ],
+   "stars": [
+    {
+     "id": "ENORI 9W",
+     "legs": [
+      {
+       "fix": "ENORI",
+       "ias": 260
+      },
+      {
+       "fix": "DEVIM",
+       "track": 255.6,
+       "dist": 5.9,
+       "max": 13000,
+       "ias": 250
+      },
+      {
+       "fix": "LORNI",
+       "track": 255.5,
+       "dist": 7.3,
+       "min": 7000,
+       "max": 13000,
+       "ias": 250
+      }
+     ]
+    },
+    {
+     "id": "MATIX 9W",
+     "legs": [
+      {
+       "fix": "MATIX",
+       "ias": 280
+      },
+      {
+       "fix": "VAKOS",
+       "track": 173.8,
+       "dist": 31.9
+      },
+      {
+       "fix": "ENORI",
+       "track": 237.1,
+       "dist": 10.5
+      },
+      {
+       "fix": "DEVIM",
+       "track": 255.6,
+       "dist": 5.9,
+       "max": 13000,
+       "ias": 250
+      },
+      {
+       "fix": "LORNI",
+       "track": 255.5,
+       "dist": 7.3,
+       "min": 7000,
+       "max": 13000,
+       "ias": 250
+      }
+     ]
+    },
+    {
+     "id": "MOPIL 9W",
+     "legs": [
+      {
+       "fix": "MOPIL",
+       "max": 26000,
+       "ias": 280
+      },
+      {
+       "fix": "XERAM",
+       "track": 182.7,
+       "dist": 33.1
+      },
+      {
+       "fix": "ENORI",
+       "track": 237.2,
+       "dist": 13.5
+      },
+      {
+       "fix": "DEVIM",
+       "track": 255.6,
+       "dist": 5.9,
+       "max": 13000,
+       "ias": 250
+      },
+      {
+       "fix": "LORNI",
+       "track": 255.5,
+       "dist": 7.3,
+       "min": 7000,
+       "max": 13000,
+       "ias": 250
+      }
+     ]
+    },
+    {
+     "id": "VEDUS 9W",
+     "legs": [
+      {
+       "fix": "VEDUS",
+       "max": 26000,
+       "ias": 280
+      },
+      {
+       "fix": "XERAM",
+       "track": 270.5,
+       "dist": 27.9
+      },
+      {
+       "fix": "ENORI",
+       "track": 237.2,
+       "dist": 13.5
+      },
+      {
+       "fix": "DEVIM",
+       "track": 255.6,
+       "dist": 5.9,
+       "max": 13000,
+       "ias": 250
+      },
+      {
+       "fix": "LORNI",
+       "track": 255.5,
+       "dist": 7.3,
+       "min": 7000,
+       "max": 13000,
+       "ias": 250
+      }
+     ]
+    },
+    {
+     "id": "EPL 9W",
+     "legs": [
+      {
+       "fix": "EPL"
+      },
+      {
+       "fix": "NANOP",
+       "track": 268,
+       "dist": 73
+      },
+      {
+       "fix": "FF301",
+       "track": 309.5,
+       "dist": 8.1,
+       "max": 16000,
+       "ias": 250
+      },
+      {
+       "fix": "URELO",
+       "track": 309.4,
+       "dist": 18.1,
+       "max": 12000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 7000,
+       "max": 11000
+      }
+     ]
+    },
+    {
+     "id": "RLP 9W",
+     "legs": [
+      {
+       "fix": "RLP"
+      },
+      {
+       "fix": "ERTIP",
+       "track": 292.3,
+       "dist": 36.6
+      },
+      {
+       "fix": "NANOP",
+       "track": 318.8,
+       "dist": 10.2
+      },
+      {
+       "fix": "FF301",
+       "track": 309.5,
+       "dist": 8.1,
+       "max": 16000,
+       "ias": 250
+      },
+      {
+       "fix": "URELO",
+       "track": 309.4,
+       "dist": 18.1,
+       "max": 12000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 7000,
+       "max": 11000
+      }
+     ]
+    },
+    {
+     "id": "TINIL 9W",
+     "legs": [
+      {
+       "fix": "TINIL"
+      },
+      {
+       "fix": "FF302",
+       "track": 319.8,
+       "dist": 11.7,
+       "max": 28000,
+       "ias": 280
+      },
+      {
+       "fix": "NANOP",
+       "track": 319.5,
+       "dist": 41.6
+      },
+      {
+       "fix": "FF301",
+       "track": 309.5,
+       "dist": 8.1,
+       "max": 16000,
+       "ias": 250
+      },
+      {
+       "fix": "URELO",
+       "track": 309.4,
+       "dist": 18.1,
+       "max": 12000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 7000,
+       "max": 11000
+      }
+     ]
+    },
+    {
+     "id": "DJL 9W",
+     "legs": [
+      {
+       "fix": "DJL"
+      },
+      {
+       "fix": "FF304",
+       "track": 322.5,
+       "dist": 25.3
+      },
+      {
+       "fix": "TRO",
+       "track": 322.2,
+       "dist": 49.3,
+       "max": 16000,
+       "ias": 250
+      },
+      {
+       "fix": "URELO",
+       "track": 331.9,
+       "dist": 19.6,
+       "max": 12000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 7000,
+       "max": 11000
+      }
+     ]
+    },
+    {
+     "id": "PIBAT 9W",
+     "legs": [
+      {
+       "fix": "PIBAT"
+      },
+      {
+       "fix": "AVLON",
+       "track": 338.2,
+       "dist": 48.8
+      },
+      {
+       "fix": "TRO",
+       "track": 8.2,
+       "dist": 41.9,
+       "max": 16000,
+       "ias": 250
+      },
+      {
+       "fix": "URELO",
+       "track": 331.9,
+       "dist": 19.6,
+       "max": 12000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 7000,
+       "max": 11000
+      }
+     ]
+    },
+    {
+     "id": "MOU 9W",
+     "legs": [
+      {
+       "fix": "MOU"
+      },
+      {
+       "fix": "TRO",
+       "track": 8.2,
+       "dist": 93.7,
+       "max": 16000,
+       "ias": 250
+      },
+      {
+       "fix": "URELO",
+       "track": 331.9,
+       "dist": 19.6,
+       "max": 12000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 7000,
+       "max": 11000
+      }
+     ]
+    },
+    {
+     "id": "TRO 9W",
+     "legs": [
+      {
+       "fix": "TRO",
+       "max": 16000,
+       "ias": 250
+      },
+      {
+       "fix": "URELO",
+       "track": 331.9,
+       "dist": 19.6,
+       "max": 12000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 7000,
+       "max": 11000
+      }
+     ]
+    },
+    {
+     "id": "KEPER 9W",
+     "legs": [
+      {
+       "fix": "KEPER",
+       "max": 28000
+      },
+      {
+       "fix": "LUMAN",
+       "track": 35.1,
+       "dist": 9.8,
+       "ias": 300
+      },
+      {
+       "fix": "ROMGO",
+       "track": 35.1,
+       "dist": 30,
+       "ias": 300
+      },
+      {
+       "fix": "FF501",
+       "track": 62.4,
+       "dist": 8.5,
+       "min": 19000,
+       "max": 19000
+      },
+      {
+       "fix": "NERKI",
+       "track": 62.6,
+       "dist": 13.2,
+       "max": 16000
+      },
+      {
+       "fix": "BANOX",
+       "track": 62.6,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000,
+       "ias": 300
+      }
+     ]
+    },
+    {
+     "id": "KOVAK 9W",
+     "legs": [
+      {
+       "fix": "KOVAK",
+       "ias": 300
+      },
+      {
+       "fix": "BENAR",
+       "track": 345.3,
+       "dist": 16.1
+      },
+      {
+       "fix": "ROMGO",
+       "track": 35.4,
+       "dist": 6.9,
+       "ias": 300
+      },
+      {
+       "fix": "FF501",
+       "track": 62.4,
+       "dist": 8.5
+      },
+      {
+       "fix": "NERKI",
+       "track": 62.6,
+       "dist": 13.2,
+       "max": 16000
+      },
+      {
+       "fix": "BANOX",
+       "track": 62.6,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000,
+       "ias": 300
+      }
+     ]
+    },
+    {
+     "id": "SABLE 9W",
+     "legs": [
+      {
+       "fix": "SABLE"
+      },
+      {
+       "fix": "LUMAN",
+       "track": 78.8,
+       "dist": 27.3,
+       "ias": 300
+      },
+      {
+       "fix": "ROMGO",
+       "track": 35.1,
+       "dist": 30,
+       "ias": 300
+      },
+      {
+       "fix": "FF501",
+       "track": 62.4,
+       "dist": 8.5
+      },
+      {
+       "fix": "NERKI",
+       "track": 62.6,
+       "dist": 13.2,
+       "max": 16000
+      },
+      {
+       "fix": "BANOX",
+       "track": 62.6,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000,
+       "ias": 300
+      }
+     ]
+    },
+    {
+     "id": "ROMGO 9W",
+     "legs": [
+      {
+       "fix": "ROMGO",
+       "ias": 300
+      },
+      {
+       "fix": "FF501",
+       "track": 62.4,
+       "dist": 8.5,
+       "min": 19000,
+       "max": 19000
+      },
+      {
+       "fix": "NERKI",
+       "track": 62.6,
+       "dist": 13.2,
+       "max": 16000
+      },
+      {
+       "fix": "BANOX",
+       "track": 62.6,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000,
+       "ias": 300
+      }
+     ]
+    },
+    {
+     "id": "BIBAX 9W",
+     "legs": [
+      {
+       "fix": "BIBAX",
+       "max": 24000,
+       "ias": 300
+      },
+      {
+       "fix": "KOLIV",
+       "track": 154.1,
+       "dist": 50.5,
+       "max": 13000,
+       "ias": 300
+      },
+      {
+       "fix": "MOPAR",
+       "track": 93.8,
+       "dist": 7.4,
+       "min": 11000,
+       "max": 12000,
+       "ias": 300
+      }
+     ]
+    },
+    {
+     "id": "LUKIP 9W",
+     "legs": [
+      {
+       "fix": "LUKIP",
+       "max": 24000,
+       "ias": 300
+      },
+      {
+       "fix": "KOLIV",
+       "track": 90.9,
+       "dist": 42.2,
+       "max": 13000,
+       "ias": 300
+      },
+      {
+       "fix": "MOPAR",
+       "track": 93.8,
+       "dist": 7.4,
+       "min": 11000,
+       "max": 12000,
+       "ias": 300
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "east",
+   "label": "08R et 09L, face à l'est",
+   "landing": [
+    "08R",
+    "09L"
+   ],
+   "stars": [
+    {
+     "id": "ENORI 9E",
+     "legs": [
+      {
+       "fix": "ENORI",
+       "ias": 300
+      },
+      {
+       "fix": "DEVIM",
+       "track": 255.6,
+       "dist": 5.9,
+       "max": 16000
+      },
+      {
+       "fix": "LORNI",
+       "track": 255.5,
+       "dist": 7.3,
+       "min": 11000,
+       "max": 15000,
+       "ias": 300
+      }
+     ]
+    },
+    {
+     "id": "MATIX 9E",
+     "legs": [
+      {
+       "fix": "MATIX",
+       "ias": 300
+      },
+      {
+       "fix": "VAKOS",
+       "track": 173.8,
+       "dist": 31.9
+      },
+      {
+       "fix": "ENORI",
+       "track": 237.1,
+       "dist": 10.5
+      },
+      {
+       "fix": "DEVIM",
+       "track": 255.6,
+       "dist": 5.9,
+       "max": 16000
+      },
+      {
+       "fix": "LORNI",
+       "track": 255.5,
+       "dist": 7.3,
+       "min": 11000,
+       "max": 15000,
+       "ias": 300
+      }
+     ]
+    },
+    {
+     "id": "MOPIL 9E",
+     "legs": [
+      {
+       "fix": "MOPIL",
+       "max": 26000,
+       "ias": 300
+      },
+      {
+       "fix": "XERAM",
+       "track": 182.7,
+       "dist": 33.1
+      },
+      {
+       "fix": "ENORI",
+       "track": 237.2,
+       "dist": 13.5
+      },
+      {
+       "fix": "DEVIM",
+       "track": 255.6,
+       "dist": 5.9,
+       "max": 16000
+      },
+      {
+       "fix": "LORNI",
+       "track": 255.5,
+       "dist": 7.3,
+       "min": 11000,
+       "max": 15000,
+       "ias": 300
+      }
+     ]
+    },
+    {
+     "id": "VEDUS 9E",
+     "legs": [
+      {
+       "fix": "VEDUS",
+       "max": 28000,
+       "ias": 300
+      },
+      {
+       "fix": "XERAM",
+       "track": 270.5,
+       "dist": 27.9
+      },
+      {
+       "fix": "ENORI",
+       "track": 237.2,
+       "dist": 13.5
+      },
+      {
+       "fix": "DEVIM",
+       "track": 255.6,
+       "dist": 5.9,
+       "max": 16000
+      },
+      {
+       "fix": "LORNI",
+       "track": 255.5,
+       "dist": 7.3,
+       "min": 11000,
+       "max": 15000,
+       "ias": 300
+      }
+     ]
+    },
+    {
+     "id": "EPL 9E",
+     "legs": [
+      {
+       "fix": "EPL"
+      },
+      {
+       "fix": "NANOP",
+       "track": 268,
+       "dist": 73
+      },
+      {
+       "fix": "FF301",
+       "track": 309.5,
+       "dist": 8.1,
+       "max": 20000,
+       "ias": 300
+      },
+      {
+       "fix": "URELO",
+       "track": 309.4,
+       "dist": 18.1,
+       "max": 16000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000
+      }
+     ]
+    },
+    {
+     "id": "RLP 9E",
+     "legs": [
+      {
+       "fix": "RLP"
+      },
+      {
+       "fix": "ERTIP",
+       "track": 292.3,
+       "dist": 36.6
+      },
+      {
+       "fix": "NANOP",
+       "track": 318.8,
+       "dist": 10.2
+      },
+      {
+       "fix": "FF301",
+       "track": 309.5,
+       "dist": 8.1,
+       "max": 20000,
+       "ias": 300
+      },
+      {
+       "fix": "URELO",
+       "track": 309.4,
+       "dist": 18.1,
+       "max": 16000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000
+      }
+     ]
+    },
+    {
+     "id": "TINIL 9E",
+     "legs": [
+      {
+       "fix": "TINIL"
+      },
+      {
+       "fix": "FF302",
+       "track": 319.8,
+       "dist": 11.7,
+       "max": 28000
+      },
+      {
+       "fix": "NANOP",
+       "track": 319.5,
+       "dist": 41.6
+      },
+      {
+       "fix": "FF301",
+       "track": 309.5,
+       "dist": 8.1,
+       "max": 20000,
+       "ias": 300
+      },
+      {
+       "fix": "URELO",
+       "track": 309.4,
+       "dist": 18.1,
+       "max": 16000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000
+      }
+     ]
+    },
+    {
+     "id": "DJL 9E",
+     "legs": [
+      {
+       "fix": "DJL"
+      },
+      {
+       "fix": "TRO",
+       "track": 322.5,
+       "dist": 74.6,
+       "max": 19000,
+       "ias": 300
+      },
+      {
+       "fix": "URELO",
+       "track": 331.9,
+       "dist": 19.6,
+       "max": 16000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000
+      }
+     ]
+    },
+    {
+     "id": "PIBAT 9E",
+     "legs": [
+      {
+       "fix": "PIBAT"
+      },
+      {
+       "fix": "AVLON",
+       "track": 338.2,
+       "dist": 48.8
+      },
+      {
+       "fix": "TRO",
+       "track": 8.2,
+       "dist": 41.9,
+       "max": 19000,
+       "ias": 300
+      },
+      {
+       "fix": "URELO",
+       "track": 331.9,
+       "dist": 19.6,
+       "max": 16000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000
+      }
+     ]
+    },
+    {
+     "id": "MOU 9E",
+     "legs": [
+      {
+       "fix": "MOU"
+      },
+      {
+       "fix": "TRO",
+       "track": 8.2,
+       "dist": 93.7,
+       "max": 19000,
+       "ias": 300
+      },
+      {
+       "fix": "URELO",
+       "track": 331.9,
+       "dist": 19.6,
+       "max": 16000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000
+      }
+     ]
+    },
+    {
+     "id": "TRO 9E",
+     "legs": [
+      {
+       "fix": "TRO",
+       "max": 19000,
+       "ias": 300
+      },
+      {
+       "fix": "URELO",
+       "track": 331.9,
+       "dist": 19.6,
+       "max": 16000
+      },
+      {
+       "fix": "OKIPA",
+       "track": 303,
+       "dist": 8,
+       "min": 14000,
+       "max": 15000
+      }
+     ]
+    },
+    {
+     "id": "KEPER 9E",
+     "legs": [
+      {
+       "fix": "KEPER",
+       "max": 24000
+      },
+      {
+       "fix": "LUMAN",
+       "track": 35.1,
+       "dist": 9.8,
+       "ias": 280
+      },
+      {
+       "fix": "ROMGO",
+       "track": 35.1,
+       "dist": 30
+      },
+      {
+       "fix": "FF501",
+       "track": 62.4,
+       "dist": 8.5,
+       "min": 15000,
+       "max": 15000
+      },
+      {
+       "fix": "NERKI",
+       "track": 62.6,
+       "dist": 13.2,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "BANOX",
+       "track": 62.6,
+       "dist": 8,
+       "min": 9000,
+       "max": 11000,
+       "ias": 250
+      }
+     ]
+    },
+    {
+     "id": "KOVAK 9E",
+     "legs": [
+      {
+       "fix": "KOVAK",
+       "ias": 280
+      },
+      {
+       "fix": "BENAR",
+       "track": 345.3,
+       "dist": 16.1
+      },
+      {
+       "fix": "ROMGO",
+       "track": 35.4,
+       "dist": 6.9
+      },
+      {
+       "fix": "FF501",
+       "track": 62.4,
+       "dist": 8.5,
+       "min": 15000,
+       "max": 15000
+      },
+      {
+       "fix": "NERKI",
+       "track": 62.6,
+       "dist": 13.2,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "BANOX",
+       "track": 62.6,
+       "dist": 8,
+       "min": 9000,
+       "max": 11000,
+       "ias": 250
+      }
+     ]
+    },
+    {
+     "id": "SABLE 9E",
+     "legs": [
+      {
+       "fix": "SABLE"
+      },
+      {
+       "fix": "LUMAN",
+       "track": 78.8,
+       "dist": 27.3,
+       "ias": 280
+      },
+      {
+       "fix": "ROMGO",
+       "track": 35.1,
+       "dist": 30
+      },
+      {
+       "fix": "FF501",
+       "track": 62.4,
+       "dist": 8.5,
+       "min": 15000,
+       "max": 15000
+      },
+      {
+       "fix": "NERKI",
+       "track": 62.6,
+       "dist": 13.2,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "BANOX",
+       "track": 62.6,
+       "dist": 8,
+       "min": 9000,
+       "max": 11000,
+       "ias": 250
+      }
+     ]
+    },
+    {
+     "id": "ROMGO 9E",
+     "legs": [
+      {
+       "fix": "ROMGO"
+      },
+      {
+       "fix": "FF501",
+       "track": 62.4,
+       "dist": 8.5,
+       "min": 15000,
+       "max": 15000
+      },
+      {
+       "fix": "NERKI",
+       "track": 62.6,
+       "dist": 13.2,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "BANOX",
+       "track": 62.6,
+       "dist": 8,
+       "min": 9000,
+       "max": 11000,
+       "ias": 250
+      }
+     ]
+    },
+    {
+     "id": "BIBAX 9E",
+     "legs": [
+      {
+       "fix": "BIBAX",
+       "max": 24000,
+       "ias": 280
+      },
+      {
+       "fix": "KOLIV",
+       "track": 154.1,
+       "dist": 50.5,
+       "min": 10000,
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "MOPAR",
+       "track": 93.8,
+       "dist": 7.4,
+       "min": 8000,
+       "max": 10000,
+       "ias": 250
+      }
+     ]
+    },
+    {
+     "id": "LUKIP 9E",
+     "legs": [
+      {
+       "fix": "LUKIP",
+       "max": 24000,
+       "ias": 280
+      },
+      {
+       "fix": "KOLIV",
+       "track": 90.9,
+       "dist": 42.2,
+       "min": 10000,
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "MOPAR",
+       "track": 93.8,
+       "dist": 7.4,
+       "min": 8000,
+       "max": 10000,
+       "ias": 250
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
