@@ -1,0 +1,328 @@
+{
+ "icao": "LSGG",
+ "name": "Genève Cointrin",
+ "shortName": "Genève",
+ "country": "Suisse",
+ "simplified": true,
+ "phraseology": "fr",
+ "facility": {
+  "fr": "Genève Arrivée",
+  "en": "Geneva Arrival",
+  "frequency": "136.255"
+ },
+ "tower": {
+  "fr": "Genève Tour",
+  "en": "Geneva Tower",
+  "frequency": "118.705"
+ },
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 46.238098,
+  "lon": 6.10895
+ },
+ "magVar": 3,
+ "transitionAltitude": 7000,
+ "range": {
+  "handover": 50,
+  "exit": 75
+ },
+ "runways": [
+  [
+   {
+    "id": "04",
+    "lat": 46.2258,
+    "lon": 6.09092,
+    "elevation": 1411,
+    "landing": {
+     "lat": 46.227884,
+     "lon": 6.093975
+    }
+   },
+   {
+    "id": "22",
+    "lat": 46.250401,
+    "lon": 6.12699,
+    "elevation": 1365
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "LFLP",
+   "line": [
+    45.923500061035156,
+    6.092160224914551,
+    45.935001373291016,
+    6.105340003967285
+   ]
+  },
+  {
+   "airport": "LFLP",
+   "line": [
+    45.925535,
+    6.096976,
+    45.931488,
+    6.103766
+   ]
+  }
+ ],
+ "fixes": {
+  "AKITO": {
+   "lat": 47.213333,
+   "lon": 6.64875,
+   "kind": "fix"
+  },
+  "SPR": {
+   "lat": 46.4687004089,
+   "lon": 6.44806003571,
+   "kind": "navaid",
+   "name": "Saint-Prex"
+  },
+  "LUSAR": {
+   "lat": 46.668889,
+   "lon": 5.179472,
+   "kind": "fix"
+  },
+  "BELUS": {
+   "lat": 45.675278,
+   "lon": 5.593889,
+   "kind": "fix"
+  },
+  "GOLEB": {
+   "lat": 46.051667,
+   "lon": 6.5625,
+   "kind": "fix"
+  },
+  "KINES": {
+   "lat": 45.331389,
+   "lon": 6.755278,
+   "kind": "fix"
+  },
+  "MOT": {
+   "lat": 46.31340026855469,
+   "lon": 7.503330230712891,
+   "kind": "navaid",
+   "name": "Montana"
+  },
+  "VADAR": {
+   "lat": 46.657222,
+   "lon": 6.753611,
+   "kind": "fix"
+  },
+  "LIRKO": {
+   "lat": 46.570944,
+   "lon": 5.814306,
+   "kind": "fix"
+  },
+  "NINTU": {
+   "lat": 46.14725,
+   "lon": 5.553028,
+   "kind": "fix"
+  },
+  "COLLO": {
+   "lat": 45.943056,
+   "lon": 5.855,
+   "kind": "fix"
+  }
+ },
+ "cities": [
+  {
+   "name": "Genève",
+   "lat": 46.204,
+   "lon": 6.143
+  },
+  {
+   "name": "Lausanne",
+   "lat": 46.52,
+   "lon": 6.633
+  },
+  {
+   "name": "Annecy",
+   "lat": 45.899,
+   "lon": 6.129
+  },
+  {
+   "name": "Chamonix",
+   "lat": 45.924,
+   "lon": 6.87
+  },
+  {
+   "name": "Lyon",
+   "lat": 45.764,
+   "lon": 4.836
+  },
+  {
+   "name": "Montreux",
+   "lat": 46.433,
+   "lon": 6.911
+  },
+  {
+   "name": "Bourg",
+   "lat": 46.205,
+   "lon": 5.228
+  },
+  {
+   "name": "Chambéry",
+   "lat": 45.565,
+   "lon": 5.918
+  },
+  {
+   "name": "Berne",
+   "lat": 46.948,
+   "lon": 7.447
+  }
+ ],
+ "ils": [
+  {
+   "runway": "22",
+   "glide": 3,
+   "missed": {
+    "altitude": 7000
+   }
+  },
+  {
+   "runway": "04",
+   "glide": 3,
+   "missed": {
+    "altitude": 7000
+   }
+  }
+ ],
+ "configs": [
+  {
+   "id": "22",
+   "label": "22, face au sud-ouest",
+   "landing": [
+    "22"
+   ],
+   "stars": [
+    {
+     "id": "AKITO-SPR",
+     "legs": [
+      {
+       "fix": "AKITO"
+      },
+      {
+       "fix": "SPR"
+      }
+     ]
+    },
+    {
+     "id": "LUSAR-SPR",
+     "legs": [
+      {
+       "fix": "LUSAR"
+      },
+      {
+       "fix": "SPR"
+      }
+     ]
+    },
+    {
+     "id": "BELUS-GOLEB",
+     "legs": [
+      {
+       "fix": "BELUS"
+      },
+      {
+       "fix": "GOLEB",
+       "min": 13000
+      }
+     ]
+    },
+    {
+     "id": "KINES-GOLEB",
+     "legs": [
+      {
+       "fix": "KINES"
+      },
+      {
+       "fix": "GOLEB",
+       "min": 13000
+      }
+     ]
+    },
+    {
+     "id": "MOT-VADAR",
+     "legs": [
+      {
+       "fix": "MOT"
+      },
+      {
+       "fix": "VADAR",
+       "min": 12000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "label": "04, face au nord-est",
+   "landing": [
+    "04"
+   ],
+   "stars": [
+    {
+     "id": "AKITO-NINTU",
+     "legs": [
+      {
+       "fix": "AKITO"
+      },
+      {
+       "fix": "LIRKO"
+      },
+      {
+       "fix": "NINTU"
+      }
+     ]
+    },
+    {
+     "id": "LUSAR-NINTU",
+     "legs": [
+      {
+       "fix": "LUSAR"
+      },
+      {
+       "fix": "NINTU"
+      }
+     ]
+    },
+    {
+     "id": "BELUS-COLLO",
+     "legs": [
+      {
+       "fix": "BELUS"
+      },
+      {
+       "fix": "COLLO"
+      }
+     ]
+    },
+    {
+     "id": "KINES-COLLO",
+     "legs": [
+      {
+       "fix": "KINES"
+      },
+      {
+       "fix": "COLLO"
+      }
+     ]
+    },
+    {
+     "id": "MOT-VADAR",
+     "legs": [
+      {
+       "fix": "MOT"
+      },
+      {
+       "fix": "VADAR",
+       "min": 12000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

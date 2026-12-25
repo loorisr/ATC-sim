@@ -17,10 +17,15 @@ export type Navigation =
 
 export interface Aircraft {
   callsign: string;
-  /** Indicatif prononcé, par exemple « Air France 1234 ». */
-  spoken: string;
+  /** Indicatif radio de la compagnie, puis numéro : « Air France » et « 1234 ». */
+  telephony: string;
+  number: string;
+  /** Équipage francophone. */
+  french: boolean;
   type: AircraftType;
   star: string;
+  /** Dernier point de l'arrivée. */
+  starEnd: string;
   pos: Point;
   /** Pieds. */
   altitude: number;
@@ -43,6 +48,10 @@ export interface Aircraft {
   armed: Ils | null;
   /** Transféré à la tour : ne nous écoute plus. */
   tower: boolean;
+  /** Le contrôleur lui a déjà parlé. */
+  greeted: boolean;
+  /** Il a déjà reçu le calage altimétrique. */
+  pressureGiven: boolean;
 }
 
 const MAX_BANK_DEG = 25;

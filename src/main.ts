@@ -7,11 +7,16 @@ import './styles.css';
 import { norm360 } from './core/geo.ts';
 import { loadAirport } from './core/airport.ts';
 import { minimumIas, type Aircraft } from './core/aircraft.ts';
-import { formatLevel, LOWEST_ALTITUDE } from './core/commands.ts';
+import { altitudeStep, HIGHEST_ALTITUDE, LOWEST_ALTITUDE, parseCommand } from './core/commands.ts';
+import { formatLevel, type RadioLanguage } from './core/phraseology.ts';
+import type { Language } from './core/numbers.ts';
+import { interpretSpeech } from './core/speech.ts';
 import { LEVELS, magneticHeading, Simulation, type AidId } from './core/simulation.ts';
 import type { Incident } from './core/score.ts';
-import { AIRPORTS } from './data/index.ts';
+import type { AirportData } from './core/airport.ts';
+import { AIRPORTS, loadGround } from './data/index.ts';
 import { lateralText, onGlide, Radar } from './ui/radar.ts';
+import { Microphone, Speaker } from './ui/voice.ts';
 
 const SWEEP_SECONDS = 4;
 const STORAGE_KEY = 'atc-sim.settings';
@@ -36,6 +41,16 @@ const help = $<HTMLDialogElement>('help');
 const report = $<HTMLDialogElement>('report');
 const alertList = $('alerts');
 const aidInputs = [...document.querySelectorAll<HTMLInputElement>('[data-aid]')];
+const pilotVoice = $<HTMLInputElement>('voice-pilots');
+const controllerVoice = $<HTMLInputElement>('voice-controller');
+const radioLanguage = $<HTMLSelectElement>('radio-language');
+const micEnabled = $<HTMLInputElement>('mic');
+const micLanguage = $<HTMLSelectElement>('mic-language');
+const talkButton = $<HTMLButtonElement>('talk');
+const heard = $('heard');
+
+const speaker = new Speaker();
+const microphone = new Microphone();
 
 let sim: Simulation;
 let selected: string | null = null;
@@ -60,7 +75,18 @@ function option(value: string, label: string): HTMLOptionElement {
   return new Option(label, value);
 }
 
-function readSettings(): { airport?: string; config?: string; level?: string } {
+interface Settings {
+  airport?: string;
+  config?: string;
+  level?: string;
+  pilots?: boolean;
+  controller?: boolean;
+  radio?: string;
+  mic?: boolean;
+  micLanguage?: string;
+}
+
+function readSettings(): Settings {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') ?? {};
   } catch {
@@ -70,31 +96,54 @@ function readSettings(): { airport?: string; config?: string; level?: string } {
 
 function saveSettings(): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ airport: airportSelect.value, config: configSelect.value, level: levelSelect.value }));
+    const settings: Settings = {
+      airport: airportSelect.value, config: configSelect.value, level: levelSelect.value,
+      pilots: pilotVoice.checked, controller: controllerVoice.checked, radio: radioLanguage.value,
+      mic: micEnabled.checked, micLanguage: micLanguage.value,
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
   } catch {
     // Stockage indisponible (navigation privée) : on joue sans mémoriser.
   }
 }
 
-function currentAirport(): (typeof AIRPORTS)[number] {
-  return AIRPORTS.find((a) => a.data.icao === airportSelect.value) ?? AIRPORTS[0]!;
+function currentAirport(): AirportData {
+  return AIRPORTS.find((a) => a.icao === airportSelect.value) ?? AIRPORTS[0]!;
 }
 
 function fillConfigs(): void {
-  configSelect.replaceChildren(...currentAirport().data.configs.map((c) => option(c.id, c.label)));
+  configSelect.replaceChildren(...currentAirport().configs.map((c) => option(c.id, c.label)));
 }
 
-function newGame(): void {
-  const { data, map, minimums } = currentAirport();
+let requested = 0;
+
+async function newGame(): Promise<void> {
+  const request = ++requested;
+  const data = currentAirport();
+  let ground: Awaited<ReturnType<typeof loadGround>>;
+  try {
+    ground = await loadGround(data.icao);
+  } catch {
+    feedback.textContent = `La carte de ${data.shortName} n'a pas pu être chargée. Vérifiez la connexion, puis choisissez l'aéroport à nouveau.`;
+    return;
+  }
+  // Un autre terrain a été choisi pendant le chargement.
+  if (request !== requested) return;
+  const { map, minimums } = ground;
   const airport = loadAirport(data, minimums);
   const level = LEVELS.find((l) => l.id === levelSelect.value) ?? LEVELS[0]!;
-  sim = new Simulation({ airport, configId: configSelect.value, level, seed: (Math.random() * 2 ** 32) >>> 0 });
+  sim = new Simulation({ airport, configId: configSelect.value, level, seed: (Math.random() * 2 ** 32) >>> 0, radioLanguage: radioLanguage.value as RadioLanguage });
+  speaker.clear();
   lastSweep = 0;
   shownMessages = 0;
   strips.clear();
   stripList.replaceChildren();
   radioList.replaceChildren();
-  $('frequency').textContent = data.frequency ? `${data.callsign}, ${data.frequency}` : data.callsign;
+  heard.textContent = '';
+  const { atis, qnh } = sim.phraseology;
+  $('frequency').textContent = `${data.facility.fr ?? data.facility.en}, ${data.facility.frequency}`;
+  $('weather').textContent = data.phraseology === 'faa' ? `Info ${atis}, altimeter ${(qnh * 0.02953).toFixed(2)}` : `Info ${atis}, QNH ${qnh}`;
+  $('simplified').hidden = !data.simplified;
   radar.setScene(airport, map, sim.stars, sim.landing);
   for (const input of aidInputs) input.checked = sim.aids[input.dataset.aid as AidId];
   radar.setMinimums(sim.aids.minimums);
@@ -119,7 +168,7 @@ function sweep(): void {
 }
 
 function setSpeed(value: number): void {
-  speed = value;
+  speed = speaker.pace = value;
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-speed]')) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === value));
 }
 
@@ -132,7 +181,8 @@ function setPaused(value: boolean): void {
 
 /* ---------- Ordres ---------- */
 
-function send(text: string): void {
+/** `said` : l'ordre vient du micro, inutile de le redire à la place de l'utilisateur. */
+function send(text: string, said = false): void {
   const result = sim.execute(text, selected);
   feedback.textContent = result.ok ? '' : result.error;
   if (result.ok) {
@@ -142,7 +192,7 @@ function send(text: string): void {
   }
   radar.invalidate();
   renderStrips();
-  renderRadio();
+  renderRadio(said);
   renderAlerts();
 }
 
@@ -185,13 +235,12 @@ function resetPanel(): void {
   controls.disabled = ac.tower;
   const name = document.createElement('b');
   name.textContent = ac.callsign;
-  title.replaceChildren(name, ` ${ac.spoken}, ${ac.type.id}, ${ac.tower ? 'avec la tour' : `arrivée ${ac.star}`}`);
+  title.replaceChildren(name, ` ${ac.telephony} ${ac.number}, ${ac.type.id}, ${ac.tower ? 'avec la tour' : `arrivée ${ac.star}`}`);
   headingOutput.textContent = magneticHeading(ac.heading, sim.airport.magVar);
 
   const ta = sim.airport.data.transitionAltitude;
   const levels: number[] = [];
-  for (let a = Math.min(24000, ac.type.ceiling); a > ta; a -= 1000) levels.push(a);
-  for (let a = ta; a >= LOWEST_ALTITUDE; a -= 500) levels.push(a);
+  for (let a = Math.min(HIGHEST_ALTITUDE, ac.type.ceiling); a >= LOWEST_ALTITUDE; a -= altitudeStep(a)) levels.push(a);
   altitudeSelect.replaceChildren(
     option('', onGlide(ac) ? 'plan de descente' : formatLevel(ac.clearedAltitude, ta)),
     ...levels.map((a) => option(`${a > ta ? 'F' : 'A'}${a > ta ? a / 100 : a}`, formatLevel(a, ta))),
@@ -291,14 +340,16 @@ function renderStrips(): void {
   if (current) headingOutput.textContent = magneticHeading(current.heading, magVar);
 }
 
-function renderRadio(): void {
+function renderRadio(said = false): void {
   const fresh = sim.messageCount - shownMessages;
   if (fresh <= 0) return;
   shownMessages = sim.messageCount;
   for (const m of sim.radio.slice(-fresh)) {
     const li = document.createElement('li');
     li.className = m.from;
+    li.lang = m.language;
     li.textContent = m.text;
+    if (m.from !== 'atc' || !said) speaker.say(m);
     radioList.append(li);
   }
   while (radioList.childElementCount > 60) radioList.firstElementChild!.remove();
@@ -458,10 +509,10 @@ function frame(now: number): void {
 
 airportSelect.addEventListener('change', () => {
   fillConfigs();
-  newGame();
+  void newGame();
 });
-configSelect.addEventListener('change', newGame);
-levelSelect.addEventListener('change', newGame);
+configSelect.addEventListener('change', () => void newGame());
+levelSelect.addEventListener('change', () => void newGame());
 pauseButton.addEventListener('click', () => setPaused(!paused));
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-speed]')) {
   button.addEventListener('click', () => setSpeed(Number(button.dataset.speed)));
@@ -469,10 +520,10 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-speed]'
 $('zoom-in').addEventListener('click', () => radar.zoom(1.4));
 $('zoom-out').addEventListener('click', () => radar.zoom(1 / 1.4));
 $('recenter').addEventListener('click', () => radar.recenter());
-$('help-open').addEventListener('click', () => help.showModal());
+$('help-open').addEventListener('click', () => openHelp());
 $('finish').addEventListener('click', openReport);
 report.addEventListener('close', () => {
-  if (report.returnValue === 'restart') newGame();
+  if (report.returnValue === 'restart') void newGame();
 });
 for (const input of aidInputs) {
   input.addEventListener('change', () => {
@@ -527,20 +578,146 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-airportSelect.replaceChildren(...AIRPORTS.map(({ data }) => option(data.icao, data.shortName)));
+/** Le navigateur vise le bouton « Fermer », tout en bas : on revient au début du texte. */
+function openHelp(): void {
+  help.showModal();
+  help.scrollTop = 0;
+}
+
+/* ---------- Voix ---------- */
+
+let talking = false;
+
+function setTalking(on: boolean): void {
+  talking = on;
+  speaker.hold(on);
+  talkButton.setAttribute('aria-pressed', String(on));
+  talkButton.textContent = on ? 'Parlez…' : 'Parler';
+}
+
+/** Alternat enfoncé : la fréquence se tait et le navigateur écoute. */
+function startTalking(): void {
+  if (talking || !micEnabled.checked || help.open || report.open) return;
+  feedback.textContent = '';
+  heard.textContent = '';
+  const started = microphone.start({
+    onPartial: (text) => (heard.textContent = `« ${text} »`),
+    onHeard: (candidates) => {
+      setTalking(false);
+      obey(candidates);
+    },
+    onError: (message) => {
+      setTalking(false);
+      feedback.textContent = message;
+    },
+  });
+  if (started) setTalking(true);
+}
+
+function obey(candidates: string[]): void {
+  const { airport, phraseology, landing, aircraft } = sim;
+  const context = {
+    aircraft: aircraft.filter((a) => !a.tower),
+    fixes: [...airport.fixes.keys()].map((name) => ({ name, spoken: phraseology.fixName(name).speech })),
+    landing,
+    language: microphone.language,
+  };
+  const callsigns = aircraft.map((a) => a.callsign);
+  const readings = candidates.map((text) => ({ text, result: interpretSpeech(text, context) }));
+  // La transcription la plus probable qui donne un ordre valable, sinon la première.
+  const best = readings.find(({ result }) => result.ok && parseCommand(result.command, callsigns).ok) ?? readings[0]!;
+  if (!best.result.ok) {
+    heard.textContent = `« ${best.text} »`;
+    feedback.textContent = `Pas compris : ${best.result.error}.`;
+    return;
+  }
+  send(best.result.command, true);
+  heard.textContent = `« ${best.text} » : ${best.result.command}`;
+}
+
+function applyVoiceSettings(): void {
+  speaker.pilots = pilotVoice.checked;
+  speaker.controller = controllerVoice.checked;
+  if (!speaker.pilots && !speaker.controller) speaker.clear();
+  if (sim) sim.phraseology.language = radioLanguage.value as RadioLanguage;
+  microphone.language = micLanguage.value as Language;
+  talkButton.hidden = !micEnabled.checked;
+  micLanguage.disabled = !micEnabled.checked;
+}
+
+for (const input of [pilotVoice, controllerVoice, radioLanguage, micEnabled, micLanguage]) {
+  input.addEventListener('change', () => {
+    if ((input === pilotVoice || input === controllerVoice) && (input as HTMLInputElement).checked) speaker.unlock();
+    applyVoiceSettings();
+    saveSettings();
+  });
+}
+// Un navigateur ne laisse parler une page qu'après un premier geste.
+document.addEventListener('pointerdown', () => { if (speaker.pilots || speaker.controller) speaker.unlock(); }, { once: true });
+
+talkButton.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  talkButton.setPointerCapture(e.pointerId);
+  startTalking();
+});
+for (const type of ['pointerup', 'pointercancel'] as const) talkButton.addEventListener(type, () => microphone.stop());
+talkButton.addEventListener('contextmenu', (e) => e.preventDefault());
+talkButton.addEventListener('keydown', (e) => {
+  if (e.key !== ' ' && e.key !== 'Enter') return;
+  e.preventDefault();
+  if (!e.repeat) startTalking();
+});
+talkButton.addEventListener('keyup', (e) => {
+  if (e.key === ' ' || e.key === 'Enter') microphone.stop();
+});
+// Ctrl droit (⌘ droit sur Mac) sert d'alternat ; suivi d'une autre touche, c'est un raccourci du navigateur.
+const isTalkKey = (e: KeyboardEvent): boolean => e.code === 'ControlRight' || e.code === 'MetaRight';
+document.addEventListener('keydown', (e) => {
+  if (!isTalkKey(e)) { if (talking && e.target !== talkButton) microphone.cancel(); }
+  else if (!e.repeat) startTalking();
+});
+document.addEventListener('keyup', (e) => { if (isTalkKey(e)) microphone.stop(); });
+window.addEventListener('blur', () => microphone.stop());
+
+const countries = new Map<string, HTMLOptGroupElement>();
+for (const { icao, shortName, country } of AIRPORTS) {
+  let group = countries.get(country);
+  if (!group) {
+    group = document.createElement('optgroup');
+    group.label = country;
+    countries.set(country, group);
+  }
+  group.append(option(icao, shortName));
+}
+airportSelect.replaceChildren(...countries.values());
 levelSelect.replaceChildren(...LEVELS.map((l) => option(l.id, `${l.label}, ${l.arrivalsPerHour}/h`)));
 const saved = readSettings();
-if (AIRPORTS.some((a) => a.data.icao === saved.airport)) airportSelect.value = saved.airport!;
+if (AIRPORTS.some((a) => a.icao === saved.airport)) airportSelect.value = saved.airport!;
 fillConfigs();
-if (currentAirport().data.configs.some((c) => c.id === saved.config)) configSelect.value = saved.config!;
+if (currentAirport().configs.some((c) => c.id === saved.config)) configSelect.value = saved.config!;
 if (LEVELS.some((l) => l.id === saved.level)) levelSelect.value = saved.level!;
 
-const airac = AIRPORTS[0]!.data.airac.split('-').reverse().join('/');
+pilotVoice.checked = speaker.supported && saved.pilots === true;
+controllerVoice.checked = speaker.supported && saved.controller === true;
+pilotVoice.disabled = controllerVoice.disabled = !speaker.supported;
+$('no-voice').hidden = speaker.supported;
+if (saved.radio === 'fr') radioLanguage.value = 'fr';
+micEnabled.checked = microphone.supported && saved.mic === true;
+micEnabled.disabled = !microphone.supported;
+if (saved.micLanguage === 'en') micLanguage.value = 'en';
+$('no-mic').hidden = microphone.supported;
+$('mic-privacy').hidden = !microphone.supported;
+applyVoiceSettings();
+
+const airac = AIRPORTS[0]!.airac.split('-').reverse().join('/');
 $('sources').innerHTML =
-  `Pistes, points, arrivées, ILS et altitudes minimales : <a href="https://www.sia.aviation-civile.gouv.fr">Service de l'information aéronautique</a>, AIP France du ${airac}. ` +
-  'Cours d’eau : IGN, BD CARTO. Relief et trait de côte : Terrain Tiles (Mapzen), à partir de SRTM, GMTED2010, ETOPO1 et EU-DEM (données Copernicus). ' +
+  `France : <a href="https://www.sia.aviation-civile.gouv.fr">Service de l'information aéronautique</a>, AIP du ${airac}. ` +
+  `États-Unis : <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/cifp/">FAA, CIFP</a> et Minimum Vectoring Altitudes, cycle du ${airac}. ` +
+  'Londres et Genève : pistes et balises d’<a href="https://ourairports.com/data/">OurAirports</a>, points voisins du SIA ; arrivées simplifiées et altitudes minimales calculées d’après le relief. ' +
+  'Phraséologie : manuel de la DSNA, CAP 413 britannique, FAA JO 7110.65. ' +
+  'Cours d’eau et lacs : IGN, BD CARTO ; Natural Earth. Relief et trait de côte : Terrain Tiles (Mapzen), à partir de SRTM, GMTED2010, ETOPO1 et EU-DEM (données Copernicus). ' +
   '<b>Ne pas utiliser pour la navigation réelle.</b>';
 
-newGame();
+await newGame();
 void Promise.all([document.fonts.load('700 13px "B612 Mono"'), document.fonts.load('13px "B612 Mono"'), document.fonts.load('italic 12px "B612"')]).then(() => radar.invalidate());
 requestAnimationFrame(frame);

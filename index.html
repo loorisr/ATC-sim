@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Simulateur d'approche radar</title>
-<meta name="claude:search" content="Simulateur de contrôle aérien en approche radar, en français. On guide des avions en arrivée à Nice, Toulouse ou Roissy avec des caps, des niveaux et des vitesses jusqu'à l'ILS et l'atterrissage, à la souris, au doigt ou au clavier. Écran radar sombre avec relief, altitudes minimales, alertes de conflit, strips, fréquence radio, score et bilan. Aussi appelé jeu ATC, contrôleur aérien, ATC simulator.">
+<meta name="claude:search" content="Simulateur de contrôle aérien en approche radar, en français. On guide des avions en arrivée à Nice, Toulouse, Roissy, Genève, Londres, New York, Atlanta, Los Angeles, San Francisco ou Honolulu avec des caps, des niveaux et des vitesses jusqu'à l'ILS et l'atterrissage, à la souris, au doigt, au clavier ou à la voix. Phraséologie réelle en français et en anglais, lue à voix haute. Écran radar sombre avec relief, altitudes minimales, alertes de conflit, strips, fréquence radio, score et bilan. Aussi appelé jeu ATC, contrôleur aérien, ATC simulator.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#22282a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b323c'/%3E%3Cpath d='M16 16 26 8' stroke='%237fdcf5' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23f3f2ec'/%3E%3C/svg%3E">
@@ -30,6 +30,7 @@
     <output id="score" aria-label="Score">0 posé, 0 pt</output>
     <button id="finish" type="button">Bilan</button>
     <button type="button" popovertarget="aids">Assistance</button>
+    <button type="button" popovertarget="voice">Radio</button>
     <button id="help-open" type="button">Aide</button>
   </div>
 </header>
@@ -49,6 +50,8 @@
   </section>
   <section class="radio" aria-label="Fréquence">
     <h2 id="frequency">Fréquence</h2>
+    <p id="weather"></p>
+    <p id="simplified" hidden>Pistes, balises et points réels, mais arrivées simplifiées.</p>
     <ol id="radio" aria-live="polite"></ol>
   </section>
   <form class="console" id="console" autocomplete="off">
@@ -69,12 +72,14 @@
     </fieldset>
     <div class="line">
       <input id="command" type="text" aria-label="Commande" placeholder="AFR1234 C180 D4000 ILS" spellcheck="false" autocapitalize="characters" enterkeyhint="send">
+      <button id="talk" type="button" aria-pressed="false" title="Maintenez pour parler, ou gardez Ctrl droit enfoncé" hidden>Parler</button>
       <button class="send" type="submit">Transmettre</button>
     </div>
+    <p id="heard" aria-live="polite"></p>
     <p id="feedback" role="alert"></p>
   </form>
 </main>
-<div id="aids" popover>
+<div id="aids" class="options" popover>
   <h2>Assistance</h2>
   <label><input type="checkbox" data-aid="alerts"> Annoncer les fautes en clair</label>
   <label><input type="checkbox" data-aid="prediction"> Prévoir les conflits deux minutes avant</label>
@@ -82,6 +87,20 @@
   <label><input type="checkbox" data-aid="minimums"> Montrer les altitudes minimales</label>
   <label><input type="checkbox" data-aid="autoTransfer"> Transférer à la tour automatiquement</label>
   <p>Chaque niveau de trafic a ses réglages de départ. Les changer ne modifie pas le calcul du score.</p>
+</div>
+<div id="voice" class="options" popover>
+  <h2>Radio</h2>
+  <label class="choice">Langue <select id="radio-language"><option value="real">celle de l'équipage</option><option value="fr">tout en français</option></select></label>
+  <h3>Écouter</h3>
+  <label><input type="checkbox" id="voice-pilots"> Entendre les pilotes</label>
+  <label><input type="checkbox" id="voice-controller"> Entendre aussi vos ordres</label>
+  <p id="no-voice" hidden>Ce navigateur n'a pas de synthèse vocale.</p>
+  <h3>Parler</h3>
+  <label><input type="checkbox" id="mic"> Donner les ordres au micro</label>
+  <label class="choice">Vous parlez <select id="mic-language"><option value="fr">français</option><option value="en">anglais</option></select></label>
+  <p>Maintenez le bouton Parler, ou Ctrl droit (⌘ droit sur Mac), et relâchez à la fin de la phrase.</p>
+  <p id="mic-privacy">C'est votre navigateur qui transcrit votre voix. Chrome, Edge et Safari peuvent l'envoyer à leurs serveurs pour cela ; ce site n'en reçoit et n'en garde rien.</p>
+  <p id="no-mic" hidden>Ce navigateur ne sait pas transcrire la voix. Essayez Chrome, Edge ou Safari.</p>
 </div>
 <dialog id="report" aria-labelledby="report-title">
   <h2 id="report-title">Bilan</h2>
@@ -99,7 +118,7 @@
   <h3>Poser un avion</h3>
   <ol class="steps">
     <li>Amenez-le à côté de l'axe de piste, à une quinzaine de milles du seuil.</li>
-    <li>Faites-le descendre assez tôt : 3000 pieds à 9 milles du seuil, 4000 pieds à 12 milles. Il doit rejoindre l'ILS par en dessous.</li>
+    <li>Faites-le descendre assez tôt : 3000 pieds à 9 milles du seuil, 4000 pieds à 12 milles. Il doit rejoindre l'ILS par en dessous. À Genève, le terrain est à 1400 pieds et le Jura tout proche : comptez 7000 pieds à 17 milles.</li>
     <li>Donnez un cap qui coupe l'axe à 30° au plus, puis autorisez l'approche : <code>C070 ILS</code> à Nice.</li>
     <li>Quand il s'annonce établi, transférez-le à la tour avec <code>TWR</code>, avant 2 milles.</li>
   </ol>
@@ -110,7 +129,7 @@
       <tr><td><code>C180</code></td><td>Cap 180, par le plus court</td></tr>
       <tr><td><code>CG180</code> <code>CD180</code></td><td>Cap 180, par la gauche ou par la droite</td></tr>
       <tr><td><code>D4000</code> <code>M9000</code></td><td>Descendre, monter à cette altitude</td></tr>
-      <tr><td><code>F80</code></td><td>Rejoindre le niveau 80</td></tr>
+      <tr><td><code>F80</code></td><td>Rejoindre le niveau 80. Aux États-Unis, les niveaux commencent à 18 000 pieds</td></tr>
       <tr><td><code>V210</code> <code>VL</code></td><td>Vitesse 210 nœuds, vitesse libre</td></tr>
       <tr><td><code>DCT MUS</code></td><td>Direct vers un point</td></tr>
       <tr><td><code>ATT MUS</code></td><td>Attente sur un point</td></tr>
@@ -119,8 +138,11 @@
       <tr><td><code>TWR</code></td><td>Transférer à la tour un avion établi</td></tr>
     </tbody>
   </table>
+  <h3>Entendre et parler</h3>
+  <p>Le bouton Radio active la voix des pilotes et le micro. Parlez comme un contrôleur, en français ou en anglais : « Air France douze trente-quatre, tournez à gauche cap deux cent dix, descendez quatre mille pieds, autorisé approche ILS piste zéro quatre gauche ». L'indicatif est inutile si l'avion est déjà choisi. Écoutez le collationnement : c'est lui qui montre si vous avez été bien compris.</p>
+  <p>En France et à Genève, les équipages francophones parlent français, les autres anglais. Ailleurs, tout se passe en anglais. Un réglage met toute la fréquence en français.</p>
   <h3>Garder les avions en sécurité</h3>
-  <p>Deux avions doivent rester à 3 milles ou 1000 pieds l'un de l'autre. Sur une même finale, à moins de 10 milles du seuil, 2,5 milles suffisent. Les deux axes de Roissy sont indépendants une fois les avions établis ; ceux de Toulouse sont trop proches pour cela.</p>
+  <p>Deux avions doivent rester à 3 milles ou 1000 pieds l'un de l'autre. Sur une même finale, à moins de 10 milles du seuil, 2,5 milles suffisent. À Roissy, Londres, Atlanta et Los Angeles, les axes parallèles sont indépendants une fois les avions établis. À Toulouse et San Francisco, ils sont trop proches pour cela ; à New York, cela dépend du sens d'atterrissage.</p>
   <p>Les pointillés délimitent les altitudes minimales, en centaines de pieds. Quand un avion est choisi, les zones trop hautes pour son niveau autorisé sont teintées.</p>
   <h3>Lire l'étiquette</h3>
   <p>Sous l'indicatif : niveau actuel, niveau autorisé et vitesse sol en dizaines de nœuds. <b class="given">En cyan</b>, tout ce que vous avez autorisé. L'image radar se rafraîchit toutes les quatre secondes.</p>

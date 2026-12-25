@@ -4,6 +4,7 @@ import { finalIas, type Aircraft } from '../src/core/aircraft.ts';
 import { glideAltitude, ilsPoint, ilsPosition, independent, type Ils } from '../src/core/ils.ts';
 import { AIRCRAFT_TYPES, type AircraftType } from '../src/core/performance.ts';
 import { LEVELS, Simulation } from '../src/core/simulation.ts';
+import { altitudeStep } from '../src/core/commands.ts';
 import { AIRPORTS } from '../src/data/index.ts';
 import { airportOf } from './helpers.ts';
 
@@ -11,7 +12,7 @@ const QUIET = { ...LEVELS[0]!, initial: 1, arrivalsPerHour: 0.001 };
 
 /** Place un seul avion en interception du 26L à Roissy, puis l'autorise à l'approche. */
 function onIntercept(over: { along: number; cross: number; angle: number; altitude: number; ias?: number; type?: AircraftType; command?: string; autoTransfer?: boolean }) {
-  const sim = new Simulation({ airport: airportOf('LFPG'), configId: 'west', level: QUIET, seed: 5 });
+  const sim = new Simulation({ airport: airportOf('LFPG'), configId: 'west', level: QUIET, seed: 5, radioLanguage: 'fr' });
   sim.aids.autoTransfer = over.autoTransfer ?? true;
   const ils = sim.airport.ils.get('26L')!;
   const ac = sim.aircraft[0]!;
@@ -84,13 +85,13 @@ describe('ILS', () => {
     const { sim, ac } = onIntercept({ along: 16, cross: 3, angle: 45, altitude: 4000 });
     settle(sim, ac);
     expect(ac.nav.mode).toBe('heading');
-    expect(lastRadio(sim)).toContain("traversé l'axe 26L");
+    expect(lastRadio(sim)).toContain("traversé l'axe piste 26 gauche");
   });
 
   test.each([
-    ['trop haut', { along: 9, cross: 1.5, angle: 30, altitude: 6000 }, 'trop hauts'],
-    ['trop rapide', { along: 5.5, cross: 0.7, angle: 30, altitude: 2000, ias: 250 }, 'trop rapides'],
-    ['jamais transféré', { along: 14, cross: 2, angle: 30, altitude: 3000, autoTransfer: false }, "pas d'autorisation"],
+    ['trop haut', { along: 9, cross: 1.5, angle: 30, altitude: 6000 }, 'trop haut'],
+    ['trop rapide', { along: 5.5, cross: 0.7, angle: 30, altitude: 2000, ias: 250 }, 'trop rapide'],
+    ['jamais transféré', { along: 14, cross: 2, angle: 30, altitude: 3000, autoTransfer: false }, "sans autorisation"],
   ])('remise de gaz : %s', (_, over, reason) => {
     const { sim, ac, ils } = onIntercept(over);
     settle(sim, ac);
@@ -117,7 +118,7 @@ describe('ILS', () => {
 
   test('piste occupée : le suivant remet les gaz', () => {
     const { sim, ac, ils } = onIntercept({ along: 12, cross: 0, angle: 0, altitude: 3000 });
-    const second: Aircraft = { ...ac, callsign: 'EZY99', spoken: 'Easy 99', pos: ilsPoint(ils, 13.4), nav: { ...ac.nav }, route: [] };
+    const second: Aircraft = { ...ac, callsign: 'EZY99', pos: ilsPoint(ils, 13.4), nav: { ...ac.nav }, route: [] };
     sim.aircraft.push(second);
     // Le second avion n'est pas né dans le secteur : on lui prête le suivi du premier.
     const flights = (sim as unknown as { flights: Map<string, object> }).flights;
@@ -132,7 +133,7 @@ describe('ILS', () => {
 describe('ordres pendant l’approche', () => {
   test('un avion établi écoute encore, un avion transféré non', () => {
     const { sim, ac } = onIntercept({ along: 14, cross: 2, angle: 30, altitude: 3000, autoTransfer: false });
-    expect(sim.execute(`${ac.callsign} TWR`)).toMatchObject({ ok: false, error: expect.stringContaining('pas encore établis') });
+    expect(sim.execute(`${ac.callsign} TWR`)).toMatchObject({ ok: false, error: expect.stringContaining('pas établis') });
     sim.advance(90);
     expect(ac.nav.mode).toBe('localizer');
     expect(sim.execute(`${ac.callsign} V160 TWR`).ok).toBe(true);
@@ -170,18 +171,28 @@ function vector(sim: Simulation, ac: Aircraft): void {
   const { cross, along } = ilsPosition(ils, ac.pos);
   const side = cross >= 0 ? 1 : -1;
   const toMagnetic = (h: number): string => String(norm360(Math.round((h - sim.airport.magVar) / 5) * 5) || 360).padStart(3, '0');
-  // Trop haut pour la descente (300 ft par mille) : on rallonge en éloignement.
-  const high = ac.altitude > 4000 + 300 * Math.max(0, distance(ac.pos, ilsPoint(ils, 17, side * 3.5)) + 3);
-  const target = ilsPoint(ils, high ? 26 : 17, side * 3.5);
   // Le plus bas niveau qui dégage le relief d'ici au point visé.
   const lowest = (to: Point): number => {
     let m = 3000;
     const d = distance(ac.pos, to);
-    for (let s = 0; s <= d + 3; s += 0.5) m = Math.max(m, sim.airport.minimums.at({ x: ac.pos.x + ((to.x - ac.pos.x) * s) / d, y: ac.pos.y + ((to.y - ac.pos.y) * s) / d }));
+    // Un couloir d'un mille et demi de part et d'autre : l'avion ne vire pas sur place.
+    const [dx, dy] = [(to.x - ac.pos.x) / d, (to.y - ac.pos.y) / d];
+    for (let s = 0; s <= d + 3; s += 0.5) {
+      for (const w of [-1.5, 0, 1.5]) m = Math.max(m, sim.airport.minimums.at({ x: ac.pos.x + dx * s - dy * w, y: ac.pos.y + dy * s + dx * w }));
+    }
     return m;
   };
-  if (Math.abs(cross) < 4.5 && along > 12 && along < 24 && ac.altitude < 6000) {
-    sim.execute(`${ac.callsign} C${toMagnetic(ils.course - side * 30)} A${Math.max(3000, Math.min(4000, lowest(ilsPoint(ils, along - 5))))} ILS ${ils.runway}`);
+  // Rejoindre l'axe à 12 NM, ou plus loin si le relief oblige à arriver plus haut que le plan de descente.
+  const clear = (d: number): boolean => [d - 5, d - 3, d].every((x) => sim.airport.minimums.at(ilsPoint(ils, x)) <= glideAltitude(ils, d - 5));
+  const join = [17, 19, 21, 23].find(clear) ?? 25;
+  const top = Math.ceil(glideAltitude(ils, join - 5) / 1000) * 1000;
+  // Trop haut pour la descente (300 ft par mille) : on rallonge en éloignement.
+  const high = ac.altitude > top + 300 * Math.max(0, distance(ac.pos, ilsPoint(ils, join, side * 3.5)) + 3);
+  const target = ilsPoint(ils, high ? join + 9 : join, side * 3.5);
+  if (Math.abs(cross) < 4.5 && along > join - 5 && along < join + 7 && ac.altitude < top + 2000) {
+    const low = lowest(ilsPoint(ils, along - 5));
+    const altitude = Math.max(3000, Math.min(top, Math.ceil(low / altitudeStep(low)) * altitudeStep(low)));
+    sim.execute(`${ac.callsign} C${toMagnetic(ils.course - side * 30)} A${altitude} ILS ${ils.runway}`);
     return;
   }
   const level = Math.ceil(lowest(target) / 1000) * 1000;
@@ -190,7 +201,7 @@ function vector(sim: Simulation, ac: Aircraft): void {
 }
 
 describe('chaque arrivée publiée peut être menée jusqu’à la piste', () => {
-  const cases = AIRPORTS.flatMap(({ data }) => data.configs.map((c) => [data.icao, c.id] as const));
+  const cases = AIRPORTS.flatMap((data) => data.configs.map((c) => [data.icao, c.id] as const));
   test.each(cases)('%s face %s', (icao, configId) => {
     const airport = airportOf(icao);
     const seen = new Set<string>();

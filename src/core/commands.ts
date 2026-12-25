@@ -1,7 +1,8 @@
-import { angleDiff, formatHeading, norm360 } from './geo.ts';
+import { angleDiff, distance, norm360 } from './geo.ts';
 import { minimumIas, type Aircraft, type RouteLeg } from './aircraft.ts';
 import { ilsPosition, type Turn } from './ils.ts';
 import type { Airport } from './airport.ts';
+import type { Exchange, Phrase, Radio } from './phraseology.ts';
 
 export type Instruction =
   | { kind: 'heading'; heading: number; turn: Turn | null }
@@ -17,7 +18,9 @@ export type Instruction =
 export type Parsed = { ok: true; callsign: string | null; instructions: Instruction[] } | { ok: false; error: string };
 
 export const LOWEST_ALTITUDE = 1500;
-const HIGHEST_ALTITUDE = 24000;
+export const HIGHEST_ALTITUDE = 24000;
+/** Pas des altitudes assignées : 500 ft jusqu'à 5000 ft, 1000 ft au-dessus. */
+export const altitudeStep = (altitude: number): number => (altitude > 5000 ? 1000 : 500);
 
 /**
  * Syntaxe : `[indicatif] instruction…`
@@ -57,7 +60,7 @@ export function parseCommand(text: string, callsigns: readonly string[]): Parsed
   return { ok: true, callsign, instructions };
 }
 
-const isInstruction = (t: string): boolean => /^(C[GD]?\d{1,3}|[DMA]\d{2,5}|FL?\d{2,3}|V\d{2,3}|VL|DCT|ATT|R|ILS(\d{2}[LCR]?)?|TWR)$/.test(t);
+export const isInstruction = (t: string): boolean => /^(C[GD]?\d{1,3}|[DMA]\d{2,5}|FL?\d{2,3}|V\d{2,3}|VL|DCT|ATT|R|ILS(\d{2}[LCR]?)?|TWR)$/.test(t);
 
 const has = (list: Instruction[], last: Instruction, kind: Instruction['kind']): boolean => [...list, last].some((i) => i.kind === kind);
 
@@ -79,8 +82,8 @@ function parseInstruction(token: string, rest: string[]): Instruction | string {
     if (altitude < LOWEST_ALTITUDE || altitude > HIGHEST_ALTITUDE) {
       return `Altitude ${altitude} ft hors limites : de ${LOWEST_ALTITUDE} à ${HIGHEST_ALTITUDE} ft.`;
     }
-    if (altitude % (altitude > 5000 ? 1000 : 500) !== 0) {
-      return `Altitude ${altitude} ft : par pas de 500 ft jusqu'à 5000 ft, puis par niveaux entiers (F60, F70…).`;
+    if (altitude % altitudeStep(altitude) !== 0) {
+      return `Altitude ${altitude} ft : par pas de 500 ft jusqu'à 5000 ft, de 1000 ft au-dessus.`;
     }
     return { kind: 'altitude', altitude, sense: m[1] === 'D' ? 'descend' : m[1] === 'M' ? 'climb' : null };
   }
@@ -100,67 +103,71 @@ function parseInstruction(token: string, rest: string[]): Instruction | string {
 }
 
 export type Outcome =
-  | { ok: true; order: string; readback: string }
+  | { ok: true; order: Phrase; readback: Phrase }
   /** `error` : la demande n'a pas de sens ; `refusal` : le pilote répond qu'il ne peut pas. */
   | { ok: false; error: string }
-  | { ok: false; order: string; refusal: string };
+  | { ok: false; order: Phrase; refusal: Phrase };
+
+export interface Context {
+  airport: Airport;
+  landing: readonly string[];
+  radio: Radio;
+}
 
 /** Applique toutes les instructions, ou aucune si l'une d'elles est refusée. */
-export function applyInstructions(ac: Aircraft, instructions: Instruction[], airport: Airport, landing: readonly string[]): Outcome {
+export function applyInstructions(ac: Aircraft, instructions: Instruction[], { airport, landing, radio }: Context): Outcome {
   if (instructions.length === 0) return { ok: false, error: `Quelle instruction pour ${ac.callsign} ?` };
-  const orders: string[] = [];
-  const readbacks: string[] = [];
+  const orders: Phrase[] = [];
+  const readbacks: Phrase[] = [];
   const actions: (() => void)[] = [];
-  const refusals: string[] = [];
+  const refusals: Phrase[] = [];
+  const say = ({ order, readback }: Exchange): void => {
+    orders.push(order);
+    readbacks.push(readback);
+  };
 
   // Sur l'axe, tout ce qui écarte l'avion de l'ILS annule l'approche.
   const kinds = new Set(instructions.map((i) => i.kind));
   const lateral = instructions.some((i) => family(i) === 'lateral');
   const breaksOff = ac.nav.mode === 'localizer' && !kinds.has('approach') && (lateral || (kinds.has('altitude') && ac.nav.glide));
   if (breaksOff) {
-    orders.push("annulez l'approche");
-    readbacks.push('approche annulée');
+    say(radio.cancelApproach(ac));
     actions.push(() => (ac.nav = { mode: 'heading', heading: ac.heading, turn: null }));
   }
+  const altitude = instructions.find((i) => i.kind === 'altitude')?.altitude ?? ac.clearedAltitude;
+  const sense = Math.abs(altitude - ac.altitude) < 50 ? 'maintain' : altitude > ac.altitude ? 'climb' : 'descend';
 
   for (const i of instructions) {
     switch (i.kind) {
       case 'heading': {
         const heading = norm360(i.heading + airport.magVar);
-        const side = i.turn ?? (angleDiff(ac.heading, heading) < 0 ? 'left' : 'right');
-        const word = side === 'left' ? 'gauche' : 'droite';
-        orders.push(`tournez à ${word} cap ${formatHeading(i.heading)}`);
-        readbacks.push(`à ${word} cap ${formatHeading(i.heading)}`);
+        const diff = angleDiff(ac.heading, heading);
+        const shortest = diff < 0 ? 'left' : 'right';
+        const straight = !i.turn && Math.abs(diff) < 2;
+        say(radio.turn(ac, i.heading, straight ? null : (i.turn ?? shortest), {
+          purpose: ac.nav.mode === 'route' && !kinds.has('approach'),
+          longWay: i.turn !== null && i.turn !== shortest && Math.abs(diff) < 170,
+        }));
         actions.push(() => (ac.nav = { mode: 'heading', heading, turn: i.turn }));
         break;
       }
       case 'altitude': {
-        const climbs = i.altitude > ac.altitude;
-        const label = formatLevel(i.altitude, airport.data.transitionAltitude);
-        const same = Math.abs(i.altitude - ac.altitude) < 50;
-        orders.push(same ? `maintenez ${label}` : `${climbs ? 'montez' : 'descendez'} ${label}`);
-        readbacks.push(same ? `maintenons ${label}` : `${climbs ? 'montons' : 'descendons'} ${label}`);
-        if (!same && i.sense && (i.sense === 'climb') !== climbs) {
-          refusals.push(`confirmez ${label} ? Nous sommes au ${formatLevel(ac.altitude, airport.data.transitionAltitude)}`);
-        } else if (i.altitude > ac.type.ceiling) {
-          refusals.push(`impossible, plafond ${formatLevel(ac.type.ceiling, airport.data.transitionAltitude)}`);
-        }
-        actions.push(() => (ac.clearedAltitude = i.altitude));
+        const withPressure = !ac.pressureGiven && i.altitude <= airport.data.transitionAltitude;
+        if (!kinds.has('approach') || !radio.approachIncludesAltitude(ac)) say(radio.altitude(ac, i.altitude, sense, withPressure));
+        if (sense !== 'maintain' && i.sense && i.sense !== sense) refusals.push(radio.confirmLevel(ac, i.altitude, ac.altitude));
+        else if (i.altitude > ac.type.ceiling) refusals.push(radio.unableLevel(ac, ac.type.ceiling));
+        actions.push(() => {
+          ac.clearedAltitude = i.altitude;
+          ac.pressureGiven ||= withPressure;
+        });
         break;
       }
       case 'speed': {
-        if (i.ias === null) {
-          orders.push('vitesse libre');
-          readbacks.push('vitesse libre');
-        } else {
-          const verb = i.ias < ac.ias - 2 ? 'réduisez' : i.ias > ac.ias + 2 ? 'augmentez' : 'maintenez';
-          orders.push(`${verb} vitesse ${i.ias} nœuds`);
-          readbacks.push(`vitesse ${i.ias} nœuds`);
-          const min = minimumIas(ac);
-          const max = ac.type.descentIas + 20;
-          if (i.ias < min) refusals.push(`impossible, vitesse minimale ${min} nœuds`);
-          else if (i.ias > max) refusals.push(`impossible, vitesse maximale ${max} nœuds`);
-        }
+        say(radio.speed(ac, i.ias, i.ias === null || Math.abs(i.ias - ac.ias) <= 2 ? 'maintain' : i.ias < ac.ias ? 'reduce' : 'increase'));
+        const min = minimumIas(ac);
+        const max = ac.type.descentIas + 20;
+        if (i.ias !== null && i.ias < min) refusals.push(radio.unableSpeed(ac, min, 'min'));
+        else if (i.ias !== null && i.ias > max) refusals.push(radio.unableSpeed(ac, max, 'max'));
         actions.push(() => (ac.clearedIas = i.ias));
         break;
       }
@@ -169,8 +176,7 @@ export function applyInstructions(ac: Aircraft, instructions: Instruction[], air
         const fix = airport.fixes.get(i.fix);
         if (!fix) return { ok: false, error: `Point « ${i.fix} » inconnu à ${airport.data.shortName}.` };
         if (i.kind === 'direct') {
-          orders.push(`direct ${fix.name}`);
-          readbacks.push(`direct ${fix.name}`);
+          say(radio.direct(ac, fix.name, ac.nav.mode !== 'route'));
           actions.push(() => {
             // Si le point est sur l'arrivée, on garde la suite de la route.
             const index = ac.route.findIndex((l) => l.fix === fix.name);
@@ -179,8 +185,7 @@ export function applyInstructions(ac: Aircraft, instructions: Instruction[], air
             ac.nav = { mode: 'route' };
           });
         } else {
-          orders.push(`attente sur ${fix.name}`);
-          readbacks.push(`attente sur ${fix.name}`);
+          say(radio.hold(ac, fix.name));
           actions.push(() => {
             ac.nav = { mode: 'hold', fix: fix.name, pos: fix.pos, inbound: ac.heading, phase: 'entry', timer: 0 };
             ac.armed = null;
@@ -189,9 +194,8 @@ export function applyInstructions(ac: Aircraft, instructions: Instruction[], air
         break;
       }
       case 'resume': {
-        orders.push(`reprenez l'arrivée ${ac.star}`);
-        readbacks.push(`reprenons l'arrivée ${ac.star}`);
-        if (ac.route.length === 0) refusals.push("nous avons terminé l'arrivée, donnez-nous un cap ou un point");
+        say(radio.resume(ac, ac.star, ac.starEnd));
+        if (ac.route.length === 0) refusals.push(radio.unable(ac, 'routeEnded'));
         actions.push(() => (ac.nav = { mode: 'route' }));
         break;
       }
@@ -200,10 +204,11 @@ export function applyInstructions(ac: Aircraft, instructions: Instruction[], air
         if (candidates.length === 0) return { ok: false, error: `Piste ${i.runway} : pas en service, on se pose en ${landing.join(' et ')}.` };
         const offset = (ils: (typeof candidates)[number]): number => Math.abs(ilsPosition(ils, ac.pos).cross);
         const ils = candidates.reduce((a, b) => (offset(b) < offset(a) ? b : a));
-        orders.push(`autorisé approche ILS ${ils.runway}, rappelez établi`);
-        readbacks.push(`autorisés approche ILS ${ils.runway}, rappellerons établis`);
-        if (ac.nav.mode === 'hold' && !lateral) refusals.push('nous sommes en attente, donnez-nous un cap pour intercepter');
-        else if (ac.nav.mode === 'missed' && !lateral) refusals.push('nous sommes en remise de gaz, donnez-nous un cap');
+        const position = radio.position(ac, Math.round(distance(ac.pos, ils.threshold)));
+        if (position) orders.unshift(position);
+        say(radio.approach(ac, ils.runway, altitude, sense));
+        if (ac.nav.mode === 'hold' && !lateral) refusals.push(radio.unable(ac, 'holding'));
+        else if (ac.nav.mode === 'missed' && !lateral) refusals.push(radio.unable(ac, 'missed'));
         actions.push(() => {
           if (ac.nav.mode === 'localizer') {
             if (ac.nav.ils.runway === ils.runway) return;
@@ -214,25 +219,17 @@ export function applyInstructions(ac: Aircraft, instructions: Instruction[], air
         break;
       }
       case 'transfer': {
-        orders.push('contactez la tour, au revoir');
-        readbacks.push('avec la tour, au revoir');
-        if (ac.nav.mode !== 'localizer' || breaksOff) refusals.push("nous ne sommes pas encore établis sur l'ILS");
+        say(radio.transfer(ac));
+        if (ac.nav.mode !== 'localizer' || breaksOff) refusals.push(radio.unable(ac, 'notEstablished'));
         actions.push(() => (ac.tower = true));
         break;
       }
     }
   }
 
-  const order = `${ac.spoken}, ${orders.join(', ')}.`;
-  if (refusals.length > 0) return { ok: false, order, refusal: `${capitalize(refusals.join(', '))}, ${ac.spoken}.` };
+  const order = radio.order(ac, orders, !ac.greeted);
+  ac.greeted = true;
+  if (refusals.length > 0) return { ok: false, order, refusal: radio.readback(ac, refusals) };
   for (const act of actions) act();
-  return { ok: true, order, readback: `${capitalize(readbacks.join(', '))}, ${ac.spoken}.` };
-}
-
-const capitalize = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
-
-/** « niveau 80 » au-dessus de l'altitude de transition, « 4000 pieds » en dessous. */
-export function formatLevel(altitude: number, transitionAltitude: number): string {
-  if (altitude > transitionAltitude) return `niveau ${Math.round(altitude / 100)}`;
-  return `${Math.round(altitude / 100) * 100} pieds`;
+  return { ok: true, order, readback: radio.readback(ac, readbacks) };
 }

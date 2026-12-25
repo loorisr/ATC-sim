@@ -1,0 +1,1327 @@
+{
+ "icao": "KLAX",
+ "name": "Los Angeles International",
+ "shortName": "Los Angeles",
+ "country": "États-Unis",
+ "phraseology": "faa",
+ "facility": {
+  "en": "SoCal Approach",
+  "frequency": "124.3"
+ },
+ "tower": {
+  "en": "Los Angeles Tower",
+  "frequency": "119.8"
+ },
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 33.942497,
+  "lon": -118.40805
+ },
+ "magVar": 12,
+ "transitionAltitude": 18000,
+ "range": {
+  "handover": 50,
+  "exit": 75
+ },
+ "runways": [
+  [
+   {
+    "id": "06L",
+    "lat": 33.949111,
+    "lon": -118.431161,
+    "elevation": 113
+   },
+   {
+    "id": "24R",
+    "lat": 33.952103,
+    "lon": -118.40195,
+    "elevation": 119
+   }
+  ],
+  [
+   {
+    "id": "06R",
+    "lat": 33.946817,
+    "lon": -118.43467,
+    "elevation": 110,
+    "landing": {
+     "lat": 33.946997,
+     "lon": -118.432908
+    }
+   },
+   {
+    "id": "24L",
+    "lat": 33.950463,
+    "lon": -118.39904,
+    "elevation": 113,
+    "landing": {
+     "lat": 33.950194,
+     "lon": -118.401669
+    }
+   }
+  ],
+  [
+   {
+    "id": "07L",
+    "lat": 33.935552,
+    "lon": -118.422072,
+    "elevation": 121,
+    "landing": {
+     "lat": 33.935831,
+     "lon": -118.419342
+    }
+   },
+   {
+    "id": "25R",
+    "lat": 33.939879,
+    "lon": -118.379768,
+    "elevation": 97,
+    "landing": {
+     "lat": 33.939558,
+     "lon": -118.382908
+    }
+   }
+  ],
+  [
+   {
+    "id": "07R",
+    "lat": 33.93365,
+    "lon": -118.419019,
+    "elevation": 122
+   },
+   {
+    "id": "25L",
+    "lat": 33.937364,
+    "lon": -118.382714,
+    "elevation": 98
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "KBUR",
+   "line": [
+    34.197911,
+    -118.369142,
+    34.19765,
+    -118.349961
+   ]
+  },
+  {
+   "airport": "KBUR",
+   "line": [
+    34.212342,
+    -118.36046,
+    34.193906,
+    -118.35537
+   ]
+  },
+  {
+   "airport": "KLGB",
+   "line": [
+    33.822759,
+    -118.163537,
+    33.822701,
+    -118.143132
+   ]
+  },
+  {
+   "airport": "KLGB",
+   "line": [
+    33.813897,
+    -118.161303,
+    33.813906,
+    -118.148403
+   ]
+  },
+  {
+   "airport": "KLGB",
+   "line": [
+    33.826206,
+    -118.161537,
+    33.806864,
+    -118.138142
+   ]
+  },
+  {
+   "airport": "KSNA",
+   "line": [
+    33.667808,
+    -117.873833,
+    33.68165,
+    -117.865064
+   ]
+  },
+  {
+   "airport": "KSNA",
+   "line": [
+    33.674,
+    -117.868053,
+    33.681008,
+    -117.863611
+   ]
+  },
+  {
+   "airport": "KONT",
+   "line": [
+    34.05688,
+    -117.622832,
+    34.056897,
+    -117.582558
+   ]
+  },
+  {
+   "airport": "KONT",
+   "line": [
+    34.054961,
+    -117.616228,
+    34.054972,
+    -117.582556
+   ]
+  },
+  {
+   "airport": "KVNY",
+   "line": [
+    34.21899,
+    -118.490004,
+    34.208006,
+    -118.488964
+   ]
+  },
+  {
+   "airport": "KVNY",
+   "line": [
+    34.218905,
+    -118.491239,
+    34.196994,
+    -118.489169
+   ]
+  }
+ ],
+ "fixes": {
+  "HAKMN": {
+   "lat": 35.507864,
+   "lon": -115.079733,
+   "kind": "fix"
+  },
+  "SHTNR": {
+   "lat": 35.124686,
+   "lon": -115.577839,
+   "kind": "fix"
+  },
+  "SMASH": {
+   "lat": 34.774319,
+   "lon": -116.023872,
+   "kind": "fix"
+  },
+  "SALYY": {
+   "lat": 34.416858,
+   "lon": -116.477039,
+   "kind": "fix"
+  },
+  "GLESN": {
+   "lat": 34.334733,
+   "lon": -116.676381,
+   "kind": "fix"
+  },
+  "ANJLL": {
+   "lat": 34.211203,
+   "lon": -116.982778,
+   "kind": "fix"
+  },
+  "CAANN": {
+   "lat": 34.165803,
+   "lon": -117.150572,
+   "kind": "fix"
+  },
+  "BOYEL": {
+   "lat": 34.1053,
+   "lon": -117.370244,
+   "kind": "fix"
+  },
+  "CRCUS": {
+   "lat": 34.073203,
+   "lon": -117.498439,
+   "kind": "fix"
+  },
+  "FNNDA": {
+   "lat": 34.754156,
+   "lon": -114.755136,
+   "kind": "fix"
+  },
+  "MDLER": {
+   "lat": 34.163833,
+   "lon": -115.689456,
+   "kind": "fix"
+  },
+  "MNROE": {
+   "lat": 34.134769,
+   "lon": -115.989656,
+   "kind": "fix"
+  },
+  "HLYWD": {
+   "lat": 34.104236,
+   "lon": -116.298786,
+   "kind": "fix"
+  },
+  "BRUEN": {
+   "lat": 34.073153,
+   "lon": -116.588392,
+   "kind": "fix"
+  },
+  "AVATR": {
+   "lat": 34.045189,
+   "lon": -116.887986,
+   "kind": "fix"
+  },
+  "DAAAY": {
+   "lat": 34.026664,
+   "lon": -117.031017,
+   "kind": "fix"
+  },
+  "WADUP": {
+   "lat": 34.003139,
+   "lon": -117.229119,
+   "kind": "fix"
+  },
+  "NEILE": {
+   "lat": 33.993619,
+   "lon": -117.308486,
+   "kind": "fix"
+  },
+  "SEAVU": {
+   "lat": 33.972414,
+   "lon": -117.488486,
+   "kind": "fix"
+  },
+  "AMMOR": {
+   "lat": 32.804461,
+   "lon": -115.9414,
+   "kind": "fix"
+  },
+  "RNCHO": {
+   "lat": 33.047294,
+   "lon": -116.427914,
+   "kind": "fix"
+  },
+  "SNSTT": {
+   "lat": 33.202281,
+   "lon": -116.644206,
+   "kind": "fix"
+  },
+  "SOLAY": {
+   "lat": 33.520906,
+   "lon": -116.780167,
+   "kind": "fix"
+  },
+  "LAHVA": {
+   "lat": 33.708083,
+   "lon": -116.921522,
+   "kind": "fix"
+  },
+  "LAAMP": {
+   "lat": 33.802994,
+   "lon": -117.124056,
+   "kind": "fix"
+  },
+  "SNDDR": {
+   "lat": 33.899386,
+   "lon": -117.331811,
+   "kind": "fix"
+  },
+  "BURGL": {
+   "lat": 35.666022,
+   "lon": -120.107739,
+   "kind": "fix"
+  },
+  "DOUIT": {
+   "lat": 35.288858,
+   "lon": -119.824239,
+   "kind": "fix"
+  },
+  "CROWY": {
+   "lat": 34.915097,
+   "lon": -119.476178,
+   "kind": "fix"
+  },
+  "MUPTT": {
+   "lat": 34.749897,
+   "lon": -119.328397,
+   "kind": "fix"
+  },
+  "MDOTS": {
+   "lat": 34.651739,
+   "lon": -119.242597,
+   "kind": "fix"
+  },
+  "GRIPR": {
+   "lat": 34.564047,
+   "lon": -119.166981,
+   "kind": "fix"
+  },
+  "BIKNG": {
+   "lat": 34.442658,
+   "lon": -119.059553,
+   "kind": "fix"
+  },
+  "RUNNN": {
+   "lat": 34.342956,
+   "lon": -118.973192,
+   "kind": "fix"
+  },
+  "IRNMN": {
+   "lat": 34.255711,
+   "lon": -118.894047,
+   "kind": "fix"
+  },
+  "SYMON": {
+   "lat": 34.165081,
+   "lon": -118.810819,
+   "kind": "fix"
+  },
+  "BAYST": {
+   "lat": 34.029647,
+   "lon": -118.663667,
+   "kind": "fix"
+  },
+  "JUUSE": {
+   "lat": 34.019319,
+   "lon": -118.554078,
+   "kind": "fix"
+  },
+  "CLIFY": {
+   "lat": 34.010178,
+   "lon": -118.457106,
+   "kind": "fix"
+  },
+  "DAHJR": {
+   "lat": 34.027175,
+   "lon": -118.358394,
+   "kind": "fix"
+  },
+  "GADDO": {
+   "lat": 34.033261,
+   "lon": -118.298681,
+   "kind": "fix"
+  },
+  "CERNL": {
+   "lat": 33.278383,
+   "lon": -122.427131,
+   "kind": "fix"
+  },
+  "GAASR": {
+   "lat": 34.126378,
+   "lon": -120.638422,
+   "kind": "fix"
+  },
+  "SERCO": {
+   "lat": 34.192011,
+   "lon": -120.318983,
+   "kind": "fix"
+  },
+  "HUULL": {
+   "lat": 34.201614,
+   "lon": -120.065869,
+   "kind": "fix"
+  },
+  "GNZZO": {
+   "lat": 34.19115,
+   "lon": -119.359442,
+   "kind": "fix"
+  },
+  "RYDRR": {
+   "lat": 34.186125,
+   "lon": -119.063161,
+   "kind": "fix"
+  },
+  "KEVVI": {
+   "lat": 34.064483,
+   "lon": -118.752483,
+   "kind": "fix"
+  },
+  "TOKIO": {
+   "lat": 35.388139,
+   "lon": -121.150556,
+   "kind": "fix"
+  },
+  "MANZZ": {
+   "lat": 35.181278,
+   "lon": -120.914583,
+   "kind": "fix"
+  },
+  "RBOTO": {
+   "lat": 34.971614,
+   "lon": -120.677053,
+   "kind": "fix"
+  },
+  "LLEVI": {
+   "lat": 34.683711,
+   "lon": -120.446978,
+   "kind": "fix"
+  },
+  "BRUKY": {
+   "lat": 34.482442,
+   "lon": -120.287233,
+   "kind": "fix"
+  },
+  "KAOSS": {
+   "lat": 34.134583,
+   "lon": -117.27175,
+   "kind": "fix"
+  },
+  "TOLLA": {
+   "lat": 34.078789,
+   "lon": -117.537308,
+   "kind": "fix"
+  },
+  "SLACR": {
+   "lat": 34.055439,
+   "lon": -117.64845,
+   "kind": "fix"
+  },
+  "BIGBR": {
+   "lat": 34.037144,
+   "lon": -117.735536,
+   "kind": "fix"
+  },
+  "LADDD": {
+   "lat": 33.944814,
+   "lon": -118.0162,
+   "kind": "fix"
+  },
+  "JOELZ": {
+   "lat": 33.928342,
+   "lon": -118.239594,
+   "kind": "fix"
+  },
+  "NORML": {
+   "lat": 33.856278,
+   "lon": -118.379203,
+   "kind": "fix"
+  },
+  "WNDFL": {
+   "lat": 33.848639,
+   "lon": -118.454522,
+   "kind": "fix"
+  },
+  "TRUBL": {
+   "lat": 34.003817,
+   "lon": -117.234703,
+   "kind": "fix"
+  },
+  "EMMMY": {
+   "lat": 33.984725,
+   "lon": -117.514331,
+   "kind": "fix"
+  },
+  "WHDDN": {
+   "lat": 33.9771,
+   "lon": -117.626322,
+   "kind": "fix"
+  },
+  "SHRTZ": {
+   "lat": 33.970536,
+   "lon": -117.722147,
+   "kind": "fix"
+  },
+  "NIKEY": {
+   "lat": 33.844581,
+   "lon": -118.494244,
+   "kind": "fix"
+  },
+  "MDNYT": {
+   "lat": 33.985867,
+   "lon": -117.889597,
+   "kind": "fix"
+  },
+  "DOWNE": {
+   "lat": 33.964303,
+   "lon": -118.123728,
+   "kind": "fix"
+  },
+  "DOYRS": {
+   "lat": 33.984028,
+   "lon": -118.265889,
+   "kind": "fix"
+  },
+  "HNCHE": {
+   "lat": 34.010969,
+   "lon": -118.516356,
+   "kind": "fix"
+  },
+  "SASSI": {
+   "lat": 34.003906,
+   "lon": -118.586319,
+   "kind": "fix"
+  },
+  "SHIPM": {
+   "lat": 33.999869,
+   "lon": -118.626119,
+   "kind": "fix"
+  },
+  "UCANN": {
+   "lat": 34.908114,
+   "lon": -119.493753,
+   "kind": "fix"
+  },
+  "ALMST": {
+   "lat": 34.740492,
+   "lon": -119.349528,
+   "kind": "fix"
+  },
+  "DANYY": {
+   "lat": 34.539722,
+   "lon": -119.182656,
+   "kind": "fix"
+  },
+  "ZUUMA": {
+   "lat": 34.277208,
+   "lon": -118.97805,
+   "kind": "fix"
+  },
+  "DEEZY": {
+   "lat": 34.172228,
+   "lon": -118.916075,
+   "kind": "fix"
+  },
+  "WAKER": {
+   "lat": 34.031611,
+   "lon": -118.83335,
+   "kind": "fix"
+  }
+ },
+ "cities": [
+  {
+   "name": "Los Angeles",
+   "lat": 34.053,
+   "lon": -118.243
+  },
+  {
+   "name": "Long Beach",
+   "lat": 33.77,
+   "lon": -118.194
+  },
+  {
+   "name": "Santa Barbara",
+   "lat": 34.42,
+   "lon": -119.698
+  },
+  {
+   "name": "Palmdale",
+   "lat": 34.58,
+   "lon": -118.117
+  },
+  {
+   "name": "San Bernardino",
+   "lat": 34.108,
+   "lon": -117.289
+  },
+  {
+   "name": "Oceanside",
+   "lat": 33.196,
+   "lon": -117.38
+  },
+  {
+   "name": "Avalon",
+   "lat": 33.343,
+   "lon": -118.328
+  },
+  {
+   "name": "Palm Springs",
+   "lat": 33.83,
+   "lon": -116.545
+  }
+ ],
+ "ils": [
+  {
+   "runway": "24R",
+   "glide": 3,
+   "missed": {
+    "altitude": 2000
+   }
+  },
+  {
+   "runway": "25L",
+   "glide": 3,
+   "missed": {
+    "altitude": 2000,
+    "heading": 235,
+    "turn": "left"
+   }
+  },
+  {
+   "runway": "06L",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000,
+    "heading": 45,
+    "turn": "left"
+   }
+  },
+  {
+   "runway": "07R",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000
+   }
+  }
+ ],
+ "configs": [
+  {
+   "id": "west",
+   "label": "24R et 25L, face à l'océan",
+   "landing": [
+    "24R",
+    "25L"
+   ],
+   "stars": [
+    {
+     "id": "ANJLL4",
+     "legs": [
+      {
+       "fix": "HAKMN"
+      },
+      {
+       "fix": "SHTNR"
+      },
+      {
+       "fix": "SMASH"
+      },
+      {
+       "fix": "SALYY"
+      },
+      {
+       "fix": "GLESN",
+       "min": 24000,
+       "max": 30000,
+       "ias": 280
+      },
+      {
+       "fix": "ANJLL",
+       "min": 19000,
+       "max": 24000
+      },
+      {
+       "fix": "CAANN",
+       "min": 17000
+      },
+      {
+       "fix": "BOYEL",
+       "min": 14000
+      },
+      {
+       "fix": "CRCUS",
+       "min": 12000,
+       "max": 14000,
+       "ias": 270
+      }
+     ]
+    },
+    {
+     "id": "HLYWD1",
+     "legs": [
+      {
+       "fix": "FNNDA"
+      },
+      {
+       "fix": "MDLER"
+      },
+      {
+       "fix": "MNROE"
+      },
+      {
+       "fix": "HLYWD",
+       "max": 32000
+      },
+      {
+       "fix": "BRUEN",
+       "min": 24000,
+       "max": 30000,
+       "ias": 280
+      },
+      {
+       "fix": "AVATR",
+       "min": 19000,
+       "max": 24000
+      },
+      {
+       "fix": "DAAAY",
+       "min": 17000
+      },
+      {
+       "fix": "WADUP",
+       "min": 15000
+      },
+      {
+       "fix": "NEILE",
+       "min": 14000
+      },
+      {
+       "fix": "SEAVU",
+       "min": 12000,
+       "max": 14000,
+       "ias": 270
+      }
+     ]
+    },
+    {
+     "id": "SNSTT2",
+     "legs": [
+      {
+       "fix": "AMMOR"
+      },
+      {
+       "fix": "RNCHO",
+       "min": 26000
+      },
+      {
+       "fix": "SNSTT",
+       "min": 24000,
+       "max": 26000,
+       "ias": 280
+      },
+      {
+       "fix": "SOLAY",
+       "max": 19000
+      },
+      {
+       "fix": "LAHVA",
+       "min": 17000,
+       "max": 17000
+      },
+      {
+       "fix": "LAAMP",
+       "min": 15000
+      },
+      {
+       "fix": "SNDDR",
+       "min": 14000
+      },
+      {
+       "fix": "SEAVU",
+       "min": 12000,
+       "max": 14000,
+       "ias": 270
+      }
+     ]
+    },
+    {
+     "id": "IRNMN2",
+     "legs": [
+      {
+       "fix": "BURGL"
+      },
+      {
+       "fix": "DOUIT"
+      },
+      {
+       "fix": "CROWY",
+       "min": 26000,
+       "max": 29000
+      },
+      {
+       "fix": "MUPTT",
+       "min": 23000,
+       "max": 27000,
+       "ias": 280
+      },
+      {
+       "fix": "MDOTS",
+       "min": 20000,
+       "max": 24000
+      },
+      {
+       "fix": "GRIPR",
+       "min": 19000,
+       "max": 23000
+      },
+      {
+       "fix": "BIKNG",
+       "min": 16000,
+       "max": 20000
+      },
+      {
+       "fix": "RUNNN",
+       "min": 14000,
+       "max": 17000
+      },
+      {
+       "fix": "IRNMN",
+       "min": 12000,
+       "max": 16000
+      },
+      {
+       "fix": "SYMON",
+       "min": 12000,
+       "max": 13000,
+       "ias": 250
+      },
+      {
+       "fix": "BAYST",
+       "min": 9000,
+       "ias": 240
+      },
+      {
+       "fix": "JUUSE",
+       "min": 8000,
+       "max": 9000
+      },
+      {
+       "fix": "CLIFY",
+       "min": 7000,
+       "max": 8000,
+       "ias": 210
+      },
+      {
+       "fix": "DAHJR",
+       "min": 6000,
+       "max": 6000
+      },
+      {
+       "fix": "GADDO",
+       "min": 6000,
+       "max": 6000
+      }
+     ]
+    },
+    {
+     "id": "RYDRR2",
+     "legs": [
+      {
+       "fix": "CERNL"
+      },
+      {
+       "fix": "GAASR"
+      },
+      {
+       "fix": "SERCO",
+       "min": 19000,
+       "max": 21000
+      },
+      {
+       "fix": "HUULL",
+       "min": 17000,
+       "max": 20000,
+       "ias": 280
+      },
+      {
+       "fix": "GNZZO",
+       "min": 13000,
+       "max": 14000
+      },
+      {
+       "fix": "RYDRR",
+       "min": 11000,
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "KEVVI",
+       "min": 10000
+      },
+      {
+       "fix": "BAYST",
+       "min": 9000,
+       "ias": 240
+      },
+      {
+       "fix": "JUUSE",
+       "min": 8000,
+       "max": 9000
+      },
+      {
+       "fix": "CLIFY",
+       "min": 7000,
+       "max": 8000,
+       "ias": 210
+      },
+      {
+       "fix": "DAHJR",
+       "min": 6000,
+       "max": 6000
+      },
+      {
+       "fix": "GADDO",
+       "min": 6000,
+       "max": 6000
+      }
+     ]
+    },
+    {
+     "id": "HUULL2",
+     "legs": [
+      {
+       "fix": "TOKIO"
+      },
+      {
+       "fix": "MANZZ"
+      },
+      {
+       "fix": "RBOTO"
+      },
+      {
+       "fix": "LLEVI"
+      },
+      {
+       "fix": "BRUKY",
+       "min": 25000
+      },
+      {
+       "fix": "HUULL",
+       "max": 23000,
+       "ias": 280
+      },
+      {
+       "fix": "GNZZO",
+       "min": 13000,
+       "max": 14000
+      },
+      {
+       "fix": "RYDRR",
+       "min": 11000,
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "KEVVI",
+       "min": 10000
+      },
+      {
+       "fix": "BAYST",
+       "min": 9000,
+       "ias": 240
+      },
+      {
+       "fix": "JUUSE",
+       "min": 8000,
+       "max": 9000
+      },
+      {
+       "fix": "CLIFY",
+       "min": 7000,
+       "max": 8000,
+       "ias": 210
+      },
+      {
+       "fix": "DAHJR",
+       "min": 6000,
+       "max": 6000
+      },
+      {
+       "fix": "GADDO",
+       "min": 6000,
+       "max": 6000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "east",
+   "label": "06L et 07R, face à l'est",
+   "landing": [
+    "07R",
+    "06L"
+   ],
+   "stars": [
+    {
+     "id": "BIGBR3",
+     "legs": [
+      {
+       "fix": "HAKMN"
+      },
+      {
+       "fix": "SHTNR"
+      },
+      {
+       "fix": "SMASH"
+      },
+      {
+       "fix": "SALYY",
+       "min": 29000
+      },
+      {
+       "fix": "GLESN",
+       "min": 27000,
+       "max": 32000
+      },
+      {
+       "fix": "ANJLL",
+       "min": 24000,
+       "max": 29000,
+       "ias": 280
+      },
+      {
+       "fix": "KAOSS",
+       "min": 19000,
+       "max": 23000
+      },
+      {
+       "fix": "TOLLA",
+       "min": 14000,
+       "max": 17000
+      },
+      {
+       "fix": "SLACR",
+       "max": 15000
+      },
+      {
+       "fix": "BIGBR",
+       "min": 13000,
+       "max": 14000
+      },
+      {
+       "fix": "LADDD",
+       "min": 10000,
+       "max": 12000
+      },
+      {
+       "fix": "JOELZ",
+       "min": 8000,
+       "max": 9000
+      },
+      {
+       "fix": "NORML",
+       "min": 6000,
+       "ias": 220
+      },
+      {
+       "fix": "WNDFL",
+       "min": 6000,
+       "max": 6000,
+       "ias": 210
+      }
+     ]
+    },
+    {
+     "id": "BRUEN2",
+     "legs": [
+      {
+       "fix": "FNNDA"
+      },
+      {
+       "fix": "MDLER"
+      },
+      {
+       "fix": "MNROE"
+      },
+      {
+       "fix": "HLYWD"
+      },
+      {
+       "fix": "BRUEN",
+       "max": 32000
+      },
+      {
+       "fix": "AVATR",
+       "min": 24000,
+       "max": 29000,
+       "ias": 280
+      },
+      {
+       "fix": "TRUBL",
+       "min": 19000,
+       "max": 23000
+      },
+      {
+       "fix": "EMMMY",
+       "min": 14000,
+       "max": 17000
+      },
+      {
+       "fix": "WHDDN",
+       "max": 15000
+      },
+      {
+       "fix": "SHRTZ",
+       "min": 13000,
+       "max": 14000
+      },
+      {
+       "fix": "LADDD",
+       "min": 10000,
+       "max": 12000
+      },
+      {
+       "fix": "JOELZ",
+       "min": 8000,
+       "max": 9000
+      },
+      {
+       "fix": "NORML",
+       "min": 6000,
+       "ias": 220
+      },
+      {
+       "fix": "WNDFL",
+       "min": 6000,
+       "max": 6000,
+       "ias": 210
+      },
+      {
+       "fix": "NIKEY"
+      }
+     ]
+    },
+    {
+     "id": "MDNYT2",
+     "legs": [
+      {
+       "fix": "AMMOR"
+      },
+      {
+       "fix": "RNCHO",
+       "min": 26000
+      },
+      {
+       "fix": "SNSTT",
+       "min": 24000,
+       "max": 26000,
+       "ias": 280
+      },
+      {
+       "fix": "SOLAY",
+       "max": 19000
+      },
+      {
+       "fix": "LAHVA",
+       "min": 17000,
+       "max": 17000
+      },
+      {
+       "fix": "LAAMP",
+       "min": 15000,
+       "max": 17000,
+       "ias": 280
+      },
+      {
+       "fix": "SNDDR",
+       "min": 15000,
+       "max": 15000
+      },
+      {
+       "fix": "SHRTZ",
+       "min": 13000,
+       "max": 14000
+      },
+      {
+       "fix": "MDNYT",
+       "min": 10000,
+       "max": 13000
+      },
+      {
+       "fix": "DOWNE"
+      },
+      {
+       "fix": "DOYRS",
+       "min": 10000
+      },
+      {
+       "fix": "CLIFY",
+       "min": 8000,
+       "max": 10000,
+       "ias": 230
+      },
+      {
+       "fix": "HNCHE"
+      },
+      {
+       "fix": "SASSI",
+       "min": 7000,
+       "max": 7000,
+       "ias": 210
+      },
+      {
+       "fix": "SHIPM"
+      }
+     ]
+    },
+    {
+     "id": "BURGL ZUUMA4",
+     "legs": [
+      {
+       "fix": "BURGL"
+      },
+      {
+       "fix": "DOUIT"
+      },
+      {
+       "fix": "UCANN",
+       "min": 21000,
+       "max": 29000
+      },
+      {
+       "fix": "ALMST",
+       "min": 18000,
+       "max": 21000,
+       "ias": 280
+      },
+      {
+       "fix": "DANYY",
+       "min": 14000,
+       "max": 17000
+      },
+      {
+       "fix": "ZUUMA",
+       "min": 9000,
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "DEEZY",
+       "min": 8000,
+       "ias": 220
+      },
+      {
+       "fix": "WAKER",
+       "min": 6000,
+       "max": 6000,
+       "ias": 210
+      }
+     ]
+    },
+    {
+     "id": "DOUIT ZUUMA4",
+     "legs": [
+      {
+       "fix": "DOUIT"
+      },
+      {
+       "fix": "UCANN",
+       "min": 21000,
+       "max": 29000
+      },
+      {
+       "fix": "ALMST",
+       "min": 18000,
+       "max": 21000,
+       "ias": 280
+      },
+      {
+       "fix": "DANYY",
+       "min": 14000,
+       "max": 17000
+      },
+      {
+       "fix": "ZUUMA",
+       "min": 9000,
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "DEEZY",
+       "min": 8000,
+       "ias": 220
+      },
+      {
+       "fix": "WAKER",
+       "min": 6000,
+       "max": 6000,
+       "ias": 210
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

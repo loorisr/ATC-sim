@@ -1,0 +1,799 @@
+{
+ "icao": "KJFK",
+ "name": "New York John F. Kennedy",
+ "shortName": "New York",
+ "country": "États-Unis",
+ "phraseology": "faa",
+ "facility": {
+  "en": "New York Approach",
+  "frequency": "127.4"
+ },
+ "tower": {
+  "en": "Kennedy Tower",
+  "frequency": "119.1"
+ },
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 40.639928,
+  "lon": -73.778692
+ },
+ "magVar": -13,
+ "transitionAltitude": 18000,
+ "range": {
+  "handover": 50,
+  "exit": 75
+ },
+ "runways": [
+  [
+   {
+    "id": "04L",
+    "lat": 40.622021,
+    "lon": -73.785584,
+    "elevation": 12,
+    "landing": {
+     "lat": 40.623106,
+     "lon": -73.784736
+    }
+   },
+   {
+    "id": "22R",
+    "lat": 40.650512,
+    "lon": -73.763324,
+    "elevation": 13,
+    "landing": {
+     "lat": 40.642433,
+     "lon": -73.769636
+    }
+   }
+  ],
+  [
+   {
+    "id": "04R",
+    "lat": 40.625428,
+    "lon": -73.770344,
+    "elevation": 12
+   },
+   {
+    "id": "22L",
+    "lat": 40.645236,
+    "lon": -73.754861,
+    "elevation": 12
+   }
+  ],
+  [
+   {
+    "id": "13L",
+    "lat": 40.657768,
+    "lon": -73.790246,
+    "elevation": 13,
+    "landing": {
+     "lat": 40.656492,
+     "lon": -73.787431
+    }
+   },
+   {
+    "id": "31R",
+    "lat": 40.643722,
+    "lon": -73.759266,
+    "elevation": 13,
+    "landing": {
+     "lat": 40.645167,
+     "lon": -73.762453
+    }
+   }
+  ],
+  [
+   {
+    "id": "13R",
+    "lat": 40.648369,
+    "lon": -73.81673,
+    "elevation": 13,
+    "landing": {
+     "lat": 40.645494,
+     "lon": -73.810386
+    }
+   },
+   {
+    "id": "31L",
+    "lat": 40.627988,
+    "lon": -73.771757,
+    "elevation": 13,
+    "landing": {
+     "lat": 40.632578,
+     "lon": -73.781886
+    }
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "KLGA",
+   "line": [
+    40.769164,
+    -73.884119,
+    40.785436,
+    -73.870672
+   ]
+  },
+  {
+   "airport": "KLGA",
+   "line": [
+    40.782297,
+    -73.878519,
+    40.772072,
+    -73.857111
+   ]
+  },
+  {
+   "airport": "KEWR",
+   "line": [
+    40.67538,
+    -74.179449,
+    40.702561,
+    -74.162169
+   ]
+  },
+  {
+   "airport": "KEWR",
+   "line": [
+    40.677585,
+    -74.174244,
+    40.702289,
+    -74.158538
+   ]
+  },
+  {
+   "airport": "KEWR",
+   "line": [
+    40.702806,
+    -74.180708,
+    40.701199,
+    -74.156543
+   ]
+  },
+  {
+   "airport": "KTEB",
+   "line": [
+    40.838685,
+    -74.060369,
+    40.857857,
+    -74.058956
+   ]
+  },
+  {
+   "airport": "KTEB",
+   "line": [
+    40.846728,
+    -74.070292,
+    40.857739,
+    -74.054094
+   ]
+  },
+  {
+   "airport": "KISP",
+   "line": [
+    40.788636,
+    -73.11245,
+    40.802236,
+    -73.094558
+   ]
+  },
+  {
+   "airport": "KISP",
+   "line": [
+    40.799033,
+    -73.098383,
+    40.792872,
+    -73.090275
+   ]
+  },
+  {
+   "airport": "KISP",
+   "line": [
+    40.802228,
+    -73.107331,
+    40.792158,
+    -73.094092
+   ]
+  },
+  {
+   "airport": "KHPN",
+   "line": [
+    41.067053,
+    -73.715761,
+    41.064428,
+    -73.699985
+   ]
+  },
+  {
+   "airport": "KHPN",
+   "line": [
+    41.075553,
+    -73.713306,
+    41.06,
+    -73.701403
+   ]
+  }
+ ],
+ "fixes": {
+  "SIE": {
+   "lat": 39.095508,
+   "lon": -74.800344,
+   "kind": "navaid",
+   "name": "Sea Isle"
+  },
+  "BOTON": {
+   "lat": 39.414472,
+   "lon": -74.454744,
+   "kind": "fix"
+  },
+  "HOGGS": {
+   "lat": 39.582847,
+   "lon": -74.270575,
+   "kind": "fix"
+  },
+  "PANZE": {
+   "lat": 39.675994,
+   "lon": -74.168181,
+   "kind": "fix"
+  },
+  "KARRS": {
+   "lat": 39.840872,
+   "lon": -73.985989,
+   "kind": "fix"
+  },
+  "CAMRN": {
+   "lat": 40.017303,
+   "lon": -73.861058,
+   "kind": "fix"
+  },
+  "PVD": {
+   "lat": 41.724344,
+   "lon": -71.429639,
+   "kind": "navaid",
+   "name": "Providence"
+  },
+  "TRAIT": {
+   "lat": 41.284653,
+   "lon": -71.917597,
+   "kind": "fix"
+  },
+  "PARCH": {
+   "lat": 41.099228,
+   "lon": -72.120739,
+   "kind": "fix"
+  },
+  "CCC": {
+   "lat": 40.929619,
+   "lon": -72.798858,
+   "kind": "navaid",
+   "name": "Calverton"
+  },
+  "ROBER": {
+   "lat": 40.685464,
+   "lon": -73.032611,
+   "kind": "fix"
+  },
+  "CRAIL": {
+   "lat": 40.686967,
+   "lon": -73.343411,
+   "kind": "fix"
+  },
+  "ALB": {
+   "lat": 42.747281,
+   "lon": -73.803183,
+   "kind": "navaid",
+   "name": "Albany"
+  },
+  "ATHOS": {
+   "lat": 42.247081,
+   "lon": -73.8121,
+   "kind": "fix"
+  },
+  "PAWLN": {
+   "lat": 41.769864,
+   "lon": -73.600733,
+   "kind": "fix"
+  },
+  "DEEDE": {
+   "lat": 41.646614,
+   "lon": -73.540483,
+   "kind": "fix"
+  },
+  "LOVES": {
+   "lat": 41.538789,
+   "lon": -73.488094,
+   "kind": "fix"
+  },
+  "EEGOR": {
+   "lat": 41.160817,
+   "lon": -73.12435,
+   "kind": "fix"
+  },
+  "BELTT": {
+   "lat": 41.063503,
+   "lon": -72.987089,
+   "kind": "fix"
+  },
+  "DPK": {
+   "lat": 40.791767,
+   "lon": -73.303678,
+   "kind": "navaid",
+   "name": "Deer Park"
+  },
+  "PONCT": {
+   "lat": 42.746897,
+   "lon": -73.813353,
+   "kind": "fix"
+  },
+  "ZAVIL": {
+   "lat": 42.013647,
+   "lon": -73.816214,
+   "kind": "fix"
+  },
+  "YODAA": {
+   "lat": 41.722553,
+   "lon": -74.031322,
+   "kind": "fix"
+  },
+  "FUUEL": {
+   "lat": 41.357136,
+   "lon": -74.087781,
+   "kind": "fix"
+  },
+  "DOORE": {
+   "lat": 41.028178,
+   "lon": -74.367703,
+   "kind": "fix"
+  },
+  "PUCKY": {
+   "lat": 40.906739,
+   "lon": -74.120856,
+   "kind": "fix"
+  },
+  "VADDR": {
+   "lat": 40.783389,
+   "lon": -73.868611,
+   "kind": "fix"
+  },
+  "JFK": {
+   "lat": 40.632883,
+   "lon": -73.771392,
+   "kind": "navaid",
+   "name": "Kennedy"
+  }
+ },
+ "cities": [
+  {
+   "name": "Manhattan",
+   "lat": 40.779,
+   "lon": -73.965
+  },
+  {
+   "name": "Newark",
+   "lat": 40.735,
+   "lon": -74.172
+  },
+  {
+   "name": "White Plains",
+   "lat": 41.034,
+   "lon": -73.763
+  },
+  {
+   "name": "Bridgeport",
+   "lat": 41.179,
+   "lon": -73.189
+  },
+  {
+   "name": "New Haven",
+   "lat": 41.308,
+   "lon": -72.928
+  },
+  {
+   "name": "Trenton",
+   "lat": 40.221,
+   "lon": -74.756
+  },
+  {
+   "name": "Atlantic City",
+   "lat": 39.364,
+   "lon": -74.423
+  },
+  {
+   "name": "Montauk",
+   "lat": 41.036,
+   "lon": -71.954
+  }
+ ],
+ "ils": [
+  {
+   "runway": "22L",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000,
+    "heading": 190,
+    "turn": "left"
+   }
+  },
+  {
+   "runway": "22R",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000,
+    "heading": 190,
+    "turn": "left"
+   }
+  },
+  {
+   "runway": "31L",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000,
+    "heading": 190,
+    "turn": "left"
+   }
+  },
+  {
+   "runway": "31R",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000,
+    "heading": 270,
+    "turn": "left"
+   }
+  },
+  {
+   "runway": "04L",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000,
+    "heading": 90,
+    "turn": "right"
+   }
+  },
+  {
+   "runway": "04R",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000,
+    "heading": 100,
+    "turn": "right"
+   }
+  }
+ ],
+ "configs": [
+  {
+   "id": "22",
+   "label": "22L et 22R, face au sud-ouest",
+   "landing": [
+    "22L",
+    "22R"
+   ],
+   "stars": [
+    {
+     "id": "CAMRN5",
+     "legs": [
+      {
+       "fix": "SIE"
+      },
+      {
+       "fix": "BOTON"
+      },
+      {
+       "fix": "HOGGS"
+      },
+      {
+       "fix": "PANZE"
+      },
+      {
+       "fix": "KARRS"
+      },
+      {
+       "fix": "CAMRN"
+      }
+     ]
+    },
+    {
+     "id": "PARCH4",
+     "legs": [
+      {
+       "fix": "PVD"
+      },
+      {
+       "fix": "TRAIT"
+      },
+      {
+       "fix": "PARCH"
+      },
+      {
+       "fix": "CCC"
+      },
+      {
+       "fix": "ROBER"
+      },
+      {
+       "fix": "CRAIL"
+      }
+     ]
+    },
+    {
+     "id": "PAWLN1",
+     "legs": [
+      {
+       "fix": "ALB"
+      },
+      {
+       "fix": "ATHOS"
+      },
+      {
+       "fix": "PAWLN"
+      },
+      {
+       "fix": "DEEDE"
+      },
+      {
+       "fix": "LOVES"
+      },
+      {
+       "fix": "EEGOR"
+      },
+      {
+       "fix": "BELTT"
+      },
+      {
+       "fix": "DPK"
+      }
+     ]
+    },
+    {
+     "id": "PUCKY1",
+     "legs": [
+      {
+       "fix": "PONCT"
+      },
+      {
+       "fix": "ZAVIL"
+      },
+      {
+       "fix": "YODAA"
+      },
+      {
+       "fix": "FUUEL"
+      },
+      {
+       "fix": "DOORE"
+      },
+      {
+       "fix": "PUCKY"
+      },
+      {
+       "fix": "VADDR"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "31",
+   "label": "31L et 31R, face au nord-ouest",
+   "landing": [
+    "31L",
+    "31R"
+   ],
+   "stars": [
+    {
+     "id": "CAMRN5",
+     "legs": [
+      {
+       "fix": "SIE"
+      },
+      {
+       "fix": "BOTON"
+      },
+      {
+       "fix": "HOGGS"
+      },
+      {
+       "fix": "PANZE"
+      },
+      {
+       "fix": "KARRS"
+      },
+      {
+       "fix": "CAMRN"
+      }
+     ]
+    },
+    {
+     "id": "PARCH4",
+     "legs": [
+      {
+       "fix": "PVD"
+      },
+      {
+       "fix": "TRAIT"
+      },
+      {
+       "fix": "PARCH"
+      },
+      {
+       "fix": "CCC"
+      },
+      {
+       "fix": "ROBER"
+      },
+      {
+       "fix": "JFK"
+      }
+     ]
+    },
+    {
+     "id": "PAWLN1",
+     "legs": [
+      {
+       "fix": "ALB"
+      },
+      {
+       "fix": "ATHOS"
+      },
+      {
+       "fix": "PAWLN"
+      },
+      {
+       "fix": "DEEDE"
+      },
+      {
+       "fix": "LOVES"
+      },
+      {
+       "fix": "EEGOR"
+      },
+      {
+       "fix": "BELTT"
+      },
+      {
+       "fix": "DPK"
+      }
+     ]
+    },
+    {
+     "id": "PUCKY1",
+     "legs": [
+      {
+       "fix": "PONCT"
+      },
+      {
+       "fix": "ZAVIL"
+      },
+      {
+       "fix": "YODAA"
+      },
+      {
+       "fix": "FUUEL"
+      },
+      {
+       "fix": "DOORE"
+      },
+      {
+       "fix": "PUCKY"
+      },
+      {
+       "fix": "VADDR"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "label": "04L et 04R, face au nord-est",
+   "landing": [
+    "04R",
+    "04L"
+   ],
+   "stars": [
+    {
+     "id": "CAMRN5",
+     "legs": [
+      {
+       "fix": "SIE"
+      },
+      {
+       "fix": "BOTON"
+      },
+      {
+       "fix": "HOGGS"
+      },
+      {
+       "fix": "PANZE"
+      },
+      {
+       "fix": "KARRS"
+      },
+      {
+       "fix": "CAMRN"
+      }
+     ]
+    },
+    {
+     "id": "PARCH4",
+     "legs": [
+      {
+       "fix": "PVD"
+      },
+      {
+       "fix": "TRAIT"
+      },
+      {
+       "fix": "PARCH"
+      },
+      {
+       "fix": "CCC"
+      },
+      {
+       "fix": "ROBER"
+      },
+      {
+       "fix": "JFK"
+      }
+     ]
+    },
+    {
+     "id": "PAWLN1",
+     "legs": [
+      {
+       "fix": "ALB"
+      },
+      {
+       "fix": "ATHOS"
+      },
+      {
+       "fix": "PAWLN"
+      },
+      {
+       "fix": "DEEDE"
+      },
+      {
+       "fix": "LOVES"
+      },
+      {
+       "fix": "EEGOR"
+      },
+      {
+       "fix": "BELTT"
+      },
+      {
+       "fix": "DPK"
+      }
+     ]
+    },
+    {
+     "id": "PUCKY1",
+     "legs": [
+      {
+       "fix": "PONCT"
+      },
+      {
+       "fix": "ZAVIL"
+      },
+      {
+       "fix": "YODAA"
+      },
+      {
+       "fix": "FUUEL"
+      },
+      {
+       "fix": "DOORE"
+      },
+      {
+       "fix": "PUCKY"
+      },
+      {
+       "fix": "VADDR"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

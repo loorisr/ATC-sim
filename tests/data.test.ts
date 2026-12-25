@@ -1,18 +1,21 @@
 import { describe, expect, test } from 'vitest';
 import { angleDiff, distance, greatCircle, norm360 } from '../src/core/geo.ts';
-import { loadAirport } from '../src/core/airport.ts';
-import { AIRPORTS } from '../src/data/index.ts';
+import { TERRAINS } from './helpers.ts';
 
-describe.each(AIRPORTS.map(({ data, map, minimums }) => [data.icao, data, map, minimums] as const))('%s', (_, data, map, minimums) => {
-  const airport = loadAirport(data, minimums);
+describe.each(TERRAINS.map(({ data, map, airport }) => [data.icao, data, map, airport] as const))('%s', (_, data, map, airport) => {
 
-  test('les arrivées correspondent aux routes et distances publiées par le SIA', () => {
+  test('les arrivées correspondent aux routes et distances publiées, quand elles le sont', () => {
     const errors: string[] = [];
     for (const star of data.configs.flatMap((c) => c.stars)) {
       for (let i = 1; i < star.legs.length; i++) {
         const [from, to] = [star.legs[i - 1]!, star.legs[i]!];
         const { dist, track } = greatCircle(data.fixes[from.fix]!, data.fixes[to.fix]!);
-        const off = Math.abs(angleDiff(track, to.track!));
+        if (to.track === undefined) {
+          // Sans valeur publiée, une étape démesurée trahirait un homonyme.
+          if (dist > 200) errors.push(`${star.id} ${from.fix}-${to.fix} : ${dist.toFixed(0)} NM`);
+          continue;
+        }
+        const off = Math.abs(angleDiff(track, to.track));
         // Quelques distances sont publiées arrondies au mille.
         const tolerance = Number.isInteger(to.dist) ? 0.5 : 0.2;
         if (off > 1 || Math.abs(dist - to.dist!) > tolerance) {
@@ -26,8 +29,9 @@ describe.each(AIRPORTS.map(({ data, map, minimums }) => [data.icao, data, map, m
   test('les pistes ont une orientation conforme à leur numéro', () => {
     for (const end of airport.runways.values()) {
       const magnetic = norm360(end.course - airport.magVar);
-      // À Roissy, les pistes 09/27 sont en réalité au 085°/265° : leur numéro les distingue des 08/26.
-      expect(Math.abs(angleDiff(magnetic, parseInt(end.id, 10) * 10))).toBeLessThan(7.5);
+      // Trois pistes parallèles ou plus se partagent des numéros voisins : à Roissy, Atlanta ou Los Angeles, l'écart grandit.
+      const parallel = [...airport.runways.values()].filter((o) => Math.abs(angleDiff(o.course, end.course)) < 3).length;
+      expect(Math.abs(angleDiff(magnetic, parseInt(end.id, 10) * 10))).toBeLessThan(parallel > 2 ? 15.5 : 7.5);
       expect(distance(end.end, end.threshold)).toBeLessThan(0.7);
     }
   });

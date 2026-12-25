@@ -25,13 +25,27 @@ interface RunwayEndData extends LatLon {
   landing?: LatLon;
 }
 
+/** « fr » : français et anglais selon l'équipage ; « icao » : anglais britannique ; « faa » : anglais des États-Unis. */
+export type Dialect = 'fr' | 'icao' | 'faa';
+
+interface Unit {
+  fr?: string;
+  en: string;
+  frequency: string;
+}
+
 /** Forme des fichiers src/data/<OACI>.json, produits par tools/build-data.mjs. */
 export interface AirportData {
   icao: string;
   name: string;
   shortName: string;
-  callsign: string;
-  frequency: string | null;
+  country: string;
+  /** Points et pistes réels, mais arrivées tracées pour le jeu. */
+  simplified?: boolean;
+  phraseology: Dialect;
+  /** Indicatifs radio ; `fr` seulement là où le contrôle parle aussi français. */
+  facility: Unit;
+  tower: Unit;
   airac: string;
   arp: LatLon;
   magVar: number;
@@ -40,7 +54,8 @@ export interface AirportData {
   range: { handover: number; exit: number };
   runways: RunwayEndData[][];
   neighbours: { airport: string; line: number[] }[];
-  fixes: Record<string, LatLon & { kind: string }>;
+  /** `name` : nom en clair d'une balise, celui qu'on prononce. */
+  fixes: Record<string, LatLon & { kind: string; name?: string }>;
   cities: ({ name: string } & LatLon)[];
   /** Cap de remise de gaz magnétique, absent si elle se fait dans l'axe. */
   ils: { runway: string; glide: number; missed: { altitude: number; heading?: number; turn?: Turn } }[];

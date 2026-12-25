@@ -1,15 +1,21 @@
 import { describe, expect, test } from 'vitest';
-import { applyInstructions, parseCommand } from '../src/core/commands.ts';
+import { applyInstructions, parseCommand, type Outcome } from '../src/core/commands.ts';
+import { Radio } from '../src/core/phraseology.ts';
 import { airportOf, makeAircraft } from './helpers.ts';
 
 const CALLSIGNS = ['AFR1234', 'AFR87', 'EJU5521'];
 const parse = (text: string) => parseCommand(text, CALLSIGNS);
 const nice = airportOf('LFMN');
 
+const radio = new Radio(nice.data);
+
+/** Ne garde que le texte affiché de chaque message. */
+const readable = (o: Outcome) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'object' ? v.text : v]));
+
 const send = (ac: ReturnType<typeof makeAircraft>, text: string) => {
   const parsed = parse(text);
   if (!parsed.ok) throw new Error(parsed.error);
-  return applyInstructions(ac, parsed.instructions, nice, ['04L']);
+  return readable(applyInstructions(ac, parsed.instructions, { airport: nice, landing: ['04L'], radio }));
 };
 
 describe('lecture des commandes', () => {

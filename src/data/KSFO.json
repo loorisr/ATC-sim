@@ -1,0 +1,806 @@
+{
+ "icao": "KSFO",
+ "name": "San Francisco International",
+ "shortName": "San Francisco",
+ "country": "États-Unis",
+ "phraseology": "faa",
+ "facility": {
+  "en": "NorCal Approach",
+  "frequency": "134.5"
+ },
+ "tower": {
+  "en": "San Francisco Tower",
+  "frequency": "120.5"
+ },
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 37.618806,
+  "lon": -122.375417
+ },
+ "magVar": 14,
+ "transitionAltitude": 18000,
+ "range": {
+  "handover": 50,
+  "exit": 75
+ },
+ "runways": [
+  [
+   {
+    "id": "01L",
+    "lat": 37.607899,
+    "lon": -122.382927,
+    "elevation": 10,
+    "landing": {
+     "lat": 37.609453,
+     "lon": -122.381897
+    }
+   },
+   {
+    "id": "19R",
+    "lat": 37.626481,
+    "lon": -122.370608,
+    "elevation": 9
+   }
+  ],
+  [
+   {
+    "id": "01R",
+    "lat": 37.606332,
+    "lon": -122.381041,
+    "elevation": 11,
+    "landing": {
+     "lat": 37.607692,
+     "lon": -122.380139
+    }
+   },
+   {
+    "id": "19L",
+    "lat": 37.627342,
+    "lon": -122.367111,
+    "elevation": 11
+   }
+  ],
+  [
+   {
+    "id": "10L",
+    "lat": 37.628739,
+    "lon": -122.393392,
+    "elevation": 6
+   },
+   {
+    "id": "28R",
+    "lat": 37.613534,
+    "lon": -122.35714,
+    "elevation": 13,
+    "landing": {
+     "lat": 37.613919,
+     "lon": -122.358058
+    }
+   }
+  ],
+  [
+   {
+    "id": "10R",
+    "lat": 37.626292,
+    "lon": -122.393106,
+    "elevation": 7
+   },
+   {
+    "id": "28L",
+    "lat": 37.611712,
+    "lon": -122.358346,
+    "elevation": 13,
+    "landing": {
+     "lat": 37.612097,
+     "lon": -122.359264
+    }
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "KOAK",
+   "line": [
+    37.730469,
+    -122.222181,
+    37.724814,
+    -122.204708
+   ]
+  },
+  {
+   "airport": "KOAK",
+   "line": [
+    37.728708,
+    -122.225903,
+    37.722275,
+    -122.206008
+   ]
+  },
+  {
+   "airport": "KOAK",
+   "line": [
+    37.720064,
+    -122.242114,
+    37.701493,
+    -122.214259
+   ]
+  },
+  {
+   "airport": "KOAK",
+   "line": [
+    37.740292,
+    -122.222808,
+    37.731364,
+    -122.219675
+   ]
+  },
+  {
+   "airport": "KSJC",
+   "line": [
+    37.374997,
+    -121.940181,
+    37.352257,
+    -121.915248
+   ]
+  },
+  {
+   "airport": "KSJC",
+   "line": [
+    37.373732,
+    -121.941991,
+    37.350992,
+    -121.917063
+   ]
+  }
+ ],
+ "fixes": {
+  "LEGGS": {
+   "lat": 39.336625,
+   "lon": -121.095764,
+   "kind": "fix"
+  },
+  "PYLLE": {
+   "lat": 38.542158,
+   "lon": -122.440536,
+   "kind": "fix"
+  },
+  "BGGLO": {
+   "lat": 38.224589,
+   "lon": -122.767506,
+   "kind": "fix"
+  },
+  "LOZIT": {
+   "lat": 37.899325,
+   "lon": -122.673194,
+   "kind": "fix"
+  },
+  "BDEGA": {
+   "lat": 37.823025,
+   "lon": -122.5922,
+   "kind": "fix"
+  },
+  "CORKK": {
+   "lat": 37.733589,
+   "lon": -122.49755,
+   "kind": "fix"
+  },
+  "BRIXX": {
+   "lat": 37.617844,
+   "lon": -122.374528,
+   "kind": "fix"
+  },
+  "INYOE": {
+   "lat": 37.895622,
+   "lon": -118.764992,
+   "kind": "fix"
+  },
+  "DYAMD": {
+   "lat": 37.699161,
+   "lon": -120.404428,
+   "kind": "fix"
+  },
+  "LAANE": {
+   "lat": 37.658983,
+   "lon": -120.747392,
+   "kind": "fix"
+  },
+  "ALWYS": {
+   "lat": 37.633419,
+   "lon": -120.959431,
+   "kind": "fix"
+  },
+  "FLOWZ": {
+   "lat": 37.592519,
+   "lon": -121.26475,
+   "kind": "fix"
+  },
+  "CEDES": {
+   "lat": 37.550822,
+   "lon": -121.624586,
+   "kind": "fix"
+  },
+  "FRELY": {
+   "lat": 37.510053,
+   "lon": -121.795325,
+   "kind": "fix"
+  },
+  "ARCHI": {
+   "lat": 37.490797,
+   "lon": -121.875542,
+   "kind": "fix"
+  },
+  "YOSEM": {
+   "lat": 37.762742,
+   "lon": -118.766611,
+   "kind": "fix"
+  },
+  "SNORA": {
+   "lat": 37.645556,
+   "lon": -119.806294,
+   "kind": "fix"
+  },
+  "ZOMER": {
+   "lat": 37.545347,
+   "lon": -120.631442,
+   "kind": "fix"
+  },
+  "FRIGG": {
+   "lat": 37.465508,
+   "lon": -121.257289,
+   "kind": "fix"
+  },
+  "SOOIE": {
+   "lat": 37.428572,
+   "lon": -121.607639,
+   "kind": "fix"
+  },
+  "FAITH": {
+   "lat": 37.401217,
+   "lon": -121.8619,
+   "kind": "fix"
+  },
+  "SERFR": {
+   "lat": 36.068306,
+   "lon": -121.364664,
+   "kind": "fix"
+  },
+  "NRRLI": {
+   "lat": 36.4956,
+   "lon": -121.6994,
+   "kind": "fix"
+  },
+  "WWAVS": {
+   "lat": 36.741531,
+   "lon": -121.894233,
+   "kind": "fix"
+  },
+  "EPICK": {
+   "lat": 36.950822,
+   "lon": -121.952672,
+   "kind": "fix"
+  },
+  "FOLET": {
+   "lat": 37.274781,
+   "lon": -122.079294,
+   "kind": "fix"
+  },
+  "EDDYY": {
+   "lat": 37.374903,
+   "lon": -122.11875,
+   "kind": "fix"
+  },
+  "PAINT": {
+   "lat": 38,
+   "lon": -125.5,
+   "kind": "fix"
+  },
+  "SUPER": {
+   "lat": 37.302664,
+   "lon": -123.813019,
+   "kind": "fix"
+  },
+  "PASIF": {
+   "lat": 37.193889,
+   "lon": -123.133333,
+   "kind": "fix"
+  },
+  "PIRAT": {
+   "lat": 37.25765,
+   "lon": -122.863353,
+   "kind": "fix"
+  },
+  "BRINY": {
+   "lat": 37.304761,
+   "lon": -122.661656,
+   "kind": "fix"
+  },
+  "ARGGG": {
+   "lat": 37.392422,
+   "lon": -122.281631,
+   "kind": "fix"
+  },
+  "HEFLY": {
+   "lat": 37.682722,
+   "lon": -121.224894,
+   "kind": "fix"
+  },
+  "ARRTU": {
+   "lat": 37.733622,
+   "lon": -121.502989,
+   "kind": "fix"
+  },
+  "ADDMM": {
+   "lat": 37.771028,
+   "lon": -121.708586,
+   "kind": "fix"
+  },
+  "COGGR": {
+   "lat": 37.818981,
+   "lon": -121.976144,
+   "kind": "fix"
+  },
+  "BERKS": {
+   "lat": 37.860861,
+   "lon": -122.211678,
+   "kind": "fix"
+  },
+  "STLER": {
+   "lat": 37.701364,
+   "lon": -122.711064,
+   "kind": "fix"
+  },
+  "WESLA": {
+   "lat": 37.664372,
+   "lon": -122.480292,
+   "kind": "fix"
+  },
+  "MVRKK": {
+   "lat": 37.736972,
+   "lon": -122.45445,
+   "kind": "fix"
+  },
+  "WPOUT": {
+   "lat": 37.119486,
+   "lon": -122.292742,
+   "kind": "fix"
+  },
+  "THEEZ": {
+   "lat": 37.501858,
+   "lon": -122.424197,
+   "kind": "fix"
+  }
+ },
+ "cities": [
+  {
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419
+  },
+  {
+   "name": "Oakland",
+   "lat": 37.804,
+   "lon": -122.271
+  },
+  {
+   "name": "San Jose",
+   "lat": 37.338,
+   "lon": -121.886
+  },
+  {
+   "name": "Santa Cruz",
+   "lat": 36.974,
+   "lon": -122.031
+  },
+  {
+   "name": "Monterey",
+   "lat": 36.6,
+   "lon": -121.895
+  },
+  {
+   "name": "Santa Rosa",
+   "lat": 38.44,
+   "lon": -122.714
+  },
+  {
+   "name": "Sacramento",
+   "lat": 38.582,
+   "lon": -121.494
+  },
+  {
+   "name": "Modesto",
+   "lat": 37.639,
+   "lon": -120.997
+  }
+ ],
+ "ils": [
+  {
+   "runway": "28L",
+   "glide": 2.85,
+   "missed": {
+    "altitude": 4000,
+    "heading": 265,
+    "turn": "left"
+   }
+  },
+  {
+   "runway": "28R",
+   "glide": 3,
+   "missed": {
+    "altitude": 3000
+   }
+  },
+  {
+   "runway": "19L",
+   "glide": 3,
+   "missed": {
+    "altitude": 4000,
+    "heading": 100,
+    "turn": "left"
+   }
+  }
+ ],
+ "configs": [
+  {
+   "id": "28",
+   "label": "28L et 28R, face à l'ouest",
+   "landing": [
+    "28L",
+    "28R"
+   ],
+   "stars": [
+    {
+     "id": "BDEGA4",
+     "legs": [
+      {
+       "fix": "LEGGS"
+      },
+      {
+       "fix": "PYLLE",
+       "min": 24000,
+       "max": 28000,
+       "ias": 280
+      },
+      {
+       "fix": "BGGLO",
+       "min": 19000,
+       "max": 23000,
+       "ias": 280
+      },
+      {
+       "fix": "LOZIT",
+       "min": 14000,
+       "max": 16000,
+       "ias": 280
+      },
+      {
+       "fix": "BDEGA",
+       "max": 13000
+      },
+      {
+       "fix": "CORKK",
+       "min": 11000,
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "BRIXX",
+       "min": 11000,
+       "max": 11000
+      }
+     ]
+    },
+    {
+     "id": "DYAMD5",
+     "legs": [
+      {
+       "fix": "INYOE"
+      },
+      {
+       "fix": "DYAMD",
+       "min": 27000,
+       "ias": 290
+      },
+      {
+       "fix": "LAANE",
+       "min": 22000,
+       "max": 26000,
+       "ias": 280
+      },
+      {
+       "fix": "ALWYS"
+      },
+      {
+       "fix": "FLOWZ",
+       "min": 14000,
+       "max": 19000,
+       "ias": 280
+      },
+      {
+       "fix": "CEDES",
+       "min": 10000,
+       "max": 12000,
+       "ias": 250
+      },
+      {
+       "fix": "FRELY",
+       "min": 8000,
+       "ias": 230
+      },
+      {
+       "fix": "ARCHI",
+       "min": 7000,
+       "max": 7000
+      }
+     ]
+    },
+    {
+     "id": "YOSEM3",
+     "legs": [
+      {
+       "fix": "YOSEM"
+      },
+      {
+       "fix": "SNORA"
+      },
+      {
+       "fix": "ZOMER",
+       "min": 27000,
+       "ias": 280
+      },
+      {
+       "fix": "FRIGG",
+       "max": 19000
+      },
+      {
+       "fix": "SOOIE",
+       "min": 11000,
+       "max": 13000,
+       "ias": 250
+      },
+      {
+       "fix": "FAITH",
+       "min": 8000,
+       "max": 8000
+      }
+     ]
+    },
+    {
+     "id": "SERFR4",
+     "legs": [
+      {
+       "fix": "SERFR"
+      },
+      {
+       "fix": "NRRLI",
+       "min": 20000,
+       "ias": 280
+      },
+      {
+       "fix": "WWAVS",
+       "min": 15000,
+       "max": 19000
+      },
+      {
+       "fix": "EPICK",
+       "min": 10000,
+       "max": 15000
+      },
+      {
+       "fix": "FOLET",
+       "min": 8000,
+       "ias": 240
+      },
+      {
+       "fix": "EDDYY",
+       "min": 6000,
+       "max": 6000
+      }
+     ]
+    },
+    {
+     "id": "PIRAT3",
+     "legs": [
+      {
+       "fix": "PAINT"
+      },
+      {
+       "fix": "SUPER",
+       "min": 21000,
+       "ias": 280
+      },
+      {
+       "fix": "PASIF",
+       "max": 14000,
+       "ias": 260
+      },
+      {
+       "fix": "PIRAT",
+       "min": 10000,
+       "max": 10000
+      },
+      {
+       "fix": "BRINY"
+      },
+      {
+       "fix": "ARGGG",
+       "min": 8000,
+       "max": 8000,
+       "ias": 230
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "label": "19L, face au sud",
+   "landing": [
+    "19L"
+   ],
+   "stars": [
+    {
+     "id": "ALWYS3",
+     "legs": [
+      {
+       "fix": "INYOE"
+      },
+      {
+       "fix": "DYAMD",
+       "min": 27000,
+       "ias": 270
+      },
+      {
+       "fix": "LAANE",
+       "min": 22000,
+       "max": 26000,
+       "ias": 260
+      },
+      {
+       "fix": "ALWYS"
+      },
+      {
+       "fix": "HEFLY",
+       "min": 14000,
+       "max": 19000,
+       "ias": 250
+      },
+      {
+       "fix": "ARRTU",
+       "min": 10000,
+       "max": 10000,
+       "ias": 240
+      },
+      {
+       "fix": "ADDMM",
+       "min": 9000,
+       "max": 9000,
+       "ias": 240
+      },
+      {
+       "fix": "COGGR",
+       "min": 7000,
+       "max": 9000,
+       "ias": 210
+      },
+      {
+       "fix": "BERKS",
+       "min": 5000,
+       "ias": 210
+      }
+     ]
+    },
+    {
+     "id": "STLER4",
+     "legs": [
+      {
+       "fix": "LEGGS"
+      },
+      {
+       "fix": "PYLLE",
+       "min": 24000,
+       "max": 27000,
+       "ias": 280
+      },
+      {
+       "fix": "BGGLO",
+       "min": 16000,
+       "max": 19000,
+       "ias": 280
+      },
+      {
+       "fix": "LOZIT",
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "STLER",
+       "min": 8000
+      },
+      {
+       "fix": "WESLA"
+      },
+      {
+       "fix": "MVRKK",
+       "min": 7000,
+       "max": 7000,
+       "ias": 210
+      }
+     ]
+    },
+    {
+     "id": "WWAVS2",
+     "legs": [
+      {
+       "fix": "SERFR"
+      },
+      {
+       "fix": "NRRLI",
+       "min": 20000,
+       "ias": 280
+      },
+      {
+       "fix": "WWAVS",
+       "min": 15000,
+       "max": 19000,
+       "ias": 280
+      },
+      {
+       "fix": "WPOUT",
+       "min": 11000,
+       "max": 11000,
+       "ias": 250
+      },
+      {
+       "fix": "THEEZ",
+       "min": 8000,
+       "ias": 230
+      },
+      {
+       "fix": "WESLA",
+       "min": 6000,
+       "max": 6000,
+       "ias": 210
+      },
+      {
+       "fix": "MVRKK",
+       "min": 6000,
+       "max": 6000
+      }
+     ]
+    },
+    {
+     "id": "PIRAT3",
+     "legs": [
+      {
+       "fix": "PAINT"
+      },
+      {
+       "fix": "SUPER",
+       "min": 21000,
+       "ias": 280
+      },
+      {
+       "fix": "PASIF",
+       "max": 14000,
+       "ias": 260
+      },
+      {
+       "fix": "PIRAT",
+       "min": 10000,
+       "max": 10000
+      },
+      {
+       "fix": "BRINY"
+      },
+      {
+       "fix": "ARGGG",
+       "min": 8000,
+       "max": 8000,
+       "ias": 230
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

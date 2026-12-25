@@ -1,0 +1,565 @@
+{
+ "icao": "PHNL",
+ "name": "Honolulu Daniel K. Inouye",
+ "shortName": "Honolulu",
+ "country": "États-Unis",
+ "phraseology": "faa",
+ "facility": {
+  "en": "Honolulu Approach",
+  "frequency": "118.3"
+ },
+ "tower": {
+  "en": "Honolulu Tower",
+  "frequency": "118.1"
+ },
+ "airac": "2026-12-24",
+ "arp": {
+  "lat": 21.317825,
+  "lon": -157.92025
+ },
+ "magVar": 11,
+ "transitionAltitude": 18000,
+ "range": {
+  "handover": 50,
+  "exit": 75
+ },
+ "runways": [
+  [
+   {
+    "id": "04L",
+    "lat": 21.318333,
+    "lon": -157.923319,
+    "elevation": 10
+   },
+   {
+    "id": "22R",
+    "lat": 21.329853,
+    "lon": -157.907,
+    "elevation": 8
+   }
+  ],
+  [
+   {
+    "id": "04R",
+    "lat": 21.313917,
+    "lon": -157.927136,
+    "elevation": 8
+   },
+   {
+    "id": "22L",
+    "lat": 21.328828,
+    "lon": -157.906008,
+    "elevation": 9
+   }
+  ],
+  [
+   {
+    "id": "08L",
+    "lat": 21.325244,
+    "lon": -157.943378,
+    "elevation": 14
+   },
+   {
+    "id": "26R",
+    "lat": 21.325244,
+    "lon": -157.907064,
+    "elevation": 9
+   }
+  ],
+  [
+   {
+    "id": "08R",
+    "lat": 21.306803,
+    "lon": -157.94585,
+    "elevation": 10
+   },
+   {
+    "id": "26L",
+    "lat": 21.306803,
+    "lon": -157.910597,
+    "elevation": 10
+   }
+  ]
+ ],
+ "neighbours": [
+  {
+   "airport": "PHJR",
+   "line": [
+    21.306842,
+    -158.072072,
+    21.313958,
+    -158.061233
+   ]
+  },
+  {
+   "airport": "PHJR",
+   "line": [
+    21.299928,
+    -158.0794,
+    21.31255,
+    -158.060178
+   ]
+  },
+  {
+   "airport": "PHJR",
+   "line": [
+    21.311691,
+    -158.083931,
+    21.302636,
+    -158.065992
+   ]
+  },
+  {
+   "airport": "PHNG",
+   "line": [
+    21.443817,
+    -157.776908,
+    21.457094,
+    -157.758989
+   ]
+  }
+ ],
+ "fixes": {
+  "CANON": {
+   "lat": 22.8015,
+   "lon": -162.616889,
+   "kind": "fix"
+  },
+  "CHOKL": {
+   "lat": 22.140556,
+   "lon": -160.45,
+   "kind": "fix"
+  },
+  "DEEKE": {
+   "lat": 21.714167,
+   "lon": -159.109444,
+   "kind": "fix"
+  },
+  "KLANI": {
+   "lat": 21.549722,
+   "lon": -158.6025,
+   "kind": "fix"
+  },
+  "BAFRE": {
+   "lat": 21.459869,
+   "lon": -158.450047,
+   "kind": "fix"
+  },
+  "SHLLS": {
+   "lat": 21.367797,
+   "lon": -158.294503,
+   "kind": "fix"
+  },
+  "SELIC": {
+   "lat": 21.325022,
+   "lon": -158.219728,
+   "kind": "fix"
+  },
+  "BITTA": {
+   "lat": 23.528031,
+   "lon": -155.478836,
+   "kind": "fix"
+  },
+  "BECAN": {
+   "lat": 22.744722,
+   "lon": -156.678333,
+   "kind": "fix"
+  },
+  "EXCES": {
+   "lat": 22.623086,
+   "lon": -156.861144,
+   "kind": "fix"
+  },
+  "PISKE": {
+   "lat": 21.981342,
+   "lon": -157.689689,
+   "kind": "fix"
+  },
+  "HAWYN": {
+   "lat": 21.861914,
+   "lon": -157.846094,
+   "kind": "fix"
+  },
+  "OPAHH": {
+   "lat": 21.59695,
+   "lon": -158.4208,
+   "kind": "fix"
+  },
+  "KAENA": {
+   "lat": 21.480486,
+   "lon": -158.43715,
+   "kind": "fix"
+  },
+  "APACK": {
+   "lat": 24.043703,
+   "lon": -156.319542,
+   "kind": "fix"
+  },
+  "MSONA": {
+   "lat": 22.816033,
+   "lon": -156.746683,
+   "kind": "fix"
+  },
+  "KYLIO": {
+   "lat": 22.235278,
+   "lon": -156.829722,
+   "kind": "fix"
+  },
+  "ZORTA": {
+   "lat": 21.730272,
+   "lon": -157.224928,
+   "kind": "fix"
+  },
+  "BAMBO": {
+   "lat": 21.416547,
+   "lon": -157.510011,
+   "kind": "fix"
+  },
+  "IHNET": {
+   "lat": 21.325364,
+   "lon": -157.749119,
+   "kind": "fix"
+  },
+  "INOYI": {
+   "lat": 21.283336,
+   "lon": -157.858464,
+   "kind": "fix"
+  },
+  "DZURA": {
+   "lat": 21.238047,
+   "lon": -157.959183,
+   "kind": "fix"
+  },
+  "OOKAH": {
+   "lat": 21.238067,
+   "lon": -157.994953,
+   "kind": "fix"
+  },
+  "CLUTS": {
+   "lat": 23.003258,
+   "lon": -154.654772,
+   "kind": "fix"
+  },
+  "SHARK": {
+   "lat": 22.515178,
+   "lon": -156.089728,
+   "kind": "fix"
+  },
+  "SOLCE": {
+   "lat": 22.398333,
+   "lon": -156.242667,
+   "kind": "fix"
+  },
+  "SOMOH": {
+   "lat": 22.3215,
+   "lon": -156.3425,
+   "kind": "fix"
+  },
+  "MAGGI": {
+   "lat": 21.840531,
+   "lon": -156.965611,
+   "kind": "fix"
+  },
+  "GRITL": {
+   "lat": 21.327683,
+   "lon": -157.623364,
+   "kind": "fix"
+  },
+  "CKH": {
+   "lat": 21.265111,
+   "lon": -157.702981,
+   "kind": "navaid",
+   "name": "Koko Head"
+  },
+  "LAVAS": {
+   "lat": 20.490569,
+   "lon": -156.419264,
+   "kind": "fix"
+  },
+  "HONUU": {
+   "lat": 20.847222,
+   "lon": -157.320556,
+   "kind": "fix"
+  },
+  "MAKAH": {
+   "lat": 20.959997,
+   "lon": -157.576656,
+   "kind": "fix"
+  },
+  "ALANA": {
+   "lat": 21.075328,
+   "lon": -157.939086,
+   "kind": "fix"
+  },
+  "CHOKO": {
+   "lat": 20.377347,
+   "lon": -160.883097,
+   "kind": "fix"
+  },
+  "BINJO": {
+   "lat": 20.404672,
+   "lon": -160.799236,
+   "kind": "fix"
+  },
+  "OPACA": {
+   "lat": 20.938939,
+   "lon": -158.237356,
+   "kind": "fix"
+  },
+  "HNL": {
+   "lat": 21.308322,
+   "lon": -157.930411,
+   "kind": "navaid",
+   "name": "Honolulu"
+  }
+ },
+ "cities": [
+  {
+   "name": "Honolulu",
+   "lat": 21.307,
+   "lon": -157.858
+  },
+  {
+   "name": "Waipahu",
+   "lat": 21.387,
+   "lon": -158.009
+  },
+  {
+   "name": "Kaneohe",
+   "lat": 21.418,
+   "lon": -157.803
+  },
+  {
+   "name": "Haleiwa",
+   "lat": 21.593,
+   "lon": -158.103
+  },
+  {
+   "name": "Kaunakakai",
+   "lat": 21.09,
+   "lon": -157.02
+  },
+  {
+   "name": "Lahaina",
+   "lat": 20.878,
+   "lon": -156.683
+  },
+  {
+   "name": "Lihue",
+   "lat": 21.981,
+   "lon": -159.371
+  }
+ ],
+ "ils": [
+  {
+   "runway": "08L",
+   "glide": 3,
+   "missed": {
+    "altitude": 5000,
+    "heading": 200,
+    "turn": "right"
+   }
+  }
+ ],
+ "configs": [
+  {
+   "id": "08",
+   "label": "08L, face à l'est",
+   "landing": [
+    "08L"
+   ],
+   "stars": [
+    {
+     "id": "KLANI4",
+     "legs": [
+      {
+       "fix": "CANON",
+       "min": 20000
+      },
+      {
+       "fix": "CHOKL"
+      },
+      {
+       "fix": "DEEKE",
+       "min": 17000
+      },
+      {
+       "fix": "KLANI",
+       "min": 9000
+      },
+      {
+       "fix": "BAFRE",
+       "min": 8000
+      },
+      {
+       "fix": "SHLLS"
+      },
+      {
+       "fix": "SELIC",
+       "min": 4000,
+       "ias": 220
+      }
+     ]
+    },
+    {
+     "id": "KAENA6",
+     "legs": [
+      {
+       "fix": "BITTA"
+      },
+      {
+       "fix": "BECAN"
+      },
+      {
+       "fix": "EXCES",
+       "min": 28000,
+       "max": 45000
+      },
+      {
+       "fix": "PISKE",
+       "min": 22000
+      },
+      {
+       "fix": "HAWYN",
+       "min": 17000,
+       "max": 19000
+      },
+      {
+       "fix": "OPAHH",
+       "min": 8000
+      },
+      {
+       "fix": "KAENA",
+       "min": 6000,
+       "max": 8000
+      },
+      {
+       "fix": "SELIC",
+       "min": 4000,
+       "ias": 220
+      }
+     ]
+    },
+    {
+     "id": "INOYI1",
+     "legs": [
+      {
+       "fix": "APACK",
+       "min": 25000
+      },
+      {
+       "fix": "MSONA",
+       "min": 21000,
+       "ias": 280
+      },
+      {
+       "fix": "KYLIO",
+       "min": 19000
+      },
+      {
+       "fix": "ZORTA",
+       "min": 17000,
+       "ias": 270
+      },
+      {
+       "fix": "BAMBO",
+       "min": 10000,
+       "max": 15000,
+       "ias": 250
+      },
+      {
+       "fix": "IHNET",
+       "min": 8000
+      },
+      {
+       "fix": "INOYI",
+       "min": 8000,
+       "ias": 230
+      },
+      {
+       "fix": "DZURA"
+      },
+      {
+       "fix": "OOKAH",
+       "min": 6000,
+       "max": 6000,
+       "ias": 210
+      }
+     ]
+    },
+    {
+     "id": "MAGGI3",
+     "legs": [
+      {
+       "fix": "CLUTS"
+      },
+      {
+       "fix": "SHARK"
+      },
+      {
+       "fix": "SOLCE"
+      },
+      {
+       "fix": "SOMOH"
+      },
+      {
+       "fix": "MAGGI"
+      },
+      {
+       "fix": "BAMBO"
+      },
+      {
+       "fix": "GRITL"
+      },
+      {
+       "fix": "CKH"
+      }
+     ]
+    },
+    {
+     "id": "MAKAH1",
+     "legs": [
+      {
+       "fix": "LAVAS",
+       "min": 16000
+      },
+      {
+       "fix": "HONUU",
+       "min": 14000,
+       "ias": 280
+      },
+      {
+       "fix": "MAKAH",
+       "min": 10000,
+       "max": 14000,
+       "ias": 250
+      },
+      {
+       "fix": "ALANA",
+       "min": 6000,
+       "max": 6000,
+       "ias": 210
+      }
+     ]
+    },
+    {
+     "id": "OPACA4",
+     "legs": [
+      {
+       "fix": "CHOKO"
+      },
+      {
+       "fix": "BINJO"
+      },
+      {
+       "fix": "OPACA"
+      },
+      {
+       "fix": "HNL"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
